@@ -359,9 +359,14 @@ function updateProviderNote(providerId) {
   $("llm-provider-note").textContent = preset.note;
 }
 
+/** Resolve this site's base URL cleanly on both root domains and subpath hosts (e.g. GitHub Pages). */
+function getSiteBaseUrl() {
+  return new URL(".", location.href).href.replace(/\/+$/, "");
+}
+
 /** Run live peer audit in Peer Web tab. */
 async function runPeerAudit(url) {
-  const target = url === "__SELF__" ? location.origin : url.trim();
+  const target = url === "__SELF__" ? getSiteBaseUrl() : url.trim();
   if (!target) return;
   $("peer-audit-url").value = target;
   const box = $("peer-audit-result");
@@ -412,7 +417,7 @@ async function runMvpInteropSuite() {
   const results = [];
 
   // 1. Primary 5-agent HOCON/JSON network + manifest conformance
-  const selfAudit = await pico.auditPeer(location.origin);
+  const selfAudit = await pico.auditPeer(getSiteBaseUrl());
   results.push({
     name: "1. Multi-Agent Network & Manifest Publication",
     pass: selfAudit.ok && selfAudit.agentCount >= 2,

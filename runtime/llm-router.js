@@ -476,8 +476,8 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
     const urlMatch = lastUser.match(/https?:\/\/[^\s"'<>]+/i);
     const targetUrl =
       urlMatch?.[0] ||
-      (typeof location !== "undefined" && location.origin.startsWith("http")
-        ? location.origin
+      (typeof location !== "undefined" && location.href.startsWith("http")
+        ? new URL(".", location.href).href.replace(/\/+$/, "")
         : "http://localhost:8081");
 
     // If explicitly asked to call the companion peer network

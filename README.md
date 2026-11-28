@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-d95d39?style=for-the-badge" alt="Open Agentic Web MVP Profile 0.3" /></a>
+  <a href="https://axroux.github.io/pico/"><img src="https://img.shields.io/badge/Live_Demo-axroux.github.io%2Fpico-d95d39?style=for-the-badge" alt="Live Demo on GitHub Pages" /></a>
+  <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-14181f?style=for-the-badge" alt="Open Agentic Web MVP Profile 0.3" /></a>
   <a href="https://hermes-agent.nousresearch.com/docs"><img src="https://img.shields.io/badge/Inspired_by-Hermes_Agent-1f7a53?style=for-the-badge" alt="Inspired by Nous Research Hermes Agent" /></a>
   <a href="./tests/"><img src="https://img.shields.io/badge/Tests-19%2F19_Passing-1f7a53?style=for-the-badge" alt="Tests 19/19 Passing" /></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/Runtime_Deps-Zero-14181f?style=for-the-badge" alt="Zero Runtime Dependencies" /></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/Runtime_Deps-Zero-354054?style=for-the-badge" alt="Zero Runtime Dependencies" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-586070?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
