@@ -210,24 +210,31 @@ function fillDotMatrix(container, totalCells, ratio, { warnThreshold = 0.82 } = 
   let html = "";
   for (let i = 0; i < totalCells; i++) {
     let cls = "dm-cell";
-    if (i < filled) cls += isWarn ? " warn" : " on";
-    else if (i === filled && ratio > 0) cls += " mid";
+    if (i < filled) {
+      if (isWarn) cls += " warn";
+      else if (i >= Math.max(0, filled - 2)) cls += " tip";
+      else cls += " on";
+    } else if (i === filled && ratio > 0) {
+      cls += " mid";
+    }
     html += `<span class="${cls}"></span>`;
   }
   container.innerHTML = html;
 }
 
-/** Render the dot-matrix area telemetry chart (inspired by reference images 2 & 3). */
+/** Render the refined monochrome dot-matrix telemetry chart (with surgical sage active tip). */
 function renderDotAreaChart() {
   const svg = $("dot-area-chart");
   if (!svg) return;
 
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const accent = isLight ? "#16a34a" : "#22c55e";
-  const gridDot = isLight ? "#dbe6de" : "#1c261f";
+  const lineCol = isLight ? "#1a1c19" : "#e7e8e3";
+  const dotFill = isLight ? "#3a3d38" : "#cfd2cc";
+  const tipAccent = isLight ? "#357a4c" : "#b9d48b";
+  const gridDot = isLight ? "#deded9" : "#232522";
 
   const W = 540;
-  const H = 190;
+  const H = 185;
   const padX = 18;
   const padTop = 20;
   const padBottom = 18;
@@ -235,8 +242,8 @@ function renderDotAreaChart() {
   const plotH = H - padTop - padBottom;
 
   const maxVal = Math.max(80, ...activitySeries);
-  const cols = 44;
-  const rows = 14;
+  const cols = 46;
+  const rows = 13;
   const stepX = plotW / (cols - 1);
   const stepY = plotH / (rows - 1);
 
@@ -258,54 +265,55 @@ function renderDotAreaChart() {
     const x = padX + c * stepX;
     const curveY = padTop + (1 - norm) * plotH;
     linePts.push(`${x.toFixed(1)},${curveY.toFixed(1)}`);
+    const isLeadingEdge = c >= cols - 4;
 
     for (let r = 0; r < rows; r++) {
       const y = padTop + r * stepY;
       if (y >= curveY - 2) {
-        const depth = Math.max(0.22, 1 - (y - curveY) / (plotH * 1.15));
+        const depth = Math.max(0.14, (1 - (y - curveY) / (plotH * 1.05)) * (isLeadingEdge ? 0.85 : 0.42));
         parts.push(
-          `<rect x="${(x - 1.9).toFixed(1)}" y="${(y - 1.9).toFixed(1)}" width="3.8" height="3.8" rx="1" fill="${accent}" opacity="${depth.toFixed(2)}" />`
+          `<rect x="${(x - 1.7).toFixed(1)}" y="${(y - 1.7).toFixed(1)}" width="3.4" height="3.4" rx="0.9" fill="${isLeadingEdge ? tipAccent : dotFill}" opacity="${depth.toFixed(2)}" />`
         );
       } else {
         parts.push(
-          `<rect x="${(x - 1.3).toFixed(1)}" y="${(y - 1.3).toFixed(1)}" width="2.6" height="2.6" rx="0.8" fill="${gridDot}" opacity="0.55" />`
+          `<rect x="${(x - 1.2).toFixed(1)}" y="${(y - 1.2).toFixed(1)}" width="2.4" height="2.4" rx="0.7" fill="${gridDot}" opacity="0.5" />`
         );
       }
     }
   }
 
   parts.push(
-    `<polyline fill="none" stroke="${accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${linePts.join(" ")}" />`
+    `<polyline fill="none" stroke="${lineCol}" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" opacity="0.88" points="${linePts.join(" ")}" />`
   );
 
-  // Latest active pulse point
   const lastPt = linePts[linePts.length - 1].split(",");
-  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="5.5" fill="${accent}" opacity="0.25" />`);
-  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${accent}" />`);
+  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="6" fill="${tipAccent}" opacity="0.22" />`);
+  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${tipAccent}" />`);
 
   svg.innerHTML = parts.join("");
 }
 
-/** Render the interactive spatial dot-matrix Open Agentic Mesh. */
+/** Render the restrained monochrome spatial agent mesh. */
 function renderAgentMesh() {
   const svg = $("mesh-svg");
   if (!svg) return;
 
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const accent = isLight ? "#16a34a" : "#22c55e";
-  const warn = isLight ? "#b87412" : "#e5a93c";
-  const bgDot = isLight ? "#d6e2d9" : "#1e2922";
-  const lineCol = isLight ? "#bdd0c2" : "#27372d";
-  const labelCol = isLight ? "#24352a" : "#cfe0d4";
+  const nodeInk = isLight ? "#181917" : "#eceee9";
+  const frontSignal = isLight ? "#357a4c" : "#b9d48b";
+  const warn = isLight ? "#a66d1f" : "#d8a25e";
+  const bgDot = isLight ? "#dfdfda" : "#242623";
+  const lineCol = isLight ? "#c6c8c2" : "#343733";
+  const labelCol = isLight ? "#3b3e39" : "#b8bbb5";
 
   const nodes = [
-    { id: "pico_orchestrator", x: 245, y: 84, r: 8.5, kind: "front", meta: "front_man · click any node to run" },
-    { id: "skill_foundry", x: 105, y: 44, r: 6.5, kind: "local", meta: "distills & refines agentskills.io SKILL.md" },
-    { id: "memory_curator", x: 105, y: 116, r: 6.5, kind: "local", meta: "SOUL/USER/MEMORY & BM25 cross-session recall" },
-    { id: "peer_scout", x: 374, y: 48, r: 6.5, kind: "local", meta: "audits MVP 0.3 peers & delegates queries" },
-    { id: "trajectory_auditor", x: 374, y: 124, r: 6.5, kind: "local", meta: "SHA-256 receipt verifier & JSONL export" },
-    { id: "field_notes", x: 480, y: 48, r: 6, kind: "peer", meta: "Origin :8081 · consent-gated peer network" },
-    { id: "agent_atlas", x: 480, y: 116, r: 5.5, kind: "peer", meta: "Public directory · consent-gated peer" },
+    { id: "pico_orchestrator", x: 245, y: 82, r: 8, kind: "front", meta: "front_man · click any node to run" },
+    { id: "skill_foundry", x: 105, y: 42, r: 5.8, kind: "local", meta: "distills & refines agentskills.io SKILL.md" },
+    { id: "memory_curator", x: 105, y: 112, r: 5.8, kind: "local", meta: "SOUL/USER/MEMORY & BM25 cross-session recall" },
+    { id: "peer_scout", x: 374, y: 46, r: 5.8, kind: "local", meta: "audits MVP 0.3 peers & delegates queries" },
+    { id: "trajectory_auditor", x: 374, y: 120, r: 5.8, kind: "local", meta: "SHA-256 receipt verifier & JSONL export" },
+    { id: "field_notes", x: 480, y: 46, r: 5.5, kind: "peer", meta: "Origin :8081 · consent-gated peer network" },
+    { id: "agent_atlas", x: 480, y: 112, r: 5.2, kind: "peer", meta: "Public directory · consent-gated peer" },
   ];
 
   const edges = [
@@ -320,32 +328,29 @@ function renderAgentMesh() {
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const parts = [];
 
-  // Subtle spatial dot-grid backdrop
   for (let gx = 20; gx <= 520; gx += 18) {
-    for (let gy = 16; gy <= 174; gy += 16) {
-      parts.push(`<circle cx="${gx}" cy="${gy}" r="1.2" fill="${bgDot}" opacity="0.65" />`);
+    for (let gy = 16; gy <= 168; gy += 16) {
+      parts.push(`<circle cx="${gx}" cy="${gy}" r="1.15" fill="${bgDot}" opacity="0.65" />`);
     }
   }
 
-  // Edges
   for (const [a, b] of edges) {
     const na = byId[a];
     const nb = byId[b];
     const isPeerEdge = nb.kind === "peer";
     parts.push(
-      `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${isPeerEdge ? warn : lineCol}" stroke-width="${isPeerEdge ? 1.3 : 1.6}" ${isPeerEdge ? 'stroke-dasharray="4 4"' : ""} opacity="0.85" />`
+      `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${isPeerEdge ? warn : lineCol}" stroke-width="${isPeerEdge ? 1.2 : 1.4}" ${isPeerEdge ? 'stroke-dasharray="4 4"' : ""} opacity="${isPeerEdge ? 0.65 : 0.9}" />`
     );
   }
 
-  // Nodes
   for (const n of nodes) {
-    const col = n.kind === "peer" ? warn : accent;
+    const col = n.kind === "peer" ? warn : n.kind === "front" ? frontSignal : nodeInk;
     const isActive = activeAgentsNow.has(n.id);
     parts.push(`
       <g class="mesh-node" data-node="${n.id}" data-meta="${escapeHtml(n.meta)}" style="cursor:pointer">
-        <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isActive ? 10 : 6)}" fill="${col}" opacity="${isActive ? 0.28 : 0.13}" />
+        <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isActive ? 10 : 6)}" fill="${col}" opacity="${isActive ? 0.24 : 0.11}" />
         <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${col}" />
-        <text x="${n.x}" y="${n.y - n.r - 7}" text-anchor="middle" fill="${labelCol}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">${n.id}</text>
+        <text x="${n.x}" y="${n.y - n.r - 7}" text-anchor="middle" fill="${labelCol}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">${n.id}</text>
       </g>
     `);
   }
@@ -374,7 +379,12 @@ function renderMiniMatrixHtml(pct, isPeer = false) {
   const filled = Math.round((pct / 100) * total);
   let html = '<div class="mini-matrix">';
   for (let i = 0; i < total; i++) {
-    html += `<i class="${i < filled ? (isPeer ? "warn" : "on") : ""}"></i>`;
+    let cls = "";
+    if (i < filled) {
+      if (isPeer) cls = i >= filled - 4 ? "warn" : "on";
+      else cls = i >= filled - 4 ? "tip" : "on";
+    }
+    html += `<i class="${cls}"></i>`;
   }
   html += "</div>";
   return html;
@@ -652,7 +662,7 @@ function handleRuntimeEvent(ev) {
   if (ev.type === "run_started") {
     activeAgentsNow.clear();
     nodes.innerHTML = "";
-    dot.className = "status-dot pulse";
+    dot.className = "signal-dot pulse";
     text.textContent = `Running ${ev.frontMan}...`;
   } else if (ev.type === "agent_active") {
     const key = ev.isPeer ? "field_notes" : ev.agentName;
@@ -668,7 +678,7 @@ function handleRuntimeEvent(ev) {
     text.textContent = `${ev.agentName} calling ${ev.tool}()`;
   } else if (ev.type === "run_completed" || ev.type === "run_failed") {
     activeAgentsNow.clear();
-    dot.className = ev.type === "run_completed" ? "status-dot ok" : "status-dot warn";
+    dot.className = ev.type === "run_completed" ? "signal-dot ok" : "signal-dot warn";
     text.textContent =
       ev.type === "run_completed"
         ? `Completed · SHA-256 receipt recorded`
@@ -996,7 +1006,25 @@ function bindEvents() {
     }
   });
 
-  // Overview quick CTAs
+  // Overview hero command bar & quick CTAs
+  const submitOverviewPrompt = () => {
+    const q = $("overview-ask-input").value.trim();
+    if (!q) return;
+    $("overview-ask-input").value = "";
+    switchView("workbench");
+    sendChatMessage(q);
+  };
+  $("btn-overview-ask").addEventListener("click", submitOverviewPrompt);
+  $("overview-ask-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); submitOverviewPrompt(); }
+  });
+  document.querySelectorAll("[data-overview-prompt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchView("workbench");
+      sendChatMessage(btn.dataset.overviewPrompt);
+    });
+  });
+
   $("btn-launch-workbench").addEventListener("click", () => switchView("workbench"));
   $("btn-run-interop-overview").addEventListener("click", runMvpInteropSuite);
   $("btn-quick-peer-demo").addEventListener("click", () => {
@@ -1030,7 +1058,7 @@ function bindEvents() {
       sendChatMessage($("chat-input").value);
     }
   });
-  document.querySelectorAll(".scenario-pill[data-prompt]").forEach((btn) => {
+  document.querySelectorAll(".ghost-chip[data-prompt]").forEach((btn) => {
     btn.addEventListener("click", () => sendChatMessage(btn.dataset.prompt));
   });
   $("btn-clear-chat").addEventListener("click", () => {

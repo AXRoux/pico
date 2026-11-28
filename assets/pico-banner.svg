@@ -1,92 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Pico: Self-Improving Browser Agent Harness and Procedural Skill Foundry for the Open Agentic Web">
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#1e2a22" />
+      <circle cx="2" cy="2" r="1.1" fill="#232522" />
     </pattern>
-    <radialGradient id="glow" cx="85%" cy="50%" r="48%">
-      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#0c110e" stop-opacity="0" />
+    <radialGradient id="sheen" cx="85%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f3f3ef" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0d0e0d" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22c55e" />
-      <stop offset="65%" stop-color="#4ade80" />
-      <stop offset="100%" stop-color="#16a34a" />
-    </linearGradient>
   </defs>
 
-  <!-- Base Botanical Obsidian Canvas -->
-  <rect width="1200" height="320" rx="18" fill="#0d120f" />
-  <rect width="1200" height="320" rx="18" fill="url(#grid)" opacity="0.9" />
-  <rect width="1200" height="320" rx="18" fill="url(#glow)" />
-  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.5" fill="none" stroke="#223027" stroke-width="1.5" />
-  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accentBar)" />
+  <!-- Refined Matte Graphite Canvas -->
+  <rect width="1200" height="320" rx="18" fill="#0e0f0e" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" opacity="0.85" />
+  <rect width="1200" height="320" rx="18" fill="url(#sheen)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.5" fill="none" stroke="#282a27" stroke-width="1.5" />
 
-  <!-- Right Dot-Matrix Telemetry & Neuro SAN Node Graph -->
+  <!-- Right Minimal Monochrome Neuro SAN Mesh Card -->
   <g transform="translate(800, 40)">
-    <rect x="0" y="0" width="352" height="240" rx="14" fill="#131a15" stroke="#223027" stroke-width="1.2" />
-    <text x="18" y="26" fill="#75857a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">[NEURO SAN MESH // MVP 0.3]</text>
+    <rect x="0" y="0" width="352" height="240" rx="14" fill="#151615" stroke="#282a27" stroke-width="1.2" />
+    <text x="18" y="26" fill="#757973" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">[NEURO SAN MESH // MVP 0.3]</text>
 
-    <!-- Connector Lines -->
-    <line x1="176" y1="80" x2="90" y2="128" stroke="#2a3d31" stroke-width="1.6" />
-    <line x1="176" y1="80" x2="262" y2="128" stroke="#2a3d31" stroke-width="1.6" />
-    <line x1="176" y1="80" x2="90" y2="188" stroke="#2a3d31" stroke-width="1.5" stroke-dasharray="4 3" />
-    <line x1="176" y1="80" x2="262" y2="188" stroke="#e5a93c" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 3" />
+    <!-- Hairline Connectors -->
+    <line x1="176" y1="80" x2="90" y2="128" stroke="#343733" stroke-width="1.4" />
+    <line x1="176" y1="80" x2="262" y2="128" stroke="#343733" stroke-width="1.4" />
+    <line x1="176" y1="80" x2="90" y2="188" stroke="#343733" stroke-width="1.3" stroke-dasharray="4 3" />
+    <line x1="176" y1="80" x2="262" y2="188" stroke="#d8a25e" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="4 3" />
 
     <!-- Front Agent -->
-    <rect x="82" y="44" width="188" height="36" rx="9" fill="#17231b" stroke="#22c55e" stroke-width="1.4" />
-    <circle cx="99" cy="62" r="4.5" fill="#22c55e" />
-    <text x="112" y="66" fill="#edf3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">pico_orchestrator</text>
+    <rect x="82" y="44" width="188" height="36" rx="9" fill="#1c1e1b" stroke="#454944" stroke-width="1.2" />
+    <circle cx="99" cy="62" r="4" fill="#b9d48b" />
+    <text x="112" y="66" fill="#f3f3ef" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">pico_orchestrator</text>
 
     <!-- Specialist Nodes -->
-    <rect x="16" y="114" width="146" height="34" rx="8" fill="#0d120f" stroke="#25342a" />
-    <circle cx="30" cy="131" r="3.5" fill="#22c55e" />
-    <text x="42" y="135" fill="#d7e4db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">skill_foundry</text>
+    <rect x="16" y="114" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
+    <circle cx="30" cy="131" r="3" fill="#d6d8d2" />
+    <text x="42" y="135" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">skill_foundry</text>
 
-    <rect x="190" y="114" width="146" height="34" rx="8" fill="#0d120f" stroke="#25342a" />
-    <circle cx="204" cy="131" r="3.5" fill="#22c55e" />
-    <text x="216" y="135" fill="#d7e4db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">memory_curator</text>
+    <rect x="190" y="114" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
+    <circle cx="204" cy="131" r="3" fill="#d6d8d2" />
+    <text x="216" y="135" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">memory_curator</text>
 
-    <rect x="16" y="176" width="146" height="34" rx="8" fill="#0d120f" stroke="#25342a" />
-    <circle cx="30" cy="193" r="3.5" fill="#4ade80" />
-    <text x="42" y="197" fill="#d7e4db" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">trajectory_auditor</text>
+    <rect x="16" y="176" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
+    <circle cx="30" cy="193" r="3" fill="#d6d8d2" />
+    <text x="42" y="197" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">trajectory_auditor</text>
 
-    <rect x="190" y="176" width="146" height="34" rx="8" fill="#0d120f" stroke="#3c331e" />
-    <circle cx="204" cy="193" r="3.5" fill="#e5a93c" />
-    <text x="216" y="197" fill="#ebd5a7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">peer_scout</text>
+    <rect x="190" y="176" width="146" height="34" rx="8" fill="#111211" stroke="#362e23" />
+    <circle cx="204" cy="193" r="3" fill="#d8a25e" />
+    <text x="216" y="197" fill="#d8c8ad" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">peer_scout</text>
   </g>
 
   <!-- Left Monogram & Typography -->
   <g transform="translate(52, 54)">
-    <!-- Monogram -->
-    <rect x="0" y="0" width="66" height="66" rx="15" fill="#131a15" stroke="#22c55e" stroke-opacity="0.4" stroke-width="1.5" />
-    <path d="M21 47V19h14c6.6 0 11 3.8 11 9.6s-4.4 9.6-11 9.6h-6.8V47H21zm7.2-12.5h6.5c2.8 0 4.5-1.4 4.5-3.6s-1.7-3.6-4.5-3.6h-6.5v7.2z" fill="#edf3ee" />
-    <circle cx="47" cy="45" r="5.5" fill="#22c55e" />
+    <rect x="0" y="0" width="66" height="66" rx="15" fill="#151615" stroke="#323531" stroke-width="1.4" />
+    <path d="M21 47V19h14c6.6 0 11 3.8 11 9.6s-4.4 9.6-11 9.6h-6.8V47H21zm7.2-12.5h6.5c2.8 0 4.5-1.4 4.5-3.6s-1.7-3.6-4.5-3.6h-6.5v7.2z" fill="#f3f3ef" />
+    <circle cx="47" cy="45" r="5" fill="#b9d48b" />
 
-    <!-- Title -->
-    <text x="86" y="34" fill="#edf3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="40" font-weight="700" letter-spacing="-1">[pico]</text>
-    <text x="88" y="60" fill="#7c8f82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500">OPEN AGENTIC WEB HARNESS &amp; PROCEDURAL SKILL FOUNDRY</text>
+    <text x="86" y="34" fill="#f3f3ef" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="40" font-weight="600" letter-spacing="-1">[pico]</text>
+    <text x="88" y="60" fill="#757973" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500">OPEN AGENTIC WEB HARNESS &amp; PROCEDURAL SKILL FOUNDRY</text>
 
-    <!-- Subtitle -->
-    <text x="0" y="114" fill="#dce7df" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="500">
+    <text x="0" y="114" fill="#e5e6e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="400">
       Self-improving browser agents with portable memory, BM25 recall,
     </text>
-    <text x="0" y="143" fill="#dce7df" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="500">
+    <text x="0" y="143" fill="#e5e6e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="400">
       agentskills.io SKILL.md distillation, and SHA-256 sly_data receipts.
     </text>
 
-    <!-- Capability Pills -->
-    <g transform="translate(0, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">
-      <rect x="0" y="0" width="136" height="30" rx="15" fill="#142319" stroke="#22c55e" stroke-opacity="0.55" />
-      <text x="68" y="19" text-anchor="middle" fill="#4ade80">OAW MVP 0.3</text>
+    <!-- Restrained Monochrome Pills -->
+    <g transform="translate(0, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500">
+      <rect x="0" y="0" width="136" height="30" rx="15" fill="#1b1c1a" stroke="#343733" />
+      <text x="68" y="19" text-anchor="middle" fill="#f3f3ef">OAW MVP 0.3</text>
 
-      <rect x="148" y="0" width="194" height="30" rx="15" fill="#142319" stroke="#22c55e" stroke-opacity="0.45" />
-      <text x="245" y="19" text-anchor="middle" fill="#4ade80">Hermes Learning Loop</text>
+      <rect x="148" y="0" width="194" height="30" rx="15" fill="#1b1c1a" stroke="#343733" />
+      <text x="245" y="19" text-anchor="middle" fill="#d6d8d2">Hermes Learning Loop</text>
 
-      <rect x="354" y="0" width="166" height="30" rx="15" fill="#131a15" stroke="#2c3a30" />
-      <text x="437" y="19" text-anchor="middle" fill="#b4c2b8">Zero Dependencies</text>
+      <rect x="354" y="0" width="166" height="30" rx="15" fill="#151615" stroke="#282a27" />
+      <text x="437" y="19" text-anchor="middle" fill="#a3a6a1">Zero Dependencies</text>
 
-      <rect x="532" y="0" width="176" height="30" rx="15" fill="#1e1b13" stroke="#e5a93c" stroke-opacity="0.5" />
-      <text x="620" y="19" text-anchor="middle" fill="#f0c878">Mozilla Otari BYOK</text>
+      <rect x="532" y="0" width="176" height="30" rx="15" fill="#151615" stroke="#343733" />
+      <text x="620" y="19" text-anchor="middle" fill="#d8a25e">Mozilla Otari BYOK</text>
     </g>
   </g>
 </svg>

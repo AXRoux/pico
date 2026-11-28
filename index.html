@@ -12,34 +12,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="shell">
-      <!-- CALM SIDEBAR NAVIGATION -->
+      <!-- MINIMAL MONOCHROME SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
           <div class="brand-mark">
-            <img src="./favicon.svg" alt="Pico" width="28" height="28" />
+            <img src="./favicon.svg" alt="Pico" width="26" height="26" />
             <span class="brand-wordmark">pico</span>
-            <span class="spec-chip">v0.3</span>
+            <span class="spec-chip">0.3</span>
           </div>
           <button type="button" class="icon-btn mobile-close" id="btn-close-nav" aria-label="Close navigation">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
         <nav class="sidebar-nav" aria-label="Primary navigation">
           <div class="nav-group">
             <button type="button" class="nav-item active" data-view="overview">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
               <span>Overview</span>
             </button>
             <button type="button" class="nav-item" data-view="workbench">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <span>Workbench</span>
               <span class="nav-count" id="nav-turns-badge">0</span>
             </button>
@@ -48,12 +48,12 @@
           <div class="nav-label">LEARNING LOOP</div>
           <div class="nav-group">
             <button type="button" class="nav-item" data-view="memory">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.4V20h6v-2.6c2.9-1.1 5-4 5-7.4a8 8 0 0 0-8-8Z"/><path d="M9 22h6"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.4V20h6v-2.6c2.9-1.1 5-4 5-7.4a8 8 0 0 0-8-8Z"/><path d="M9 22h6"/></svg>
               <span>Memory</span>
               <span class="nav-dot" id="nav-nudge-dot" title="Memory nudge indicator"></span>
             </button>
             <button type="button" class="nav-item" data-view="skills">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14.5 2-8.5 8.5v4h4L18.5 6Z"/><path d="m12 4.5 4 4"/><path d="M4 20h16"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14.5 2-8.5 8.5v4h4L18.5 6Z"/><path d="M4 20h16"/></svg>
               <span>Skill Foundry</span>
               <span class="nav-count" id="nav-skills-badge">3</span>
             </button>
@@ -62,28 +62,28 @@
           <div class="nav-label">OPEN WEB</div>
           <div class="nav-group">
             <button type="button" class="nav-item" data-view="peers">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
               <span>Peer Web</span>
             </button>
             <button type="button" class="nav-item" data-view="receipts">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
               <span>Receipts</span>
               <span class="nav-count" id="nav-receipts-badge">0</span>
             </button>
           </div>
         </nav>
 
-        <!-- Sidebar Bottom: Dot-Matrix Memory Budget + Router Card -->
+        <!-- Sidebar Bottom: Quiet Context Budget + Router Switcher -->
         <div class="sidebar-footer">
           <div class="budget-widget">
             <div class="budget-widget-head">
               <span class="micro-label">CONTEXT BUDGET</span>
-              <span class="mono-xs muted" id="sidebar-nudge-text">Nudge 0/3</span>
+              <span class="mono-xs muted" id="sidebar-nudge-text">0/3</span>
             </div>
             <div class="dot-matrix-bar" id="sidebar-budget-dots" aria-hidden="true"></div>
             <div class="budget-widget-foot">
               <span class="mono-xs" id="sidebar-budget-chars">0 / 7.4K</span>
-              <span class="micro-muted">Browser-local</span>
+              <span class="micro-muted">Local only</span>
             </div>
           </div>
 
@@ -91,122 +91,140 @@
             <span class="router-avatar" id="llm-dot-badge">PC</span>
             <div class="router-meta">
               <strong id="llm-pill-label">Local Demo</strong>
-              <span id="llm-model-sub">No API key required</span>
+              <span id="llm-model-sub">No key required</span>
             </div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
           </button>
         </div>
       </aside>
 
-      <!-- MAIN CONTENT WORKSPACE -->
+      <!-- MAIN WORKSPACE -->
       <div class="main-area">
-        <!-- Minimal Header Bar -->
+        <!-- Minimal Header -->
         <header class="header">
           <div class="header-left">
             <button type="button" class="icon-btn mobile-menu" id="btn-open-nav" aria-label="Open navigation">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <h1 class="view-title" id="view-title">[Overview]</h1>
           </div>
 
           <div class="header-right">
             <div class="global-search">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="global-command" type="search" placeholder="Ask Pico or search memory..." autocomplete="off" />
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="global-command" type="search" placeholder="Ask Pico or run an audit..." autocomplete="off" />
               <kbd>↵</kbd>
             </div>
 
-            <button type="button" class="pill-btn" id="btn-peer-policy" title="Toggle closed/open peer policy">
-              <span class="status-dot ok"></span>
+            <button type="button" class="pill-btn" id="btn-peer-policy" title="Toggle closed or open peer policy">
+              <span class="signal-dot ok"></span>
               <span id="peer-policy-label">Closed Policy</span>
             </button>
 
             <button type="button" class="icon-btn" id="btn-theme-toggle" title="Switch Dark / Light theme" aria-label="Toggle theme">
-              <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+              <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
             </button>
           </div>
         </header>
 
         <!-- VIEW 1: [Overview] -->
         <main class="view active" id="view-overview">
-          <!-- 4 Airy KPI Cards -->
-          <section class="kpi-grid">
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-icon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-                </span>
+          <!-- Quiet Hairline 4-KPI Strip (Unified Monochrome Frame) -->
+          <section class="kpi-strip">
+            <article class="kpi-cell">
+              <div class="kpi-top">
                 <span class="kpi-label">MVP Conformance</span>
+                <span class="signal-dot ok"></span>
               </div>
               <div class="kpi-value" id="kpi-conformance">100%</div>
               <div class="kpi-foot">
                 <span class="muted">Profile 0.3 verified</span>
-                <span class="delta ok" id="kpi-conformance-delta">7/7 rules</span>
+                <span class="mono-xs signal-text" id="kpi-conformance-delta">7/7 rules</span>
               </div>
             </article>
 
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-icon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
-                </span>
+            <article class="kpi-cell">
+              <div class="kpi-top">
                 <span class="kpi-label">Active Agents</span>
+                <span class="kpi-arrow">↗</span>
               </div>
               <div class="kpi-value" id="kpi-agents">5</div>
               <div class="kpi-foot">
                 <span class="muted">Neuro SAN graph</span>
-                <span class="delta ok">+3 peers</span>
+                <span class="mono-xs muted">+3 peers</span>
               </div>
             </article>
 
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-icon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m14.5 2-8.5 8.5v4h4L18.5 6Z"/><path d="M4 20h16"/></svg>
-                </span>
+            <article class="kpi-cell">
+              <div class="kpi-top">
                 <span class="kpi-label">Procedural Skills</span>
+                <span class="kpi-arrow">↗</span>
               </div>
               <div class="kpi-value" id="kpi-skills">3</div>
               <div class="kpi-foot">
                 <span class="muted">agentskills.io ready</span>
-                <span class="delta ok" id="kpi-skills-uses">3 uses</span>
+                <span class="mono-xs muted" id="kpi-skills-uses">3 uses</span>
               </div>
             </article>
 
-            <article class="kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-icon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                </span>
+            <article class="kpi-cell">
+              <div class="kpi-top">
                 <span class="kpi-label">Receipt Chain</span>
+                <span class="signal-dot ok"></span>
               </div>
               <div class="kpi-value" id="kpi-receipts">0</div>
               <div class="kpi-foot">
-                <span class="muted">SHA-256 tamper-evident</span>
-                <span class="delta ok" id="kpi-receipt-status">Intact</span>
+                <span class="muted">SHA-256 ledger</span>
+                <span class="mono-xs signal-text" id="kpi-receipt-status">Intact</span>
               </div>
             </article>
           </section>
 
-          <!-- 2-Column Visual Telemetry Row (Dot-Matrix Area Chart + Spatial Agent Mesh) -->
+          <!-- Immediate Interactive Command Bar (UX-First Entry Point) -->
+          <section class="hero-command">
+            <div class="hero-command-row">
+              <span class="hero-prompt-prefix">&gt;_</span>
+              <input
+                id="overview-ask-input"
+                type="text"
+                placeholder="Ask Pico to audit a site, call a peer network, search memory, or distill a SKILL.md..."
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-overview-ask">Run Agent</button>
+            </div>
+            <div class="hero-command-hints">
+              <button type="button" class="ghost-chip" data-overview-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
+                Audit &amp; distill SKILL.md ↗
+              </button>
+              <button type="button" class="ghost-chip" data-overview-prompt="Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill.">
+                Call peer with consent card ↗
+              </button>
+              <button type="button" class="ghost-chip" data-overview-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
+                BM25 recall &amp; checkpoint ↗
+              </button>
+              <button type="button" class="ghost-chip" id="btn-run-interop-overview">
+                Run 7-rule MVP 0.3 check ↗
+              </button>
+            </div>
+          </section>
+
+          <!-- 2-Column Signature Telemetry Row -->
           <section class="telemetry-grid">
             <article class="card">
               <div class="card-head">
                 <div>
-                  <span class="card-eyebrow">Learning Loop Telemetry</span>
+                  <span class="card-eyebrow">Learning Loop Activity</span>
                   <div class="card-big-num" id="telemetry-total-ops">24</div>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-subtle btn-sm" id="btn-launch-workbench">Open Workbench →</button>
-                </div>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-launch-workbench">Workbench ↗</button>
               </div>
               <div class="chart-stage">
-                <svg id="dot-area-chart" class="dot-chart" viewBox="0 0 540 190" preserveAspectRatio="none" role="img" aria-label="Agent loop activity dot-matrix chart"></svg>
+                <svg id="dot-area-chart" class="dot-chart" viewBox="0 0 540 185" preserveAspectRatio="none" role="img" aria-label="Agent loop telemetry chart"></svg>
               </div>
               <div class="chart-legend">
-                <span><i class="swatch ok"></i> Delegations &amp; skill loads</span>
-                <span><i class="swatch dim"></i> Browser-local execution</span>
+                <span><i class="swatch ink"></i> Delegations &amp; skill loads</span>
+                <span><i class="swatch sage"></i> Verified completions</span>
                 <span class="mono-xs muted" id="telemetry-router-note">Router: Local Demo</span>
               </div>
             </article>
@@ -217,31 +235,29 @@
                   <span class="card-eyebrow">Open Agentic Mesh</span>
                   <div class="card-big-num" id="mesh-peers-count">5 + 3</div>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-subtle btn-sm" id="btn-run-interop-overview">Verify 7 Rules</button>
-                </div>
+                <a href="./pico_foundry.network.json" target="_blank" rel="noopener" class="btn btn-subtle btn-sm">.network.json ↗</a>
               </div>
               <div class="mesh-stage" id="mesh-stage">
-                <svg id="mesh-svg" class="mesh-svg" viewBox="0 0 540 190" role="img" aria-label="Interactive Open Agentic Web topology mesh"></svg>
+                <svg id="mesh-svg" class="mesh-svg" viewBox="0 0 540 185" role="img" aria-label="Interactive Open Agentic Web topology mesh"></svg>
                 <div class="mesh-tooltip" id="mesh-tooltip">
                   <strong id="mesh-tip-title">pico_orchestrator</strong>
                   <span id="mesh-tip-meta">front_man · click any node to run</span>
                 </div>
               </div>
               <div class="chart-legend">
-                <span><i class="swatch ok"></i> Local Neuro SAN agents</span>
-                <span><i class="swatch warn"></i> Consent-gated external peers</span>
-                <a href="./pico_foundry.network.json" target="_blank" rel="noopener" class="mono-xs accent-link">.network.json ↗</a>
+                <span><i class="swatch ink"></i> Local Neuro SAN agents</span>
+                <span><i class="swatch amber"></i> Consent-gated external peers</span>
+                <span class="mono-xs muted">Click node to run</span>
               </div>
             </article>
           </section>
 
-          <!-- Clean Agent Health & Roster Table -->
+          <!-- Clean Monochrome Agent Health & Network Roster -->
           <section class="card">
-            <div class="card-head table-head">
+            <div class="card-head">
               <div>
                 <h2 class="card-title">Agent Health &amp; Network Roster</h2>
-                <p class="muted-sm">Click any agent to launch a live workflow inside Workbench.</p>
+                <p class="muted-sm">Declarative Neuro SAN specialists and linked peer endpoints running locally in your browser.</p>
               </div>
               <div class="table-controls">
                 <button type="button" class="btn btn-subtle btn-sm" id="btn-quick-peer-demo">Test Peer Consent</button>
@@ -272,19 +288,19 @@
             <div class="workbench-main card">
               <div class="workbench-top">
                 <div class="scenario-strip" aria-label="Quick demo prompts">
-                  <button type="button" class="scenario-pill" data-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
+                  <button type="button" class="ghost-chip" data-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
                     Audit &amp; Distill Skill
                   </button>
-                  <button type="button" class="scenario-pill" data-prompt="Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill.">
+                  <button type="button" class="ghost-chip" data-prompt="Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill.">
                     Call Peer (Consent Card)
                   </button>
-                  <button type="button" class="scenario-pill" data-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
+                  <button type="button" class="ghost-chip" data-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
                     BM25 Recall &amp; Checkpoint
                   </button>
-                  <button type="button" class="scenario-pill" data-prompt="Verify the SHA-256 execution receipt chain and export a sanitized JSONL trajectory confirming zero sly_data leaks.">
+                  <button type="button" class="ghost-chip" data-prompt="Verify the SHA-256 execution receipt chain and export a sanitized JSONL trajectory confirming zero sly_data leaks.">
                     Verify SHA-256 Receipts
                   </button>
-                  <button type="button" class="scenario-pill" data-prompt="Roll back my context files to the latest safety checkpoint.">
+                  <button type="button" class="ghost-chip" data-prompt="Roll back my context files to the latest safety checkpoint.">
                     Irreversible Rollback
                   </button>
                 </div>
@@ -292,7 +308,7 @@
               </div>
 
               <div class="hop-bar" id="hop-bar">
-                <span class="status-dot ok" id="hop-dot"></span>
+                <span class="signal-dot ok" id="hop-dot"></span>
                 <span class="mono-xs" id="hop-text">Ready · pico_foundry.network.json loaded locally</span>
                 <span class="hop-nodes" id="hop-nodes"></span>
               </div>
@@ -310,7 +326,7 @@
                     Router: <strong id="composer-mode-label">Local Demo Engine</strong> ·
                     <button type="button" class="inline-link" id="btn-open-otari-inline">Connect Mozilla Otari / BYOK</button>
                   </span>
-                  <button type="submit" class="btn btn-primary" id="btn-send">Run ↵</button>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-send">Run ↵</button>
                 </div>
               </form>
             </div>
@@ -327,21 +343,21 @@
                   <button type="button" class="seg-btn" data-file="USER.md" role="tab">USER.md</button>
                   <button type="button" class="seg-btn" data-file="MEMORY.md" role="tab">MEMORY.md</button>
                 </div>
-                <span class="status-pill-tag ok" id="nudge-status">Nudge 0/3</span>
+                <span class="status-pill-tag neutral" id="nudge-status">Nudge 0/3</span>
               </div>
 
               <div class="memory-meter-row">
                 <span class="muted-sm" id="context-privacy-note">Private to browser · never forwarded to peers</span>
-                <span class="mono-xs" id="context-budget-text">0 / 2400 chars</span>
+                <span class="mono-xs muted" id="context-budget-text">0 / 2400 chars</span>
               </div>
               <div class="dot-matrix-bar wide" id="context-budget-dots"></div>
 
               <textarea id="context-editor" class="mono-editor" spellcheck="false" aria-label="Context Markdown editor"></textarea>
 
               <div class="action-bar">
-                <button type="button" class="btn btn-primary" id="btn-save-context">Save File</button>
-                <button type="button" class="btn btn-subtle" id="btn-checkpoint">Create Checkpoint</button>
-                <button type="button" class="btn btn-ghost" id="btn-rollback">Rollback Latest</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-context">Save File</button>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-checkpoint">Create Checkpoint</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-rollback">Rollback Latest</button>
               </div>
             </article>
 
@@ -354,7 +370,7 @@
                   </div>
                 </div>
                 <div class="input-row">
-                  <input id="fts-input" type="search" placeholder="Search e.g. Otari, CORS, Hermes, escrow..." />
+                  <input id="fts-input" type="search" placeholder="Search e.g. Otari, CORS, Hermes..." />
                   <button type="button" class="btn btn-primary btn-sm" id="btn-fts-search">Search</button>
                 </div>
                 <div class="fts-results" id="fts-results">
@@ -366,7 +382,7 @@
                 <div class="card-head">
                   <div>
                     <h2 class="card-title">Safety Checkpoints</h2>
-                    <p class="muted-sm">Auto-snapshotted before overwrites. Restoring triggers an irreversible runtime confirmation.</p>
+                    <p class="muted-sm">Auto-snapshotted before overwrites. Restoring requires runtime confirmation.</p>
                   </div>
                 </div>
                 <div class="checkpoint-list" id="checkpoint-list"></div>
@@ -426,10 +442,10 @@
                   <button type="button" class="btn btn-primary btn-sm" id="btn-audit-peer">Audit</button>
                 </div>
                 <div class="preset-row">
-                  <button type="button" class="scenario-pill" data-audit-url="__SELF__">This Site</button>
-                  <button type="button" class="scenario-pill" data-audit-url="http://localhost:8081/field_notes">Marrow Peer :8081</button>
-                  <button type="button" class="scenario-pill" data-audit-url="https://agent-atlas-phi.vercel.app/agent_atlas">Agent Atlas</button>
-                  <button type="button" class="scenario-pill" data-audit-url="https://akshit9162.github.io/rayo/rayo">Rayo</button>
+                  <button type="button" class="ghost-chip" data-audit-url="__SELF__">This Site</button>
+                  <button type="button" class="ghost-chip" data-audit-url="http://localhost:8081/field_notes">Marrow Peer :8081</button>
+                  <button type="button" class="ghost-chip" data-audit-url="https://agent-atlas-phi.vercel.app/agent_atlas">Agent Atlas</button>
+                  <button type="button" class="ghost-chip" data-audit-url="https://akshit9162.github.io/rayo/rayo">Rayo</button>
                 </div>
                 <div id="peer-audit-result" class="check-list"></div>
               </article>
