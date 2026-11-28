@@ -505,7 +505,8 @@ export async function serveActionBridge() {
   const registered = new Map();
 
   if (manifest.actions?.module) {
-    const modUrl = sameOriginAsset(location.href, manifest.actions.module);
+    // Resolve relative to the bridge page's directory (not ".../action-bridge.html/").
+    const modUrl = sameOriginAsset(new URL(".", location.href).href, manifest.actions.module);
     const mod = await import(modUrl);
     if (typeof mod.registerActions !== "function") {
       throw new Error("Bridge action module must export registerActions.");

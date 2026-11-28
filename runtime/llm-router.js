@@ -357,8 +357,12 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
     function: { name, arguments: JSON.stringify(args) },
   });
 
-  // 1. If we're running INSIDE a loaded external peer network (e.g. Marrow Field Notes)!
+  // 1. If we're running INSIDE a loaded external peer network (e.g. Marrow Field Notes or Agent Atlas)!
   if (networkName !== "pico_foundry") {
+    const groundedSummary =
+      networkName === "field_notes"
+        ? `Grounded peer response from ${networkName}: Latest Marrow Point Harbor field notes (2026-04): tide tables verified at 06:42 low / 12:55 high, fog clearing after 10:00, and peer action bridge is active for read-only observation lookups.`
+        : `Grounded peer response from ${networkName} (${agentName}): Peer manifest and declarative Neuro SAN graph validated against MVP Profile 0.3, loaded over CORS without credentials, and executed strictly inside the visitor's browser.`;
     return {
       demo: true,
       tool_calls: [],
@@ -366,7 +370,7 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
         `[${networkName} / ${agentName} — executed locally in caller's browser via caller's active router]`,
         `Received scoped request: "${lastUser.slice(0, 140)}".`,
         `Verified: No caller API key was transmitted and private context (sly_data) was empty by default.`,
-        `Grounded peer response from ${networkName}: Latest Marrow Point Harbor field notes (2026-04): tide tables verified at 06:42 low / 12:55 high, fog clearing after 10:00, and peer action bridge is active for read-only observation lookups.`,
+        groundedSummary,
       ].join("\n\n"),
     };
   }
@@ -480,15 +484,22 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
         ? new URL(".", location.href).href.replace(/\/+$/, "")
         : "http://localhost:8081");
 
-    // If explicitly asked to call the companion peer network
-    const peerTool = Array.from(toolNames).find((n) => n.startsWith("peer_"));
-    if (/call|field notes|companion|ask peer/i.test(lower) && peerTool && !calledNames.has(peerTool)) {
+    // If explicitly asked to call an external peer network
+    const wantsAtlas = /agent.?atlas|atlas/i.test(lower);
+    const peerTool = wantsAtlas
+      ? Array.from(toolNames).find((n) => n.includes("agent_atlas")) ||
+        Array.from(toolNames).find((n) => n.startsWith("peer_"))
+      : Array.from(toolNames).find((n) => n.includes("field_notes")) ||
+        Array.from(toolNames).find((n) => n.startsWith("peer_"));
+    if (/call|field notes|companion|ask peer|agent.?atlas/i.test(lower) && peerTool && !calledNames.has(peerTool)) {
       return {
         demo: true,
         content: "",
         tool_calls: [
           mkCall(peerTool, {
-            request: "Share today's Marrow Point harbor field notes and available bridge reads.",
+            request: wantsAtlas
+              ? "List featured Open Agentic Web peers and directory capabilities."
+              : "Share today's Marrow Point harbor field notes and available bridge reads.",
           }),
         ],
       };
@@ -531,7 +542,20 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
   if (toolResults.length === 0) {
     const planned = [];
 
-    if (/field notes|companion|call.*peer|partner/i.test(lower)) {
+    if (/agent.?atlas/i.test(lower)) {
+      if (toolNames.has("agent_peer_scout")) {
+        planned.push(mkCall("agent_peer_scout", { goal: lastUser }));
+      }
+      if (/distill|skill|save/i.test(lower) && toolNames.has("agent_skill_foundry")) {
+        planned.push(
+          mkCall("agent_skill_foundry", {
+            task: "distill",
+            skill_name: "agent-atlas-peer-discovery",
+            context: lastUser,
+          })
+        );
+      }
+    } else if (/field notes|companion|call.*peer|partner/i.test(lower)) {
       const localPeer = Array.from(toolNames).find((n) => n.includes("field_notes")) ||
         Array.from(toolNames).find((n) => n.startsWith("peer_"));
       if (localPeer) {

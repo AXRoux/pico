@@ -23,6 +23,22 @@ const VIEW_LABELS = {
   receipts: "[Receipts]",
 };
 
+const VIEW_SUBTITLES = {
+  overview: "Learning loop telemetry & agent mesh",
+  workbench: "Multi-agent runs with live delegation hops",
+  memory: "SOUL.md · USER.md · MEMORY.md, private to this browser",
+  skills: "agentskills.io SKILL.md procedures",
+  peers: "Consent-gated cross-origin interoperability",
+  receipts: "Hash-chained, secret-free audit trail",
+};
+
+const BAYER_4 = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+].map((row) => row.map((v) => (v + 0.5) / 16));
+
 const AGENT_ROSTER_META = [
   {
     id: "pico_orchestrator",
@@ -88,8 +104,16 @@ let chatHistory = [];
 let busy = false;
 let activeAgentsNow = new Set();
 let activitySeries = [18, 22, 20, 29, 34, 31, 42, 46, 40, 54, 62, 58, 70, 74];
+let rosterFilter = "";
+let chartGeom = null;
 
 const $ = (id) => document.getElementById(id);
+
+/** Read a design token from the active theme so charts always match CSS. */
+function cssVar(name, fallback = "#888") {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -101,6 +125,20 @@ function escapeHtml(str) {
 
 function getSiteBaseUrl() {
   return new URL(".", location.href).href.replace(/\/+$/, "");
+}
+
+function isLocalDevHost() {
+  return location.hostname === "localhost" || location.hostname === "127.0.0.1";
+}
+
+function getPeerDemoPrompt() {
+  return isLocalDevHost()
+    ? "Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill."
+    : "Call the live Open Agentic Web peer Agent Atlas to discover directory capabilities, then distill a reusable skill.";
+}
+
+function getMarrowPeerBaseUrl() {
+  return isLocalDevHost() ? "http://localhost:8081" : `${getSiteBaseUrl()}/demo-peer`;
 }
 
 function renderMarkdown(md) {
@@ -146,18 +184,19 @@ function downloadFile(filename, content, mime = "text/plain;charset=utf-8") {
 }
 
 /* ==========================================================================
-   Theme Switcher (Botanical Dark Obsidian / Crisp Mint-Alabaster Light)
+   Theme (Signal Graphite dark / Mint Paper light) & Sidebar Collapse
    ========================================================================== */
-function applyTheme(theme) {
+function applyTheme(theme, { persist = true } = {}) {
   const clean = theme === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", clean);
-  try {
-    localStorage.setItem("pico_theme_v1", clean);
-  } catch {
-    // ignore
+  if (persist) {
+    try {
+      localStorage.setItem("pico_theme_v1", clean);
+    } catch {
+      // ignore
+    }
   }
-  $("icon-sun").classList.toggle("hidden", clean === "light");
-  $("icon-moon").classList.toggle("hidden", clean === "dark");
+  $("btn-theme-toggle").setAttribute("aria-pressed", String(clean === "dark"));
   if (pico) {
     renderDotAreaChart();
     renderAgentMesh();
@@ -165,13 +204,33 @@ function applyTheme(theme) {
 }
 
 function initTheme() {
-  let saved = "dark";
+  // The inline <head> script already resolved ?theme= / localStorage / OS preference.
+  const resolved = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(resolved, { persist: false });
+
+  // Follow OS changes until the visitor makes an explicit choice.
+  const mq = window.matchMedia?.("(prefers-color-scheme: light)");
+  mq?.addEventListener?.("change", (e) => {
+    let explicit = null;
+    try {
+      explicit = localStorage.getItem("pico_theme_v1");
+    } catch {
+      explicit = null;
+    }
+    if (!explicit) applyTheme(e.matches ? "light" : "dark", { persist: false });
+  });
+}
+
+function setNavCollapsed(collapsed) {
+  document.documentElement.classList.toggle("nav-collapsed", collapsed);
+  const btn = $("btn-collapse-nav");
+  btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+  btn.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
   try {
-    saved = localStorage.getItem("pico_theme_v1") || "dark";
+    localStorage.setItem("pico_nav_collapsed_v1", collapsed ? "1" : "0");
   } catch {
-    saved = "dark";
+    // ignore
   }
-  applyTheme(saved);
 }
 
 /* ==========================================================================
@@ -181,6 +240,7 @@ function switchView(viewId) {
   if (!VIEW_LABELS[viewId]) return;
   currentView = viewId;
   $("view-title").textContent = VIEW_LABELS[viewId];
+  $("view-sub").textContent = VIEW_SUBTITLES[viewId] || "";
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === viewId);
@@ -202,19 +262,29 @@ function switchView(viewId) {
 }
 
 /* ==========================================================================
-   Dot-Matrix Visualizations (Signature Aesthetic from Reference Designs)
+   Dot-Matrix Visualizations
    ========================================================================== */
-function fillDotMatrix(container, totalCells, ratio, { warnThreshold = 0.82 } = {}) {
-  const filled = Math.max(0, Math.min(totalCells, Math.round(totalCells * ratio)));
-  const isWarn = ratio >= warnThreshold;
+
+/**
+ * Fill a column-major dot-matrix progress bar. Cells fill column by column so a
+ * multi-row bar reads left-to-right, with a dithered tail at the leading edge.
+ */
+function fillDotMatrix(container, totalCells, ratio, { warnThreshold = 0.86 } = {}) {
+  if (!container) return;
+  const clamped = Math.max(0, Math.min(1, ratio));
+  const filled = Math.round(totalCells * clamped);
+  const isWarn = clamped >= warnThreshold;
+  const rows = Math.max(1, getComputedStyle(container).gridTemplateRows.split(" ").filter(Boolean).length);
   let html = "";
   for (let i = 0; i < totalCells; i++) {
     let cls = "dm-cell";
+    const col = Math.floor(i / rows);
+    const row = i % rows;
     if (i < filled) {
       if (isWarn) cls += " warn";
-      else if (i >= Math.max(0, filled - 2)) cls += " tip";
+      else if (i >= filled - rows) cls += " tip";
       else cls += " on";
-    } else if (i === filled && ratio > 0) {
+    } else if (filled > 0 && i < filled + rows * 3 && (col + row) % 2 === 0) {
       cls += " mid";
     }
     html += `<span class="${cls}"></span>`;
@@ -222,169 +292,381 @@ function fillDotMatrix(container, totalCells, ratio, { warnThreshold = 0.82 } = 
   container.innerHTML = html;
 }
 
-/** Render the refined monochrome dot-matrix telemetry chart (with surgical sage active tip). */
+/** Collect filled squares into one path per opacity bucket (keeps the DOM light). */
+function squaresToPaths(buckets, fill) {
+  return buckets
+    .map((cells, i) => {
+      if (!cells.length) return "";
+      const opacity = (0.28 + (i / (buckets.length - 1)) * 0.72).toFixed(2);
+      const d = cells.map(([x, y, s]) => `M${x.toFixed(1)} ${y.toFixed(1)}h${s}v${s}h-${s}z`).join("");
+      return `<path d="${d}" fill="${fill}" opacity="${opacity}" />`;
+    })
+    .join("");
+}
+
+/** Dithered dot-matrix area chart with axis labels, glow line, and hover readout. */
 function renderDotAreaChart() {
   const svg = $("dot-area-chart");
-  if (!svg) return;
+  const stage = $("chart-stage");
+  if (!svg || !stage || !stage.clientWidth) return;
 
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const lineCol = isLight ? "#1a1c19" : "#e7e8e3";
-  const dotFill = isLight ? "#3a3d38" : "#cfd2cc";
-  const tipAccent = isLight ? "#357a4c" : "#b9d48b";
-  const gridDot = isLight ? "#deded9" : "#232522";
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-  const W = 540;
-  const H = 185;
-  const padX = 18;
-  const padTop = 20;
-  const padBottom = 18;
-  const plotW = W - padX * 2;
-  const plotH = H - padTop - padBottom;
+  const accent = cssVar("--chart-accent");
+  const lineCol = cssVar("--chart-line");
+  const gridCol = cssVar("--chart-grid");
+  const labelCol = cssVar("--chart-label");
 
-  const maxVal = Math.max(80, ...activitySeries);
-  const cols = 46;
-  const rows = 13;
-  const stepX = plotW / (cols - 1);
-  const stepY = plotH / (rows - 1);
-
+  const padL = 30;
+  const padR = 10;
+  const padT = 10;
+  const padB = 24;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxVal = 100;
+  const n = activitySeries.length;
+  const yOf = (v) => padT + (1 - v / maxVal) * plotH;
+  const xOf = (i) => padL + (i / (n - 1)) * plotW;
   const sampleAt = (t) => {
-    const idx = t * (activitySeries.length - 1);
-    const lo = Math.floor(idx);
-    const hi = Math.min(activitySeries.length - 1, lo + 1);
+    const idx = t * (n - 1);
+    const lo = Math.max(0, Math.min(n - 1, Math.floor(idx)));
+    const hi = Math.min(n - 1, lo + 1);
     const frac = idx - lo;
     return activitySeries[lo] * (1 - frac) + activitySeries[hi] * frac;
   };
 
-  let parts = [];
-  const linePts = [];
-
-  for (let c = 0; c < cols; c++) {
-    const t = c / (cols - 1);
-    const val = sampleAt(t);
-    const norm = val / maxVal;
-    const x = padX + c * stepX;
-    const curveY = padTop + (1 - norm) * plotH;
-    linePts.push(`${x.toFixed(1)},${curveY.toFixed(1)}`);
-    const isLeadingEdge = c >= cols - 4;
-
-    for (let r = 0; r < rows; r++) {
-      const y = padTop + r * stepY;
-      if (y >= curveY - 2) {
-        const depth = Math.max(0.14, (1 - (y - curveY) / (plotH * 1.05)) * (isLeadingEdge ? 0.85 : 0.42));
-        parts.push(
-          `<rect x="${(x - 1.7).toFixed(1)}" y="${(y - 1.7).toFixed(1)}" width="3.4" height="3.4" rx="0.9" fill="${isLeadingEdge ? tipAccent : dotFill}" opacity="${depth.toFixed(2)}" />`
-        );
-      } else {
-        parts.push(
-          `<rect x="${(x - 1.2).toFixed(1)}" y="${(y - 1.2).toFixed(1)}" width="2.4" height="2.4" rx="0.7" fill="${gridDot}" opacity="0.5" />`
-        );
-      }
-    }
-  }
-
-  parts.push(
-    `<polyline fill="none" stroke="${lineCol}" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" opacity="0.88" points="${linePts.join(" ")}" />`
-  );
-
-  const lastPt = linePts[linePts.length - 1].split(",");
-  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="6" fill="${tipAccent}" opacity="0.22" />`);
-  parts.push(`<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${tipAccent}" />`);
-
-  svg.innerHTML = parts.join("");
-}
-
-/** Render the restrained monochrome spatial agent mesh. */
-function renderAgentMesh() {
-  const svg = $("mesh-svg");
-  if (!svg) return;
-
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const nodeInk = isLight ? "#181917" : "#eceee9";
-  const frontSignal = isLight ? "#357a4c" : "#b9d48b";
-  const warn = isLight ? "#a66d1f" : "#d8a25e";
-  const bgDot = isLight ? "#dfdfda" : "#242623";
-  const lineCol = isLight ? "#c6c8c2" : "#343733";
-  const labelCol = isLight ? "#3b3e39" : "#b8bbb5";
-
-  const nodes = [
-    { id: "pico_orchestrator", x: 245, y: 82, r: 8, kind: "front", meta: "front_man · click any node to run" },
-    { id: "skill_foundry", x: 105, y: 42, r: 5.8, kind: "local", meta: "distills & refines agentskills.io SKILL.md" },
-    { id: "memory_curator", x: 105, y: 112, r: 5.8, kind: "local", meta: "SOUL/USER/MEMORY & BM25 cross-session recall" },
-    { id: "peer_scout", x: 374, y: 46, r: 5.8, kind: "local", meta: "audits MVP 0.3 peers & delegates queries" },
-    { id: "trajectory_auditor", x: 374, y: 120, r: 5.8, kind: "local", meta: "SHA-256 receipt verifier & JSONL export" },
-    { id: "field_notes", x: 480, y: 46, r: 5.5, kind: "peer", meta: "Origin :8081 · consent-gated peer network" },
-    { id: "agent_atlas", x: 480, y: 112, r: 5.2, kind: "peer", meta: "Public directory · consent-gated peer" },
-  ];
-
-  const edges = [
-    ["pico_orchestrator", "skill_foundry"],
-    ["pico_orchestrator", "memory_curator"],
-    ["pico_orchestrator", "peer_scout"],
-    ["pico_orchestrator", "trajectory_auditor"],
-    ["peer_scout", "field_notes"],
-    ["peer_scout", "agent_atlas"],
-  ];
-
-  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const parts = [];
 
-  for (let gx = 20; gx <= 520; gx += 18) {
-    for (let gy = 16; gy <= 168; gy += 16) {
-      parts.push(`<circle cx="${gx}" cy="${gy}" r="1.15" fill="${bgDot}" opacity="0.65" />`);
-    }
-  }
-
-  for (const [a, b] of edges) {
-    const na = byId[a];
-    const nb = byId[b];
-    const isPeerEdge = nb.kind === "peer";
+  // Dashed horizontal gridlines + y labels
+  for (let tick = 0; tick <= maxVal; tick += 20) {
+    const y = yOf(tick);
     parts.push(
-      `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${isPeerEdge ? warn : lineCol}" stroke-width="${isPeerEdge ? 1.2 : 1.4}" ${isPeerEdge ? 'stroke-dasharray="4 4"' : ""} opacity="${isPeerEdge ? 0.65 : 0.9}" />`
+      `<line x1="${padL}" x2="${W - padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-width="1" stroke-dasharray="2 4" />`,
+      `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="${labelCol}">${tick}</text>`
     );
   }
 
+  // X labels (relative run index)
+  for (let i = 0; i < n; i++) {
+    if (i % 2 !== 1 && i !== n - 1) continue;
+    if (i === n - 2) continue;
+    const label = i === n - 1 ? "now" : `-${n - 1 - i}`;
+    parts.push(
+      `<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="${labelCol}">${label}</text>`
+    );
+  }
+
+  // Ordered-dither fill under the curve: dense at the line, sparse toward the floor
+  const pitch = 5;
+  const size = 3.4;
+  const cols = Math.floor(plotW / pitch);
+  const rows = Math.floor(plotH / pitch);
+  const buckets = [[], [], [], [], []];
+  const floor = padT + plotH;
+  for (let c = 0; c <= cols; c++) {
+    const cx = padL + c * pitch;
+    const curveY = yOf(sampleAt((cx - padL) / plotW));
+    for (let r = 0; r <= rows; r++) {
+      const cy = padT + r * pitch;
+      if (cy < curveY + 1) continue;
+      const depth = (cy - curveY) / Math.max(1, floor - curveY);
+      const density = 1 - Math.pow(depth, 0.85) * 0.9;
+      if (density < BAYER_4[r % 4][c % 4]) continue;
+      const bucket = Math.min(4, Math.max(0, Math.round((1 - depth) * 4)));
+      buckets[bucket].push([cx - size / 2, cy - size / 2, size]);
+    }
+  }
+  parts.push(squaresToPaths(buckets, accent));
+
+  // Glowing polyline on top
+  const pts = activitySeries.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+  parts.push(
+    `<polyline fill="none" stroke="${accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.18" points="${pts}" />`,
+    `<polyline fill="none" stroke="${lineCol}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />`
+  );
+
+  // Live head marker
+  const lx = xOf(n - 1);
+  const ly = yOf(activitySeries[n - 1]);
+  parts.push(
+    `<circle class="chart-pulse" cx="${lx}" cy="${ly}" r="5" fill="${accent}" />`,
+    `<circle cx="${lx}" cy="${ly}" r="3.6" fill="${lineCol}" stroke="${accent}" stroke-width="1.5" />`
+  );
+
+  // Hover affordances (hidden until pointer moves)
+  parts.push(
+    `<line id="chart-guide" class="chart-guide" x1="0" x2="0" y1="${padT}" y2="${floor}" visibility="hidden" />`,
+    `<circle id="chart-hover-dot" r="4" fill="${lineCol}" stroke="${accent}" stroke-width="2" visibility="hidden" />`
+  );
+
+  svg.innerHTML = parts.join("");
+  chartGeom = { padL, plotW, n, xOf, yOf };
+}
+
+function bindChartHover() {
+  const stage = $("chart-stage");
+  const tip = $("chart-tip");
+  if (!stage || !tip) return;
+
+  const hide = () => {
+    tip.classList.remove("show");
+    $("chart-guide")?.setAttribute("visibility", "hidden");
+    $("chart-hover-dot")?.setAttribute("visibility", "hidden");
+  };
+
+  stage.addEventListener("pointermove", (e) => {
+    if (!chartGeom) return;
+    const rect = stage.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const { padL, plotW, n, xOf, yOf } = chartGeom;
+    const idx = Math.max(0, Math.min(n - 1, Math.round(((mx - padL) / plotW) * (n - 1))));
+    const x = xOf(idx);
+    const v = activitySeries[idx];
+    const y = yOf(v);
+    const guide = $("chart-guide");
+    const dot = $("chart-hover-dot");
+    if (guide) {
+      guide.setAttribute("x1", x);
+      guide.setAttribute("x2", x);
+      guide.setAttribute("visibility", "visible");
+    }
+    if (dot) {
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      dot.setAttribute("visibility", "visible");
+    }
+    const label = idx === n - 1 ? "Latest run" : `Run ${idx - (n - 1)}`;
+    tip.innerHTML = `<b>${Math.round(v)}</b>${label} · loop ops`;
+    tip.style.left = `${Math.max(60, Math.min(rect.width - 60, x))}px`;
+    tip.style.top = `${y}px`;
+    tip.classList.add("show");
+  });
+  stage.addEventListener("pointerleave", hide);
+}
+
+const MESH_NODES = [
+  { id: "pico_orchestrator", fx: 0.42, fy: 0.5, kind: "front", label: "bottom", meta: "front_man · routes every request" },
+  { id: "skill_foundry", fx: 0.13, fy: 0.24, kind: "local", label: "top", meta: "Distills agentskills.io SKILL.md" },
+  { id: "memory_curator", fx: 0.13, fy: 0.78, kind: "local", label: "bottom", meta: "SOUL · USER · MEMORY + BM25 recall" },
+  { id: "peer_scout", fx: 0.66, fy: 0.26, kind: "local", label: "top", meta: "Audits MVP 0.3 peers via CORS" },
+  { id: "trajectory_auditor", fx: 0.66, fy: 0.76, kind: "local", label: "bottom", meta: "SHA-256 receipts & JSONL export" },
+  { id: "field_notes", fx: 0.91, fy: 0.16, kind: "peer", label: "top", meta: "Origin :8081 · consent-gated" },
+  { id: "agent_atlas", fx: 0.91, fy: 0.5, kind: "peer", label: "bottom", meta: "Public directory · consent-gated" },
+  { id: "rayo", fx: 0.91, fy: 0.84, kind: "peer", label: "bottom", meta: "GitHub Pages · consent-gated" },
+];
+
+const MESH_EDGES = [
+  ["pico_orchestrator", "skill_foundry"],
+  ["pico_orchestrator", "memory_curator"],
+  ["pico_orchestrator", "peer_scout"],
+  ["pico_orchestrator", "trajectory_auditor"],
+  ["peer_scout", "field_notes"],
+  ["peer_scout", "agent_atlas"],
+  ["peer_scout", "rayo"],
+];
+
+let meshHoverId = null;
+
+/** Pixel-grid agent mesh: dots glow near agents like a dot-matrix map. */
+function renderAgentMesh() {
+  const svg = $("mesh-svg");
+  const stage = $("mesh-stage");
+  if (!svg || !stage || !stage.clientWidth) return;
+
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const accent = cssVar("--chart-accent");
+  const peerCol = cssVar("--chart-peer");
+  const offDot = cssVar("--dot-off");
+  const edgeCol = cssVar("--chart-edge");
+  const labelCol = cssVar("--ink-2");
+  const cardCol = cssVar("--card");
+
+  const padX = 26;
+  const padY = 26;
+  const nodes = MESH_NODES.map((n) => ({
+    ...n,
+    x: padX + n.fx * (W - padX * 2),
+    y: padY + n.fy * (H - padY * 2),
+  }));
+  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const parts = [];
+
+  // Background pixel grid with heat glow around nodes
+  const pitch = 9;
+  const radius = 54;
+  const offPath = [];
+  const glowBuckets = { local: [[], [], [], []], peer: [[], [], [], []] };
+  for (let gx = pitch / 2; gx < W; gx += pitch) {
+    for (let gy = pitch / 2; gy < H; gy += pitch) {
+      let best = Infinity;
+      let kind = "local";
+      for (const n of nodes) {
+        const d = Math.hypot(n.x - gx, n.y - gy) * (n.kind === "front" ? 0.8 : 1);
+        if (d < best) {
+          best = d;
+          kind = n.kind === "peer" ? "peer" : "local";
+        }
+      }
+      if (best < radius) {
+        const heat = 1 - best / radius;
+        const b = Math.min(3, Math.floor(heat * 4));
+        glowBuckets[kind][b].push([gx - 1.6, gy - 1.6, 3.2]);
+      } else {
+        offPath.push(`M${(gx - 1.2).toFixed(1)} ${(gy - 1.2).toFixed(1)}h2.4v2.4h-2.4z`);
+      }
+    }
+  }
+  parts.push(`<path d="${offPath.join("")}" fill="${offDot}" />`);
+  for (const [kind, buckets] of Object.entries(glowBuckets)) {
+    const col = kind === "peer" ? peerCol : accent;
+    buckets.forEach((cells, i) => {
+      if (!cells.length) return;
+      const d = cells.map(([x, y, s]) => `M${x.toFixed(1)} ${y.toFixed(1)}h${s}v${s}h-${s}z`).join("");
+      parts.push(`<path d="${d}" fill="${col}" opacity="${(0.12 + i * 0.13).toFixed(2)}" />`);
+    });
+  }
+
+  // Curved edges
+  for (const [a, b] of MESH_EDGES) {
+    const na = byId[a];
+    const nb = byId[b];
+    const isPeer = nb.kind === "peer";
+    const active = activeAgentsNow.has(b) || (isPeer && activeAgentsNow.has("field_notes") && b === "field_notes");
+    const mx = (na.x + nb.x) / 2;
+    parts.push(
+      `<path class="mesh-edge${active ? " active" : ""}" d="M${na.x} ${na.y} C${mx} ${na.y}, ${mx} ${nb.y}, ${nb.x} ${nb.y}" fill="none" stroke="${isPeer ? peerCol : edgeCol}" stroke-width="1.3" ${isPeer && !active ? 'stroke-dasharray="3 4" opacity="0.75"' : ""} />`
+    );
+  }
+
+  // Square pixel markers
   for (const n of nodes) {
-    const col = n.kind === "peer" ? warn : n.kind === "front" ? frontSignal : nodeInk;
+    const col = n.kind === "peer" ? peerCol : accent;
+    const s = n.kind === "front" ? 14 : 10;
+    const inner = n.kind === "front" ? 6 : 4;
     const isActive = activeAgentsNow.has(n.id);
+    const ly = n.label === "top" ? n.y - s / 2 - 9 : n.y + s / 2 + 16;
     parts.push(`
-      <g class="mesh-node" data-node="${n.id}" data-meta="${escapeHtml(n.meta)}" style="cursor:pointer">
-        <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isActive ? 10 : 6)}" fill="${col}" opacity="${isActive ? 0.24 : 0.11}" />
-        <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${col}" />
-        <text x="${n.x}" y="${n.y - n.r - 7}" text-anchor="middle" fill="${labelCol}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">${n.id}</text>
+      <g class="mesh-node${isActive ? " active" : ""}" data-node="${n.id}" data-meta="${escapeHtml(n.meta)}" tabindex="0" role="button" aria-label="${n.id}">
+        <circle class="halo" cx="${n.x}" cy="${n.y}" r="${s + 6}" fill="${col}" opacity="${isActive ? 0.3 : 0.12}" />
+        <rect x="${n.x - s / 2}" y="${n.y - s / 2}" width="${s}" height="${s}" rx="2.5" fill="${cardCol}" stroke="${col}" stroke-width="1.6" />
+        <rect x="${n.x - inner / 2}" y="${n.y - inner / 2}" width="${inner}" height="${inner}" rx="1" fill="${col}" />
+        <text x="${n.x}" y="${ly}" text-anchor="middle" fill="${labelCol}" font-size="10.5" font-weight="500">${n.id}</text>
       </g>
     `);
   }
 
+  parts.push(`<line id="mesh-connector" stroke-width="1" stroke-dasharray="2 3" opacity="0.9" visibility="hidden" />`);
   svg.innerHTML = parts.join("");
 
+  const tip = $("mesh-tooltip");
+  // Obstacles: every node marker plus its label box
+  const obstacles = nodes.map((n) => {
+    const lw = n.id.length * 6.4;
+    const ly = n.label === "top" ? n.y - 26 : n.y - 8;
+    return { x: n.x - Math.max(lw / 2, 12), y: ly, w: Math.max(lw, 24), h: 36 };
+  });
+  const overlap = (a, b) =>
+    Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+    Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+  // Callout: grid-search the stage for the nearest spot that clears every node + label,
+  // then draw a connector from the node to the card's closest edge.
+  const placeTip = (node) => {
+    $("mesh-tip-title").textContent = node.id;
+    $("mesh-tip-meta").textContent =
+      node.kind === "front" ? node.meta : `${node.meta} · click to run`;
+    const tipW = tip.offsetWidth || 190;
+    const tipH = tip.offsetHeight || 48;
+    let best = null;
+    for (let x = 4; x <= W - tipW - 4; x += 8) {
+      for (let y = 4; y <= H - tipH - 4; y += 6) {
+        const r = { x, y, w: tipW, h: tipH };
+        const hit = obstacles.reduce((sum, o, i) => sum + overlap(r, o) * (nodes[i].id === node.id ? 12 : 1), 0);
+        const cx = Math.max(x, Math.min(node.x, x + tipW));
+        const cy = Math.max(y, Math.min(node.y, y + tipH));
+        const dist = Math.hypot(cx - node.x, cy - node.y);
+        const cost = hit * 40 + dist + (dist < 18 ? 400 : 0);
+        if (!best || cost < best.cost) best = { x, y, cx, cy, cost };
+      }
+    }
+    tip.style.left = `${best.x}px`;
+    tip.style.top = `${best.y}px`;
+    const link = svg.querySelector("#mesh-connector");
+    if (link) {
+      link.setAttribute("x1", node.x);
+      link.setAttribute("y1", node.y);
+      link.setAttribute("x2", best.cx);
+      link.setAttribute("y2", best.cy);
+      link.setAttribute("stroke", node.kind === "peer" ? peerCol : accent);
+    }
+  };
+  const showTip = (node) => {
+    placeTip(node);
+    tip.classList.add("show");
+    svg.querySelector("#mesh-connector")?.setAttribute("visibility", "visible");
+  };
+  const hideTip = () => {
+    meshHoverId = null;
+    tip.classList.remove("show");
+    svg.querySelector("#mesh-connector")?.setAttribute("visibility", "hidden");
+  };
+  if (meshHoverId && byId[meshHoverId]) showTip(byId[meshHoverId]);
+  else hideTip();
+
   svg.querySelectorAll(".mesh-node").forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      $("mesh-tip-title").textContent = el.dataset.node;
-      $("mesh-tip-meta").textContent = el.dataset.meta;
-    });
-    el.addEventListener("click", () => {
+    const node = byId[el.dataset.node];
+    const run = () => {
+      if (el.dataset.node === "agent_atlas") {
+        switchView("workbench");
+        sendChatMessage("Call the live Open Agentic Web peer Agent Atlas to discover directory capabilities, then distill a reusable skill.");
+        return;
+      }
       const entry = AGENT_ROSTER_META.find((a) => a.id === el.dataset.node);
       if (entry) {
         switchView("workbench");
-        sendChatMessage(entry.prompt);
+        sendChatMessage(entry.id === "field_notes" ? getPeerDemoPrompt() : entry.prompt);
       } else {
         switchView("peers");
+      }
+    };
+    el.addEventListener("mouseenter", () => {
+      meshHoverId = node.id;
+      showTip(node);
+    });
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("focus", () => showTip(node));
+    el.addEventListener("blur", hideTip);
+    el.addEventListener("click", run);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        run();
       }
     });
   });
 }
 
+/** Column-major 3-row readiness matrix with a dithered leading edge. */
 function renderMiniMatrixHtml(pct, isPeer = false) {
-  const total = 48;
-  const filled = Math.round((pct / 100) * total);
-  let html = '<div class="mini-matrix">';
-  for (let i = 0; i < total; i++) {
-    let cls = "";
-    if (i < filled) {
-      if (isPeer) cls = i >= filled - 4 ? "warn" : "on";
-      else cls = i >= filled - 4 ? "tip" : "on";
+  const cols = 30;
+  const rows = 3;
+  const filledCols = Math.round((pct / 100) * cols);
+  const onCls = isPeer ? "warn" : "on";
+  const midCls = isPeer ? "warn-mid" : "mid";
+  let html = '<div class="mini-matrix" aria-hidden="true">';
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      let cls = "";
+      if (c < filledCols - 2) cls = onCls;
+      else if (c < filledCols) cls = (c + r) % 2 === 0 ? onCls : midCls;
+      else if (c < filledCols + 2 && (c + r) % 2 === 0) cls = midCls;
+      html += `<i class="${cls}"></i>`;
     }
-    html += `<i class="${cls}"></i>`;
   }
   html += "</div>";
   return html;
@@ -395,37 +677,47 @@ function renderRosterTable() {
   if (!tbody) return;
   tbody.innerHTML = "";
 
-  for (const item of AGENT_ROSTER_META) {
+  const q = rosterFilter.trim().toLowerCase();
+  const rows = AGENT_ROSTER_META.filter(
+    (item) => !q || [item.id, item.role, item.boundary, item.kind].some((s) => s.toLowerCase().includes(q))
+  );
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr class="roster-empty"><td colspan="6">No agents match "${escapeHtml(rosterFilter)}"</td></tr>`;
+    return;
+  }
+
+  for (const item of rows) {
     const isActive = activeAgentsNow.has(item.id);
-    const statusLabel = isActive
-      ? "Running"
-      : item.kind === "peer"
-        ? "Consent-Gated"
-        : "Healthy";
-    const statusCls = isActive ? "info" : item.kind === "peer" ? "warn" : "ok";
+    const isPeer = item.kind === "peer";
+    const statusLabel = isActive ? "Running" : isPeer ? "Consent-gated" : "Healthy";
+    const statusCls = isActive ? "info" : isPeer ? "warn" : "ok";
 
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>
         <div class="agent-cell">
-          <span class="agent-badge-icon ${item.kind === "peer" ? "peer" : ""}">${item.initials}</span>
-          <strong>${escapeHtml(item.id)}</strong>
+          <span class="agent-avatar ${isPeer ? "peer" : ""}">${item.initials}</span>
+          <div>
+            <strong>${escapeHtml(item.id)}</strong>
+            <small>${isPeer ? "external peer" : "local agent"}</small>
+          </div>
         </div>
       </td>
-      <td class="muted">${escapeHtml(item.role)}</td>
-      <td><span class="status-pill-tag ${statusCls}">${statusLabel}</span></td>
+      <td class="td-muted">${escapeHtml(item.role)}</td>
+      <td><span class="status-pill-tag wide ${statusCls}"><span class="pill-dot"></span>${statusLabel}</span></td>
       <td>
         <div class="readiness-cell">
-          ${renderMiniMatrixHtml(item.readiness, item.kind === "peer")}
-          <span class="mono-xs muted">${item.readiness}%</span>
+          ${renderMiniMatrixHtml(item.readiness, isPeer)}
+          <span class="mono-xs">${item.readiness}%</span>
         </div>
       </td>
-      <td><span class="mono-xs muted">${escapeHtml(item.boundary)}</span></td>
-      <td><button type="button" class="btn btn-subtle btn-sm" data-run-agent="${item.id}">Run →</button></td>
+      <td class="td-dim">${escapeHtml(item.boundary)}</td>
+      <td class="td-right"><button type="button" class="btn btn-subtle btn-sm" data-run-agent="${item.id}">Run →</button></td>
     `;
     tr.querySelector("[data-run-agent]").addEventListener("click", () => {
       switchView("workbench");
-      sendChatMessage(item.prompt);
+      sendChatMessage(item.id === "field_notes" ? getPeerDemoPrompt() : item.prompt);
     });
     tbody.append(tr);
   }
@@ -449,7 +741,7 @@ function renderSidebarAndChrome() {
   const totalChars = memSnap.files.reduce((sum, f) => sum + f.length, 0);
   const totalBudget = memSnap.files.reduce((sum, f) => sum + f.budget, 0);
   const ratio = totalChars / Math.max(1, totalBudget);
-  fillDotMatrix($("sidebar-budget-dots"), 44, ratio);
+  fillDotMatrix($("sidebar-budget-dots"), 52, ratio);
   $("sidebar-budget-chars").textContent = `${totalChars} / ${(totalBudget / 1000).toFixed(1)}K`;
   $("sidebar-nudge-text").textContent = memSnap.nudgeDue
     ? `Nudge DUE`
@@ -468,10 +760,17 @@ function renderSidebarAndChrome() {
   $("telemetry-router-note").textContent = `Router: ${llmCfg.isDemo ? "Local Demo" : llmCfg.model}`;
 
   // Peer policy pill
-  $("peer-policy-label").textContent =
-    pico.engine.peerPolicyMode === "closed"
-      ? `Closed Policy (${pico.engine.allowedPeers.size})`
-      : "Open Policy";
+  const closed = pico.engine.peerPolicyMode === "closed";
+  $("peer-policy-label").textContent = closed
+    ? `Closed Policy (${pico.engine.allowedPeers.size})`
+    : "Open Policy";
+  $("btn-peer-policy").querySelector(".signal-dot").className = `signal-dot ${closed ? "ok" : "warn"}`;
+
+  // Hero environment chips
+  $("env-router").textContent = llmCfg.isDemo ? "Local Demo" : llmCfg.model;
+  $("env-policy").textContent = closed ? `Closed · ${pico.engine.allowedPeers.size}` : "Open";
+  const receiptCount = pico.ledger.entries.length;
+  $("env-chain").textContent = `${receiptCount} receipt${receiptCount === 1 ? "" : "s"}`;
 }
 
 function renderOverview() {
@@ -481,11 +780,17 @@ function renderOverview() {
 
   $("kpi-agents").textContent = String(pico.network.tools.length);
   $("kpi-skills").textContent = String(skillsIdx.length);
-  $("kpi-skills-uses").textContent = `${totalUses} uses`;
+  $("kpi-skills-uses").textContent = `↑ ${totalUses} uses`;
   $("kpi-receipts").textContent = String(pico.ledger.entries.length);
-  $("telemetry-total-ops").textContent = String(
-    24 + memSnap.totalTurns * 4 + pico.ledger.entries.length
-  );
+  $("mesh-peers-count").innerHTML = `${pico.network.tools.length}<span class="dim"> + 3</span>`;
+  const ops = 24 + memSnap.totalTurns * 4 + pico.ledger.entries.length;
+  $("telemetry-total-ops").innerHTML = `${ops.toLocaleString()}<span class="dim"> ops</span>`;
+  $("telemetry-delta").textContent = `↑ ${memSnap.totalTurns} run${memSnap.totalTurns === 1 ? "" : "s"} this session`;
+  const closed = pico.engine.peerPolicyMode === "closed";
+  $("mesh-policy-note").textContent = closed
+    ? `Closed policy · ${pico.engine.allowedPeers.size} allowed`
+    : "Open policy · consent per call";
+  $("mesh-policy-note").className = `delta ${closed ? "" : "warn"}`;
 
   renderDotAreaChart();
   renderAgentMesh();
@@ -502,7 +807,7 @@ function renderMemoryView() {
     ? "Private to browser · never forwarded to peers"
     : "Agent persona · local browser context";
   $("context-budget-text").textContent = `${meta.length} / ${meta.budget} chars`;
-  fillDotMatrix($("context-budget-dots"), 40, meta.length / Math.max(1, meta.budget));
+  fillDotMatrix($("context-budget-dots"), 3 * 72, meta.length / Math.max(1, meta.budget));
 
   const nudgeEl = $("nudge-status");
   nudgeEl.textContent = snap.nudgeDue
@@ -514,7 +819,7 @@ function renderMemoryView() {
 
   const cpBox = $("checkpoint-list");
   if (!snap.checkpoints.length) {
-    cpBox.innerHTML = `<p class="muted-sm">No checkpoints created yet. Click Create Checkpoint or overwrite a context file.</p>`;
+    cpBox.innerHTML = `<div class="empty-state">No checkpoints yet. Click <strong>Create checkpoint</strong> or overwrite a context file.</div>`;
   } else {
     cpBox.innerHTML = snap.checkpoints
       .slice(0, 6)
@@ -539,7 +844,7 @@ function renderSkillsView() {
   list.innerHTML = "";
 
   if (!items.length) {
-    list.innerHTML = `<p class="muted-sm">No matching skills found.</p>`;
+    list.innerHTML = `<div class="empty-state">No matching skills found.</div>`;
     return;
   }
 
@@ -549,7 +854,7 @@ function renderSkillsView() {
     card.innerHTML = `
       <div class="skill-card-head">
         <strong>${escapeHtml(s.name)}</strong>
-        <span class="status-pill-tag ok">v${escapeHtml(s.version)} · ${s.usageCount || 0}×</span>
+        <span class="status-pill-tag ok">v${escapeHtml(s.version)} · ${s.usageCount || 0}× used</span>
       </div>
       <p>${escapeHtml(s.description)}</p>
       <div class="tag-row">
@@ -577,7 +882,7 @@ function renderReceiptsView() {
   const entries = [...pico.ledger.entries].reverse();
 
   if (!entries.length) {
-    container.innerHTML = `<p class="muted-sm">Run any workflow in Workbench or click Verify 7 Rules to generate SHA-256 hash-chained receipts.</p>`;
+    container.innerHTML = `<div class="empty-state">No receipts yet. Run any workflow in the Workbench or the 7-rule MVP 0.3 check to generate SHA-256 hash-chained receipts.</div>`;
     return;
   }
 
@@ -614,22 +919,33 @@ function appendMessage(role, content, meta = {}) {
 
   const label =
     role === "user"
-      ? "Visitor"
+      ? "You"
       : role === "assistant"
-        ? "Pico · pico_orchestrator"
+        ? "pico_orchestrator"
         : role === "error"
-          ? "Runtime Fail-Closed"
-          : "System";
+          ? "runtime · fail-closed"
+          : "system";
+  const avatarGlyph = { user: "Y", assistant: "P", error: "!", system: "i" }[role] || "·";
+
+  const avatar = document.createElement("span");
+  avatar.className = "msg-avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  avatar.textContent = avatarGlyph;
+  div.append(avatar);
+
+  const content$ = document.createElement("div");
+  content$.className = "msg-content";
+  div.append(content$);
 
   const head = document.createElement("div");
   head.className = "msg-head";
-  head.innerHTML = `<strong>${escapeHtml(label)}</strong><span class="mono-xs">${new Date().toLocaleTimeString()}</span>`;
-  div.append(head);
+  head.innerHTML = `<strong>${escapeHtml(label)}</strong><span class="mono-xs">${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>`;
+  content$.append(head);
 
   const body = document.createElement("div");
   body.className = "msg-body";
   body.innerHTML = role === "user" ? `<p>${escapeHtml(content)}</p>` : renderMarkdown(content);
-  div.append(body);
+  content$.append(body);
 
   if (meta.stats || meta.receiptHash) {
     const footer = document.createElement("div");
@@ -647,7 +963,7 @@ function appendMessage(role, content, meta = {}) {
       parts.push(`sha256:${meta.receiptHash.slice(0, 14)}`);
     }
     footer.textContent = parts.join("  ·  ");
-    div.append(footer);
+    content$.append(footer);
   }
 
   stream.append(div);
@@ -803,15 +1119,20 @@ function openLlmModal() {
    Live Peer Audit & MVP Profile 0.3 §6 7-Check Interop Suite
    ========================================================================== */
 async function runPeerAudit(url) {
-  const target = url === "__SELF__" ? getSiteBaseUrl() : url.trim();
+  const target =
+    url === "__SELF__"
+      ? getSiteBaseUrl()
+      : url === "__MARROW__"
+        ? `${getMarrowPeerBaseUrl()}/field_notes`
+        : url.trim();
   if (!target) return;
   $("peer-audit-url").value = target;
   const box = $("peer-audit-result");
-  box.innerHTML = `<p class="muted-sm">Auditing ${escapeHtml(target)}...</p>`;
+  box.innerHTML = `<div class="empty-state">Auditing ${escapeHtml(target)}…</div>`;
 
   const report = await pico.auditPeer(target);
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0;">
+    <div class="audit-head">
       <strong>${escapeHtml(report.brand || report.url)}</strong>
       <span class="status-pill-tag ${report.ok ? "ok" : "danger"}">${escapeHtml(report.verdict)} · ${report.score}%</span>
     </div>
@@ -833,7 +1154,7 @@ async function runPeerAudit(url) {
 async function runMvpInteropSuite() {
   switchView("peers");
   const container = $("interop-results");
-  container.innerHTML = `<p class="muted-sm">Running all 7 MVP Profile 0.3 §6 checks...</p>`;
+  container.innerHTML = `<div class="empty-state">Running all 7 MVP Profile 0.3 §6 checks…</div>`;
 
   const results = [];
 
@@ -959,8 +1280,10 @@ async function runMvpInteropSuite() {
   });
 
   const passedCount = results.filter((r) => r.pass).length;
-  $("kpi-conformance").textContent = `${Math.round((passedCount / results.length) * 100)}%`;
-  $("kpi-conformance-delta").textContent = `${passedCount}/${results.length} rules`;
+  const allPass = passedCount === results.length;
+  $("kpi-conformance").innerHTML = `${Math.round((passedCount / results.length) * 100)}<span class="dim">%</span>`;
+  $("kpi-conformance-delta").textContent = `${allPass ? "↑ " : "↓ "}${passedCount}/${results.length} rules`;
+  $("kpi-conformance-delta").className = `delta ${allPass ? "" : "danger"}`;
 
   container.innerHTML = results
     .map(
@@ -988,6 +1311,29 @@ function bindEvents() {
   });
   $("btn-open-nav").addEventListener("click", () => $("sidebar").classList.add("open"));
   $("btn-close-nav").addEventListener("click", () => $("sidebar").classList.remove("open"));
+  $("nav-scrim").addEventListener("click", () => $("sidebar").classList.remove("open"));
+  $("btn-collapse-nav").addEventListener("click", () => {
+    setNavCollapsed(!document.documentElement.classList.contains("nav-collapsed"));
+  });
+
+  // "/" or Cmd/Ctrl+K focuses the global ask bar; Escape closes the mobile drawer
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target?.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable;
+    if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
+      e.preventDefault();
+      const target = currentView === "overview" ? $("overview-ask-input") : $("global-command");
+      (target.offsetParent ? target : $("chat-input")).focus();
+    } else if (e.key === "Escape") {
+      $("sidebar").classList.remove("open");
+    }
+  });
+
+  // Roster filter
+  $("roster-search").addEventListener("input", (e) => {
+    rosterFilter = e.target.value;
+    renderRosterTable();
+  });
 
   // Theme toggle
   $("btn-theme-toggle").addEventListener("click", () => {
@@ -1020,8 +1366,9 @@ function bindEvents() {
   });
   document.querySelectorAll("[data-overview-prompt]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const prompt = btn.dataset.overviewPrompt === "__PEER_DEMO__" ? getPeerDemoPrompt() : btn.dataset.overviewPrompt;
       switchView("workbench");
-      sendChatMessage(btn.dataset.overviewPrompt);
+      sendChatMessage(prompt);
     });
   });
 
@@ -1029,9 +1376,7 @@ function bindEvents() {
   $("btn-run-interop-overview").addEventListener("click", runMvpInteropSuite);
   $("btn-quick-peer-demo").addEventListener("click", () => {
     switchView("workbench");
-    sendChatMessage(
-      "Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill."
-    );
+    sendChatMessage(getPeerDemoPrompt());
   });
   $("btn-quick-distill-demo").addEventListener("click", () => {
     switchView("workbench");
@@ -1059,7 +1404,10 @@ function bindEvents() {
     }
   });
   document.querySelectorAll(".ghost-chip[data-prompt]").forEach((btn) => {
-    btn.addEventListener("click", () => sendChatMessage(btn.dataset.prompt));
+    btn.addEventListener("click", () => {
+      const prompt = btn.dataset.prompt === "__PEER_DEMO__" ? getPeerDemoPrompt() : btn.dataset.prompt;
+      sendChatMessage(prompt);
+    });
   });
   $("btn-clear-chat").addEventListener("click", () => {
     chatHistory = [];
@@ -1209,7 +1557,7 @@ function bindEvents() {
     probeBridge(new URL("./bridge/action-bridge.html", location.href).href, "list_public_skills")
   );
   $("btn-probe-peer-bridge").addEventListener("click", () =>
-    probeBridge("http://localhost:8081/bridge/action-bridge.html", "get_field_notes")
+    probeBridge(`${getMarrowPeerBaseUrl()}/bridge/action-bridge.html`, "get_field_notes")
   );
 
   $("btn-copy-sdk").addEventListener("click", async () => {
@@ -1289,6 +1637,24 @@ function bindEvents() {
    ========================================================================== */
 async function boot() {
   initTheme();
+  setNavCollapsed(document.documentElement.classList.contains("nav-collapsed"));
+  bindChartHover();
+
+  // Re-render pixel-accurate SVGs whenever their stage resizes (sidebar collapse, window resize)
+  if ("ResizeObserver" in window) {
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (!pico || currentView !== "overview") return;
+        renderDotAreaChart();
+        renderAgentMesh();
+      });
+    });
+    ro.observe($("chart-stage"));
+    ro.observe($("mesh-stage"));
+  }
+
   try {
     pico = await createPicoHarness({
       manifestUrl: "./agent-manifest.json",

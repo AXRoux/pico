@@ -1,74 +1,498 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Marrow Field Notes — Companion Open Agentic Web Peer</title>
+    <meta name="color-scheme" content="dark light" />
+    <title>Marrow Field Notes · Companion Open Agentic Web Peer</title>
+    <meta name="description" content="Companion second-origin Open Agentic Website (MVP Profile 0.3) for live cross-origin interoperability testing with Pico." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141210'/%3E%3Cg fill='%23f5b84a'%3E%3Crect x='17' y='17' width='6' height='30' rx='1.5'/%3E%3Crect x='41' y='17' width='6' height='30' rx='1.5'/%3E%3Crect x='23' y='23' width='6' height='6' rx='1.5'/%3E%3Crect x='35' y='23' width='6' height='6' rx='1.5'/%3E%3Crect x='29' y='29' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var t = q === "light" || q === "dark" ? q : localStorage.getItem("marrow_theme_v1");
+          if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; background: #f8f6f1; color: #1a1f28; line-height: 1.55; }
-      code { background: #e9e4d9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
-      .card { background: #fff; border: 1px solid #d9d3c6; border-radius: 10px; padding: 20px; margin: 18px 0; }
-      button { background: #1a1f28; color: #fff; border: none; border-radius: 6px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
-      button:hover { background: #d95d39; }
-      pre { background: #151922; color: #eef2f7; padding: 14px; border-radius: 8px; overflow: auto; font-size: 12.5px; }
+      /* Marrow Field Notes shares Pico's "Signal Graphite" system with an amber
+         lighthouse accent, the same color Pico uses for consent-gated peers. */
+      :root {
+        --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-pixel: "Geist Pixel", "Geist Mono", ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --frame: #12110f; --canvas: #171513; --card: #1c1a17; --card-2: #22201c;
+        --border: #2a2722; --border-strong: #3a352e;
+        --ink: #f1ede6; --ink-2: #bdb5a8; --ink-muted: #887f72;
+        --accent: #f5b84a; --accent-2: #ffd58a; --accent-ink: #1c1203;
+        --accent-soft: rgba(245, 184, 74, 0.1); --accent-border: rgba(245, 184, 74, 0.32); --accent-glow: rgba(245, 184, 74, 0.45);
+        --cta-top: #ffd27e; --cta-bottom: #eaa52f;
+        --ok: #4ade80; --ok-soft: rgba(74, 222, 128, 0.1); --ok-border: rgba(74, 222, 128, 0.32);
+        --info: #7ea6ff; --info-soft: rgba(126, 166, 255, 0.1); --info-border: rgba(126, 166, 255, 0.34);
+        --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.1); --danger-border: rgba(248, 113, 113, 0.34);
+        --dot-off: #2a2621; --grid: #2f2b25; --label: #7d7468;
+        --code-bg: #0f0e0c; --code-ink: #e2d9cb;
+        --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 1px 2px rgba(0, 0, 0, 0.35);
+        --glow: radial-gradient(900px 380px at 85% -10%, rgba(245, 184, 74, 0.08), transparent 70%);
+      }
+      [data-theme="light"] {
+        color-scheme: light;
+        --frame: #f0ebe2; --canvas: #f8f5ef; --card: #ffffff; --card-2: #f7f3ec;
+        --border: #e6dfd2; --border-strong: #d6ccbb;
+        --ink: #17130d; --ink-2: #4a4235; --ink-muted: #7a705f;
+        --accent: #c27a0e; --accent-2: #e09a28; --accent-ink: #ffffff;
+        --accent-soft: rgba(217, 119, 6, 0.08); --accent-border: rgba(217, 119, 6, 0.3); --accent-glow: rgba(217, 119, 6, 0.3);
+        --cta-top: #e39a26; --cta-bottom: #b86e08;
+        --ok: #15803d; --ok-soft: rgba(21, 128, 61, 0.08); --ok-border: rgba(21, 128, 61, 0.3);
+        --info: #2563eb; --info-soft: rgba(37, 99, 235, 0.07); --info-border: rgba(37, 99, 235, 0.28);
+        --danger: #dc2626; --danger-soft: rgba(220, 38, 38, 0.07); --danger-border: rgba(220, 38, 38, 0.3);
+        --dot-off: #ece5d8; --grid: #e8e0d2; --label: #9a8f7d;
+        --code-bg: #faf7f2; --code-ink: #2b2418;
+        --shadow-card: 0 1px 2px rgba(40, 28, 10, 0.05), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+        --glow: radial-gradient(900px 380px at 85% -10%, rgba(217, 119, 6, 0.08), transparent 70%);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--frame); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+      button { font: inherit; color: inherit; }
+      a { color: inherit; }
+      code, pre, .mono { font-family: var(--font-mono); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+      .page { max-width: 1120px; margin: 0 auto; padding: 14px 16px 28px; }
+
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 6px; }
+      .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+      .brand-logo { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--border-strong); }
+      .brand-name { font-family: var(--font-pixel); font-size: 19px; line-height: 1; }
+      .chip { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+      .topbar-right { display: flex; align-items: center; gap: 8px; }
+      .origin-pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow-card); font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+      .sq { width: 7px; height: 7px; border-radius: 2px; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+
+      .theme-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 70px; height: 34px; padding: 3px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow-card); cursor: pointer; isolation: isolate; }
+      .theme-switch::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 7px; background: var(--card-2); border: 1px solid var(--border-strong); z-index: -1; transition: transform 0.3s var(--ease); }
+      [data-theme="dark"] .theme-switch::before { transform: translateX(100%); }
+      .theme-switch span { display: grid; place-items: center; color: var(--ink-muted); }
+      [data-theme="light"] .opt-light, [data-theme="dark"] .opt-dark { color: var(--accent); }
+
+      .canvas { border-radius: 22px; border: 1px solid var(--border); background: var(--glow), var(--canvas); padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-card); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .title-row { display: flex; gap: 12px; align-items: flex-start; }
+      .icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); }
+      .card-title { margin: 0 0 2px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+      .muted-sm { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+      .eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+
+      /* Hero */
+      .hero { position: relative; overflow: hidden; isolation: isolate; padding: 26px; background: radial-gradient(120% 160% at 0% 0%, var(--accent-soft), transparent 45%), var(--card); }
+      .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(var(--dot-off) 1.1px, transparent 1.4px); background-size: 12px 12px; -webkit-mask-image: linear-gradient(to left, #000, transparent 70%); mask-image: linear-gradient(to left, #000, transparent 70%); }
+      .hero::after { content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-border), transparent); }
+      .hero-eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+      .live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+      .live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); animation: ping 2s var(--ease) infinite; }
+      @keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+      .hero h1 { margin: 14px 0 10px; font-family: var(--font-pixel); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.02; letter-spacing: 0.005em; }
+      .hero h1 .dim { color: var(--ink-muted); }
+      .hero p { margin: 0; max-width: 640px; color: var(--ink-2); font-size: 15px; }
+      .hero p code { font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--border); color: var(--ink); }
+      .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 15px; border-radius: 10px; border: 1px solid transparent; font-size: 13px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: filter 0.15s, box-shadow 0.2s, background 0.15s, transform 0.1s; }
+      .btn:active { transform: translateY(1px); }
+      .btn:disabled { opacity: 0.6; cursor: progress; }
+      .btn-primary { background: linear-gradient(180deg, var(--cta-top), var(--cta-bottom)); border-color: var(--accent-border); color: var(--accent-ink); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px -6px var(--accent-glow); }
+      .btn-primary:hover:not(:disabled) { filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 26px -6px var(--accent-glow); }
+      .btn-subtle { background: var(--card); border-color: var(--border-strong); color: var(--ink); }
+      .btn-subtle:hover { background: var(--card-2); }
+
+      /* KPI strip */
+      .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-card); }
+      .kpi { position: relative; padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .kpi + .kpi::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--border); }
+      .kpi-top { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+      .kpi-value { font-family: var(--font-pixel); font-size: 40px; line-height: 1; }
+      .kpi-value .dim { color: var(--ink-muted); font-size: 0.6em; }
+      .kpi-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink-muted); }
+      .delta { font-family: var(--font-mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+      .delta.ok { color: var(--ok); }
+
+      .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+
+      .chart { position: relative; height: 210px; }
+      .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .chart text { font-family: var(--font-mono); }
+      .advisory { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 13px; color: var(--ink-2); }
+      .advisory b { color: var(--ink); font-weight: 500; }
+
+      .artifacts { display: flex; flex-direction: column; gap: 8px; }
+      .artifact { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+      .artifact:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+      .artifact .mono { font-size: 12.5px; color: var(--ink); }
+      .artifact small { display: block; font-size: 11.5px; color: var(--ink-muted); }
+      .artifact .arrow { margin-left: auto; color: var(--accent); }
+      .tag { font-family: var(--font-mono); font-size: 10.5px; height: 20px; display: inline-flex; align-items: center; padding: 0 7px; border-radius: 6px; border: 1px solid var(--ok-border); background: var(--ok-soft); color: var(--ok); }
+
+      .status { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 11.5px; border: 1px solid var(--border-strong); background: var(--card-2); color: var(--ink-2); }
+      .status i { width: 5px; height: 5px; border-radius: 1.5px; background: currentColor; }
+      .status.info { color: var(--info); background: var(--info-soft); border-color: var(--info-border); }
+      .status.info i { animation: blink 0.9s infinite; }
+      .status.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+      .status.danger { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+      @keyframes blink { 50% { opacity: 0.3; } }
+
+      .flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+      .flow .node { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--card-2); }
+      .flow .node.peer { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }
+      .flow .node.pico { border-color: var(--ok-border); color: var(--ok); background: var(--ok-soft); }
+      .flow .wire { flex: 0 1 60px; min-width: 24px; height: 1px; background: repeating-linear-gradient(90deg, var(--border-strong) 0 3px, transparent 3px 6px); }
+
+      .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .skill-chip { font-family: var(--font-mono); font-size: 11.5px; height: 26px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ok-border); background: var(--ok-soft); color: var(--ok); }
+
+      pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--border); color: var(--code-ink); font-size: 12px; line-height: 1.6; max-height: 300px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+
+      footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 16px 6px 0; font-size: 12px; color: var(--ink-muted); }
+      footer a { color: var(--accent); text-decoration: none; }
+
+      @media (max-width: 900px) {
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .kpi:nth-child(3)::before { display: none; }
+        .kpi:nth-child(n + 3) { border-top: 1px solid var(--border); }
+        .grid-2 { grid-template-columns: 1fr; }
+        .origin-pill { display: none; }
+      }
+      @media (max-width: 520px) {
+        .canvas { padding: 14px; border-radius: 18px; }
+        .hero { padding: 20px; }
+        .kpi { padding: 14px; }
+        .kpi-value { font-size: 30px; }
+        .kpi-foot { flex-direction: column; gap: 2px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
   </head>
   <body>
-    <h1>Marrow Field Notes</h1>
-    <p>
-      Companion second-origin Open Agentic Website (<code>MVP Profile 0.3</code>) for live cross-origin interoperability testing with <strong>Pico</strong>.
-    </p>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Marrow Field Notes home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 64 64"><g fill="var(--accent)"><rect x="9" y="9" width="10" height="46" rx="2"/><rect x="45" y="9" width="10" height="46" rx="2"/><rect x="19" y="19" width="9" height="10" rx="2"/><rect x="36" y="19" width="9" height="10" rx="2"/><rect x="27" y="28" width="10" height="10" rx="2"/></g></svg>
+          </span>
+          <span class="brand-name">marrow</span>
+          <span class="chip">peer · MVP 0.3</span>
+        </a>
+        <div class="topbar-right">
+          <span class="origin-pill"><span class="sq"></span><span id="this-origin-pill">origin</span></span>
+          <button type="button" class="theme-switch" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
+            <span class="opt-light" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+            <span class="opt-dark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span>
+          </button>
+        </div>
+      </header>
 
-    <div class="card">
-      <h2>Published Public Artifacts</h2>
-      <ul>
-        <li><a href="./agent-manifest.json"><code>./agent-manifest.json</code></a></li>
-        <li><a href="./field_notes.network.json"><code>./field_notes.network.json</code></a></li>
-        <li><a href="./links.json"><code>./links.json</code></a></li>
-        <li><a href="./bridge/action-bridge.html"><code>./bridge/action-bridge.html</code></a> (<code>nsdeploy-actions-v1</code>)</li>
-      </ul>
-    </div>
+      <main class="canvas">
+        <section class="card hero">
+          <div class="hero-eyebrow"><span class="live" aria-hidden="true"></span> Companion Open Agentic Website · second origin</div>
+          <h1>Marrow Field Notes<span class="dim">_</span></h1>
+          <p>
+            Today's harbor observations from Marrow Point, published as a portable <code>field_notes</code> agent network.
+            Pico loads it across origins after a consent card, then runs it on the visitor's own router. This page also calls
+            Pico's <code>nsdeploy-actions-v1</code> Action Bridge in the other direction.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="call-pico-btn-hero">
+              Call Pico bridge
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a class="btn btn-subtle" id="link-open-pico" href="http://localhost:8080/" target="_blank" rel="noopener">Open Pico ↗</a>
+            <a class="btn btn-subtle" href="./field_notes.network.json" target="_blank" rel="noopener">field_notes.network.json ↗</a>
+          </div>
+        </section>
 
-    <div class="card">
-      <h2>Reverse Cross-Origin Test: Call Pico's Action Bridge</h2>
-      <p>
-        Click below to connect from this origin (<code><span id="this-origin"></span></code>) to Pico's
-        <code>nsdeploy-actions-v1</code> Action Bridge at <code>http://localhost:8080/bridge/action-bridge.html</code>
-        and list Pico's public <code>SKILL.md</code> registry without touching Pico's private <code>USER.md</code> or <code>MEMORY.md</code>.
-      </p>
-      <button id="call-pico-btn">Call Pico Bridge (list_public_skills)</button>
-      <pre id="bridge-out">Click the button above to test live cross-origin MessageChannel invocation.</pre>
+        <section class="kpis" aria-label="Harbor observations">
+          <article class="kpi">
+            <div class="kpi-top"><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg></span> Low tide</div>
+            <div class="kpi-value">06:42</div>
+            <div class="kpi-foot"><span>Marrow Point Harbor</span><span class="delta">↓ 0.4 m</span></div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M12 11V3M8.5 6.5 12 3l3.5 3.5"/></svg></span> High tide</div>
+            <div class="kpi-value">12:55</div>
+            <div class="kpi-foot"><span>Next cycle 01:18</span><span class="delta">↑ 3.1 m</span></div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span> Visibility</div>
+            <div class="kpi-value">8<span class="dim"> nm</span></div>
+            <div class="kpi-foot"><span>Fog clearing 10:00</span><span class="delta ok">↑ improving</span></div>
+          </article>
+          <article class="kpi">
+            <div class="kpi-top"><span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg></span> Water temp</div>
+            <div class="kpi-value">13<span class="dim"> °C</span></div>
+            <div class="kpi-foot"><span>Observed 09:15 UTC</span><span class="delta">steady</span></div>
+          </article>
+        </section>
+
+        <section class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Tide curve · 24h</span>
+                <div class="kpi-value" style="font-size: 32px; margin-top: 10px">3.1<span class="dim"> m range</span></div>
+              </div>
+              <span class="status ok"><i></i>Ferry on schedule</span>
+            </div>
+            <div class="chart" id="tide-chart"><svg id="tide-svg" role="img" aria-label="Tide height over the day"></svg></div>
+            <div class="advisory">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color: var(--accent); flex-shrink: 0; margin-top: 2px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              <span><b>Advisory:</b> Light morning fog clearing after 10:00; harbor ferry operating on schedule.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="title-row">
+              <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></span>
+              <div>
+                <h2 class="card-title">Published public artifacts</h2>
+                <p class="muted-sm">Served with <span class="mono">Access-Control-Allow-Origin: *</span> so any agentic site can read them.</p>
+              </div>
+            </div>
+            <div class="artifacts">
+              <a class="artifact" href="./agent-manifest.json" target="_blank" rel="noopener">
+                <span><span class="mono">agent-manifest.json</span><small>Network index &amp; peer policy</small></span>
+                <span class="tag">CORS</span><span class="arrow">↗</span>
+              </a>
+              <a class="artifact" href="./field_notes.network.json" target="_blank" rel="noopener">
+                <span><span class="mono">field_notes.network.json</span><small>Declarative Neuro SAN graph</small></span>
+                <span class="tag">CORS</span><span class="arrow">↗</span>
+              </a>
+              <a class="artifact" href="./links.json" target="_blank" rel="noopener">
+                <span><span class="mono">links.json</span><small>Peer link bindings</small></span>
+                <span class="tag">CORS</span><span class="arrow">↗</span>
+              </a>
+              <a class="artifact" href="./bridge/action-bridge.html" target="_blank" rel="noopener">
+                <span><span class="mono">bridge/action-bridge.html</span><small>nsdeploy-actions-v1 · get_field_notes</small></span>
+                <span class="tag">CORS</span><span class="arrow">↗</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <section class="card" id="bridge-card">
+          <div class="card-head">
+            <div class="title-row">
+              <span class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 21 7l-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg></span>
+              <div>
+                <h2 class="card-title">Reverse cross-origin test: call Pico's Action Bridge</h2>
+                <p class="muted-sm">
+                  Opens a hidden sandboxed iframe to Pico, completes a <span class="mono">MessageChannel</span> handshake, and runs
+                  <span class="mono">list_public_skills</span>. Pico's private <span class="mono">USER.md</span> / <span class="mono">MEMORY.md</span> are never reachable.
+                </p>
+              </div>
+            </div>
+            <span class="status" id="bridge-status"><i></i>Idle</span>
+          </div>
+
+          <div class="flow" aria-label="Call path">
+            <span class="node peer" id="flow-origin">this origin</span>
+            <span class="wire"></span>
+            <span class="node">sandboxed iframe</span>
+            <span class="wire"></span>
+            <span class="node pico" id="flow-pico">localhost:8080 · Pico bridge</span>
+            <span class="wire"></span>
+            <span class="node">list_public_skills</span>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-primary" id="call-pico-btn">Call Pico bridge (list_public_skills)</button>
+          </div>
+          <div class="skill-chips" id="skill-chips" hidden></div>
+          <pre id="bridge-out">Click the button above to test live cross-origin MessageChannel invocation.</pre>
+        </section>
+      </main>
+
+      <footer>
+        <span>Served from <span class="mono" id="this-origin"></span> · Open Agentic Web MVP Profile 0.3</span>
+        <span><a id="link-back-pico" href="http://localhost:8080/" target="_blank" rel="noopener">Back to Pico ↗</a></span>
+      </footer>
     </div>
 
     <script type="module">
-      document.getElementById("this-origin").textContent = location.origin;
-      const out = document.getElementById("bridge-out");
-      document.getElementById("call-pico-btn").addEventListener("click", async () => {
-        out.textContent = "Connecting to http://localhost:8080/bridge/action-bridge.html ...";
+      const $ = (id) => document.getElementById(id);
+      const isLocalSecondOrigin =
+        (location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port === "8081";
+      const PICO_HOME = isLocalSecondOrigin ? "http://localhost:8080/" : new URL("../", location.href).href;
+      const PICO_BRIDGE = isLocalSecondOrigin
+        ? "http://localhost:8080/bridge/action-bridge.html"
+        : new URL("../bridge/action-bridge.html", location.href).href;
+      const PICO_ORIGIN = new URL(PICO_BRIDGE).origin;
+
+      $("this-origin").textContent = location.origin;
+      $("this-origin-pill").textContent = location.host || location.origin;
+      $("flow-origin").textContent = location.host || "this origin";
+      $("flow-pico").textContent = `${new URL(PICO_BRIDGE).host} · Pico bridge`;
+      $("link-open-pico").href = PICO_HOME;
+      $("link-back-pico").href = PICO_HOME;
+
+      /* ---------------- Theme ---------------- */
+      const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      $("theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("marrow_theme_v1", next); } catch {}
+        drawTide();
+      });
+
+      /* ---------------- Dithered dot-matrix tide chart ---------------- */
+      const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]].map((r) => r.map((v) => (v + 0.5) / 16));
+      // Semi-diurnal tide: low 06:42, high 12:55, next low ~19:05, next high ~01:18
+      const tideAt = (h) => 1.75 + 1.55 * Math.cos(((h - 12.92) / 12.42) * 2 * Math.PI);
+
+      function drawTide() {
+        const stage = $("tide-chart");
+        const svg = $("tide-svg");
+        const W = stage.clientWidth;
+        const H = stage.clientHeight;
+        if (!W) return;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        const accent = css("--accent");
+        const line = css("--accent-2");
+        const grid = css("--grid");
+        const label = css("--label");
+        const padL = 30, padR = 8, padT = 10, padB = 24;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxV = 3.5;
+        const x = (h) => padL + (h / 24) * plotW;
+        const y = (v) => padT + (1 - v / maxV) * plotH;
+        const out = [];
+        for (let v = 0; v <= 3; v += 1) {
+          out.push(`<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}" stroke-dasharray="2 4" />`);
+          out.push(`<text x="${padL - 8}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="${label}">${v}m</text>`);
+        }
+        for (let h = 0; h <= 24; h += 4) {
+          out.push(`<text x="${x(h)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="${label}">${String(h % 24).padStart(2, "0")}:00</text>`);
+        }
+        const pitch = 5, s = 3.4, floor = padT + plotH;
+        const buckets = [[], [], [], [], []];
+        for (let c = 0; c * pitch <= plotW; c++) {
+          const cx = padL + c * pitch;
+          const cy0 = y(tideAt(((cx - padL) / plotW) * 24));
+          for (let r = 0; r * pitch <= plotH; r++) {
+            const cy = padT + r * pitch;
+            if (cy < cy0 + 1) continue;
+            const depth = (cy - cy0) / Math.max(1, floor - cy0);
+            if (1 - Math.pow(depth, 0.85) * 0.9 < BAYER[r % 4][c % 4]) continue;
+            buckets[Math.min(4, Math.round((1 - depth) * 4))].push(`M${(cx - s / 2).toFixed(1)} ${(cy - s / 2).toFixed(1)}h${s}v${s}h-${s}z`);
+          }
+        }
+        buckets.forEach((b, i) => b.length && out.push(`<path d="${b.join("")}" fill="${accent}" opacity="${(0.28 + i * 0.18).toFixed(2)}" />`));
+        const pts = [];
+        for (let h = 0; h <= 24; h += 0.25) pts.push(`${x(h).toFixed(1)},${y(tideAt(h)).toFixed(1)}`);
+        out.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${accent}" stroke-width="5" opacity="0.18" stroke-linejoin="round" />`);
+        out.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${line}" stroke-width="1.6" stroke-linejoin="round" />`);
+        for (const [h, txt] of [[6.7, "low 06:42"], [12.92, "high 12:55"]]) {
+          const px = x(h), py = y(tideAt(h));
+          out.push(`<circle cx="${px}" cy="${py}" r="3.6" fill="${line}" stroke="${accent}" stroke-width="1.5" />`);
+          const isLow = h < 10;
+          out.push(`<text x="${px}" y="${isLow ? py - 22 : py - 10}" text-anchor="middle" font-size="10.5" fill="${css("--ink-2")}">${txt}</text>`);
+        }
+        svg.innerHTML = out.join("");
+      }
+      drawTide();
+      new ResizeObserver(() => requestAnimationFrame(drawTide)).observe($("tide-chart"));
+
+      /* ---------------- Reverse bridge call ---------------- */
+      const out = $("bridge-out");
+      const statusEl = $("bridge-status");
+      const chips = $("skill-chips");
+      const setStatus = (cls, text) => {
+        statusEl.className = `status ${cls}`;
+        statusEl.innerHTML = `<i></i>${text}`;
+      };
+      const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+      let busy = false;
+      async function callPico() {
+        if (busy) return;
+        busy = true;
+        $("call-pico-btn").disabled = true;
+        $("call-pico-btn-hero").disabled = true;
+        chips.hidden = true;
+        setStatus("info", "Connecting…");
+        out.textContent = `Connecting to ${PICO_BRIDGE} …`;
+
         const frame = document.createElement("iframe");
         frame.hidden = true;
         frame.sandbox = "allow-scripts allow-same-origin";
-        frame.src = "http://localhost:8080/bridge/action-bridge.html";
-        document.body.append(frame);
-        const targetOrigin = "http://localhost:8080";
+        frame.src = PICO_BRIDGE;
+
+        const finish = () => {
+          window.removeEventListener("message", onMsg);
+          clearTimeout(timer);
+          frame.remove();
+          busy = false;
+          $("call-pico-btn").disabled = false;
+          $("call-pico-btn-hero").disabled = false;
+        };
+
+        const timer = setTimeout(() => {
+          setStatus("danger", "Timed out");
+          out.textContent = `No response from ${PICO_ORIGIN} within 6s (fail-closed).\n\nTip: run \`npm run start:both\` so Pico is on :8080 and this peer is on :8081.`;
+          finish();
+        }, 6000);
+
         const onMsg = (ev) => {
-          if (ev.source !== frame.contentWindow || ev.origin !== targetOrigin) return;
-          if (ev.data?.protocol === "nsdeploy-actions-v1" && ev.data?.type === "ready") {
-            window.removeEventListener("message", onMsg);
-            const ch = new MessageChannel();
-            ch.port1.onmessage = ({ data }) => {
-              if (data.id === 1) {
-                ch.port1.postMessage({ id: 2, type: "execute", name: "list_public_skills", args: {} });
-              } else if (data.id === 2) {
-                out.textContent = JSON.stringify(data, null, 2);
-                frame.remove();
+          if (ev.source !== frame.contentWindow || ev.origin !== PICO_ORIGIN) return;
+          if (ev.data?.protocol !== "nsdeploy-actions-v1" || ev.data?.type !== "ready") return;
+          window.removeEventListener("message", onMsg);
+          const ch = new MessageChannel();
+          ch.port1.onmessage = ({ data }) => {
+            if (data.id === 1) {
+              setStatus("info", `Catalog · ${Array.isArray(data.value) ? data.value.length : 0} actions`);
+              ch.port1.postMessage({ id: 2, type: "execute", name: "list_public_skills", args: {} });
+            } else if (data.id === 2) {
+              if (data.ok) {
+                const skills = data.value?.skills || [];
+                setStatus("ok", `Connected · ${skills.length} public skill${skills.length === 1 ? "" : "s"}`);
+                chips.innerHTML = skills.map((s) => `<span class="skill-chip">◆ ${escapeHtml(s.name)} <span style="opacity:.7">v${escapeHtml(s.version || "1.0.0")}</span></span>`).join("");
+                chips.hidden = !skills.length;
+              } else {
+                setStatus("danger", "Rejected");
               }
-            };
-            frame.contentWindow.postMessage({ protocol: "nsdeploy-actions-v1", type: "connect" }, targetOrigin, [ch.port2]);
-            ch.port1.postMessage({ id: 1, type: "catalog" });
-          }
+              out.textContent = JSON.stringify(data, null, 2);
+              finish();
+            }
+          };
+          frame.contentWindow.postMessage({ protocol: "nsdeploy-actions-v1", type: "connect" }, PICO_ORIGIN, [ch.port2]);
+          ch.port1.postMessage({ id: 1, type: "catalog" });
         };
         window.addEventListener("message", onMsg);
+        document.body.append(frame);
+      }
+
+      $("call-pico-btn").addEventListener("click", callPico);
+      $("call-pico-btn-hero").addEventListener("click", () => {
+        $("bridge-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        callPico();
       });
     </script>
   </body>

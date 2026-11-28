@@ -60,7 +60,7 @@
     "reason": "Static browser-first open agentic website; callable by peer websites via its CORS-enabled network JSON and nsdeploy-actions-v1 Action Bridge."
   },
   "theme": {
-    "primary": "#141514"
+    "primary": "#3ddc84"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

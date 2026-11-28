@@ -3,15 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://axroux.github.io/pico/"><img src="https://img.shields.io/badge/Live_Demo-axroux.github.io%2Fpico-d95d39?style=for-the-badge" alt="Live Demo on GitHub Pages" /></a>
-  <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-14181f?style=for-the-badge" alt="Open Agentic Web MVP Profile 0.3" /></a>
-  <a href="https://hermes-agent.nousresearch.com/docs"><img src="https://img.shields.io/badge/Inspired_by-Hermes_Agent-1f7a53?style=for-the-badge" alt="Inspired by Nous Research Hermes Agent" /></a>
-  <a href="./tests/"><img src="https://img.shields.io/badge/Tests-19%2F19_Passing-1f7a53?style=for-the-badge" alt="Tests 19/19 Passing" /></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/Runtime_Deps-Zero-354054?style=for-the-badge" alt="Zero Runtime Dependencies" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-586070?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://axroux.github.io/pico/"><img src="https://img.shields.io/badge/Live_Demo-axroux.github.io%2Fpico-3ddc84?style=for-the-badge&labelColor=0f1310" alt="Live Demo on GitHub Pages" /></a>
+  <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-1c231d?style=for-the-badge&labelColor=0f1310" alt="Open Agentic Web MVP Profile 0.3" /></a>
+  <a href="https://hermes-agent.nousresearch.com/docs"><img src="https://img.shields.io/badge/Inspired_by-Hermes_Agent-16a34a?style=for-the-badge&labelColor=0f1310" alt="Inspired by Nous Research Hermes Agent" /></a>
+  <a href="./tests/"><img src="https://img.shields.io/badge/Tests-19%2F19_Passing-16a34a?style=for-the-badge&labelColor=0f1310" alt="Tests 19/19 Passing" /></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/Runtime_Deps-Zero-2e3930?style=for-the-badge&labelColor=0f1310" alt="Zero Runtime Dependencies" /></a>
+  <a href="#design-system-signal-graphite"><img src="https://img.shields.io/badge/Theme-Light_%2B_Dark-f5b84a?style=for-the-badge&labelColor=0f1310" alt="Light and Dark Themes" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2e3930?style=for-the-badge&labelColor=0f1310" alt="MIT License" /></a>
 </p>
 
 <p align="center">
+  <a href="#the-interface">Interface</a> ·
+  <a href="#design-system-signal-graphite">Design System</a> ·
   <a href="#system-architecture">Architecture</a> ·
   <a href="#hermes-closed-learning-loop-in-the-browser">Learning Loop</a> ·
   <a href="#cross-origin-trust-and-execution-protocol">Trust Protocol</a> ·
@@ -33,8 +36,63 @@ Open Agentic Web MVP Profile 0.3 establishes portable multi-agent graphs that ex
 - **Full bidirectional peer interoperability.** Calls external Open Agentic Websites safely after explicit consent cards, and publishes its own `nsdeploy-actions-v1` Action Bridge so peer sites can query Pico's public `SKILL.md` registry and run live network validation.
 - **Reusable community building block.** Any Open Agentic Website can import `runtime/sdk.js` (`createPicoHarness`) to adopt persistent browser memory, BM25 recall, procedural skills, and SHA-256 `sly_data` receipts in 3 lines of code.
 
+---
+
+## The Interface
+
+Pico Studio is a single static page with a hand-built light theme and dark theme. Both are first-class: switch with the sun/moon toggle in the header or link straight to one with `?theme=light` / `?theme=dark`.
+
 <p align="center">
-  <img src="./assets/pico-preview.png" alt="Pico Studio Interface Preview: Botanical Obsidian Dark Telemetry Dashboard with Dot-Matrix Charts and Open Agentic Mesh" width="100%" />
+  <img src="./assets/pico-overview-dark.png" alt="Pico Studio overview in dark mode: pixel-type KPI strip, glass command bar, dithered dot-matrix learning-loop chart, and heat-glow agent mesh" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="./assets/pico-overview-light.png" alt="Pico Studio overview in light mode with chart hover readout" /></td>
+    <td width="50%"><img src="./assets/pico-workbench-dark.png" alt="Pico Workbench in dark mode with live delegation hop chips and receipt footer" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Overview, light:</b> hover the chart for per-run readouts</sub></td>
+    <td align="center"><sub><b>Workbench, dark:</b> live delegation hops plus a SHA-256 receipt on every run</sub></td>
+  </tr>
+</table>
+
+| Surface | What you get |
+| --- | --- |
+| **Overview** | Pixel-type KPI strip (conformance, agents, skills, receipts), glass command bar with live router / policy / chain chips, dithered dot-matrix activity chart with hover readouts, and an interactive agent mesh. Hover a node to inspect it; click to run it. |
+| **Agent Health** | Filterable roster with status pills, dot-matrix readiness bars (green for local agents, amber for consent-gated peers), `sly_data` boundary, and one-click runs. |
+| **Workbench** | Scenario chips, live delegation hop bar, avatar chat with Markdown, and per-run receipt footers. |
+| **Memory / Skill Foundry** | Segmented `SOUL.md` / `USER.md` / `MEMORY.md` editor with a dot-matrix budget meter, BM25 recall, checkpoints, and a `SKILL.md` library that compiles to `.network.json`. |
+| **Peer Web / Receipts** | Live MVP 0.3 auditor, Action Bridge probe, the 7-check interop suite, and the SHA-256 ledger shown as a hash-chain timeline. |
+
+---
+
+## Design System: Signal Graphite
+
+The UI follows one rule: **graphite surfaces, one signal color.** Neutral green-tinted graphite (dark) or mint paper (light) carries the structure, and a single green signal marks everything alive or verified. Amber is reserved for consent-gated peers, so the color tells you where a trust boundary sits.
+
+| Principle | Implementation |
+| --- | --- |
+| **Inset canvas** | Sidebar and header sit on the outer frame. Content floats in a rounded canvas panel with a faint corner glow. |
+| **Pixel typography** | [Geist Pixel](https://vercel.com/font) for headline numbers, view titles, and avatars. Geist Mono for labels and data. Geist for UI copy. Units and suffixes are dimmed (`100%`, `35 ops`). |
+| **Dot-matrix data** | The activity chart uses Bayer ordered dithering (dense at the line, sparse at the floor). Budget and readiness bars fill column by column with a dithered leading edge. The mesh background glows around each agent like a dot-matrix map. |
+| **Glass and glow** | The command hero, env chips, tooltips, and modals use translucent blur surfaces. Primary actions are gradient buttons with a soft signal-colored glow. The active nav item gets a pixel-scanline sheen. |
+| **Themeable to the pixel** | Every color is a CSS custom property in `styles.css`. Charts read tokens at render time with `getComputedStyle`, so SVG visuals re-theme instantly. |
+
+| Token | Dark | Light | Role |
+| --- | --- | --- | --- |
+| `--frame` / `--canvas` / `--card` | `#0f1310` / `#131814` / `#171d18` | `#e8eee9` / `#f3f6f3` / `#ffffff` | Surface stack |
+| `--ink` / `--ink-2` / `--ink-muted` | `#e9efea` / `#aeb9b0` / `#7b887e` | `#0e1511` / `#3c4a40` / `#66746a` | Text hierarchy |
+| `--accent` | `#3ddc84` | `#16a34a` | Signal: live, verified, primary action |
+| `--warn` | `#f5b84a` | `#b45309` | Consent-gated peers, nudges |
+| `--info` / `--danger` | `#7ea6ff` / `#f87171` | `#2563eb` / `#dc2626` | Running state / fail-closed |
+
+**UX details:** the theme resolves before first paint (no flash) and follows your OS until you choose one. The sidebar collapses to an icon rail and remembers it. Press <kbd>/</kbd> or <kbd>⌘</kbd><kbd>K</kbd> to jump to the ask bar. On mobile you get an off-canvas drawer with a scrim. Focus rings are visible, SVG nodes are keyboard-operable, and `prefers-reduced-motion` turns off animation.
+
+<p align="center">
+  <img src="./assets/marrow-peer-light.png" alt="Marrow Field Notes companion peer site in light mode with amber lighthouse accent, tide KPIs, and a dithered tide chart" width="100%" />
+  <br />
+  <sub><b>Marrow Field Notes</b> (<code>demo-peer/</code>, port 8081) uses the same system with an amber "lighthouse" accent, the color Pico gives consent-gated peers.</sub>
 </p>
 
 ---
@@ -169,7 +227,7 @@ sequenceDiagram
 
 ## MVP Profile 0.3 Conformance Matrix
 
-Every requirement from the Worldwide Agentic Web MVP Profile 0.3 specification is implemented in code, verifiable live in the browser via the **Verify MVP 0.3** button, and asserted in automated tests (`npm test`).
+Every requirement from the Worldwide Agentic Web MVP Profile 0.3 specification is implemented in code, verifiable live in the browser via **Run 7 checks** (Peer Web) or the **Run 7-rule MVP 0.3 check** chip (Overview), and asserted in automated tests (`npm test`).
 
 | Spec Requirement | Implementation | Verified By |
 | --- | --- | --- |
@@ -248,16 +306,17 @@ npm run start:both
 ```
 
 ### Live Interactive Walkthrough
-1. Open **`http://localhost:8080/`** in your browser.
-2. Click the **5 Quick Scenarios** at the top of the workbench to watch:
-   - Live multi-agent delegation across the pulsing topology graph on the left
+1. Open **`http://localhost:8080/`** (append `?theme=light` or `?theme=dark` to pick a theme).
+2. On **Overview**, type into the glass command bar or click a suggestion chip. The **Workbench** scenario chips cover five flows:
+   - Live multi-agent delegation, with each hop appearing as a chip in the hop bar
    - A real **MVP 0.3 Peer Consent Card** contacting `http://localhost:8081/field_notes`
    - Client-side **BM25 FTS recall**, safety checkpoints, and `SKILL.md` distillation
    - **SHA-256 hash-chained receipt** verification and JSONL export
-   - Runtime-owned **Irreversible Confirmation Gate** when rolling back context files
-3. Click **Verify MVP 0.3** in the top bar to execute all 7 MVP Profile 0.3 §6 interoperability checks live in the browser.
-4. Click any skill in the **Skills** tab and hit **`-> .network.json`** to compile an `agentskills.io` `SKILL.md` directly into a conforming Open Agentic Web network artifact.
-5. Open **`http://localhost:8081/`** to test the **reverse cross-origin direction** (Marrow Field Notes calling Pico's `nsdeploy-actions-v1` Action Bridge across origins).
+   - The runtime-owned **Irreversible Confirmation Gate** when rolling back context files
+3. Click **Run 7-rule MVP 0.3 check** on Overview (or **Run 7 checks** in **Peer Web**) to execute all 7 MVP Profile 0.3 §6 interoperability checks live in the browser.
+4. Hover any node in the **Open Agentic Mesh** to inspect it and click it to run that agent. Use **Search agents** to filter the Agent Health roster.
+5. Open any skill in **Skill Foundry** and click **Compile → .network.json** to turn an `agentskills.io` `SKILL.md` into a conforming Open Agentic Web network artifact.
+6. Open **`http://localhost:8081/`** and click **Call Pico bridge** to test the **reverse cross-origin direction**: Marrow Field Notes calls Pico's `nsdeploy-actions-v1` Action Bridge and lists its public skills.
 
 ### Audit Any Live Open Agentic Website from the CLI
 
@@ -282,8 +341,10 @@ Pico is 100% static and ships with preconfigured CORS headers for major hosts:
 
 ```text
 pico/
-├── index.html, styles.css, app.js        # Pico Studio 3-pane browser workbench
-├── favicon.svg, assets/pico-banner.svg   # Brand mark and architectural hero SVG
+├── index.html, app.js                    # Pico Studio: inset-canvas dashboard + workbench controller
+├── styles.css                            # "Signal Graphite" design system (light + dark tokens)
+├── favicon.svg                           # Pixel "P" brand mark
+├── assets/                               # README banner + light/dark interface screenshots
 ├── agent-manifest.json                   # Open Agentic Web MVP Profile 0.3 manifest
 ├── pico_foundry.network.json             # Resolved 5-agent Neuro SAN network JSON
 ├── pico_foundry.hocon                    # Canonical HOCON source
@@ -308,7 +369,7 @@ pico/
 │   ├── oaw-engine.js                     # Core multi-agent orchestration engine
 │   ├── action-bridge.js                  # Bridge entry module
 │   └── sdk.js                            # 3-line community drop-in harness (createPicoHarness)
-├── demo-peer/                            # Companion second-origin Open Agentic Website (Marrow Field Notes)
+├── demo-peer/                            # Companion second-origin site (Marrow Field Notes, amber theme)
 ├── scripts/
 │   ├── serve.mjs                         # CORS-enabled local multi-origin dev server
 │   └── validate.mjs                      # Standalone MVP Profile 0.3 CLI validator

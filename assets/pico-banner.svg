@@ -1,83 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Pico: Self-Improving Browser Agent Harness and Procedural Skill Foundry for the Open Agentic Web">
-  <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#232522" />
-    </pattern>
-    <radialGradient id="sheen" cx="85%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#f3f3ef" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#0d0e0d" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-
-  <!-- Refined Matte Graphite Canvas -->
-  <rect width="1200" height="320" rx="18" fill="#0e0f0e" />
-  <rect width="1200" height="320" rx="18" fill="url(#grid)" opacity="0.85" />
-  <rect width="1200" height="320" rx="18" fill="url(#sheen)" />
-  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.5" fill="none" stroke="#282a27" stroke-width="1.5" />
-
-  <!-- Right Minimal Monochrome Neuro SAN Mesh Card -->
-  <g transform="translate(800, 40)">
-    <rect x="0" y="0" width="352" height="240" rx="14" fill="#151615" stroke="#282a27" stroke-width="1.2" />
-    <text x="18" y="26" fill="#757973" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">[NEURO SAN MESH // MVP 0.3]</text>
-
-    <!-- Hairline Connectors -->
-    <line x1="176" y1="80" x2="90" y2="128" stroke="#343733" stroke-width="1.4" />
-    <line x1="176" y1="80" x2="262" y2="128" stroke="#343733" stroke-width="1.4" />
-    <line x1="176" y1="80" x2="90" y2="188" stroke="#343733" stroke-width="1.3" stroke-dasharray="4 3" />
-    <line x1="176" y1="80" x2="262" y2="188" stroke="#d8a25e" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="4 3" />
-
-    <!-- Front Agent -->
-    <rect x="82" y="44" width="188" height="36" rx="9" fill="#1c1e1b" stroke="#454944" stroke-width="1.2" />
-    <circle cx="99" cy="62" r="4" fill="#b9d48b" />
-    <text x="112" y="66" fill="#f3f3ef" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">pico_orchestrator</text>
-
-    <!-- Specialist Nodes -->
-    <rect x="16" y="114" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
-    <circle cx="30" cy="131" r="3" fill="#d6d8d2" />
-    <text x="42" y="135" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">skill_foundry</text>
-
-    <rect x="190" y="114" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
-    <circle cx="204" cy="131" r="3" fill="#d6d8d2" />
-    <text x="216" y="135" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">memory_curator</text>
-
-    <rect x="16" y="176" width="146" height="34" rx="8" fill="#111211" stroke="#282a27" />
-    <circle cx="30" cy="193" r="3" fill="#d6d8d2" />
-    <text x="42" y="197" fill="#d8dbd5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">trajectory_auditor</text>
-
-    <rect x="190" y="176" width="146" height="34" rx="8" fill="#111211" stroke="#362e23" />
-    <circle cx="204" cy="193" r="3" fill="#d8a25e" />
-    <text x="216" y="197" fill="#d8c8ad" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">peer_scout</text>
-  </g>
-
-  <!-- Left Monogram & Typography -->
-  <g transform="translate(52, 54)">
-    <rect x="0" y="0" width="66" height="66" rx="15" fill="#151615" stroke="#323531" stroke-width="1.4" />
-    <path d="M21 47V19h14c6.6 0 11 3.8 11 9.6s-4.4 9.6-11 9.6h-6.8V47H21zm7.2-12.5h6.5c2.8 0 4.5-1.4 4.5-3.6s-1.7-3.6-4.5-3.6h-6.5v7.2z" fill="#f3f3ef" />
-    <circle cx="47" cy="45" r="5" fill="#b9d48b" />
-
-    <text x="86" y="34" fill="#f3f3ef" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="40" font-weight="600" letter-spacing="-1">[pico]</text>
-    <text x="88" y="60" fill="#757973" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500">OPEN AGENTIC WEB HARNESS &amp; PROCEDURAL SKILL FOUNDRY</text>
-
-    <text x="0" y="114" fill="#e5e6e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="400">
-      Self-improving browser agents with portable memory, BM25 recall,
-    </text>
-    <text x="0" y="143" fill="#e5e6e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="400">
-      agentskills.io SKILL.md distillation, and SHA-256 sly_data receipts.
-    </text>
-
-    <!-- Restrained Monochrome Pills -->
-    <g transform="translate(0, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500">
-      <rect x="0" y="0" width="136" height="30" rx="15" fill="#1b1c1a" stroke="#343733" />
-      <text x="68" y="19" text-anchor="middle" fill="#f3f3ef">OAW MVP 0.3</text>
-
-      <rect x="148" y="0" width="194" height="30" rx="15" fill="#1b1c1a" stroke="#343733" />
-      <text x="245" y="19" text-anchor="middle" fill="#d6d8d2">Hermes Learning Loop</text>
-
-      <rect x="354" y="0" width="166" height="30" rx="15" fill="#151615" stroke="#282a27" />
-      <text x="437" y="19" text-anchor="middle" fill="#a3a6a1">Zero Dependencies</text>
-
-      <rect x="532" y="0" width="176" height="30" rx="15" fill="#151615" stroke="#343733" />
-      <text x="620" y="19" text-anchor="middle" fill="#d8a25e">Mozilla Otari BYOK</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Pico: Open Agentic Web harness and procedural skill foundry">
+<defs>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="2" height="2" rx="0.5" fill="#1f2720"/></pattern>
+  <radialGradient id="glow" cx="78%" cy="0%" r="70%"><stop offset="0%" stop-color="#3ddc84" stop-opacity="0.16"/><stop offset="100%" stop-color="#3ddc84" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2" cx="0%" cy="100%" r="60%"><stop offset="0%" stop-color="#3ddc84" stop-opacity="0.07"/><stop offset="100%" stop-color="#3ddc84" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fadeDots" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.15"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="dotMask"><rect width="1200" height="360" fill="url(#fadeDots)"/></mask>
+  <linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84" stop-opacity="0"/><stop offset="0.5" stop-color="#3ddc84" stop-opacity="0.55"/><stop offset="1" stop-color="#3ddc84" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="1200" height="360" rx="22" fill="#0f1310"/>
+<rect width="1200" height="360" rx="22" fill="url(#dots)" mask="url(#dotMask)"/>
+<rect width="1200" height="360" rx="22" fill="url(#glow)"/>
+<rect width="1200" height="360" rx="22" fill="url(#glow2)"/>
+<rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="21.25" fill="none" stroke="#2e3930" stroke-width="1.5"/>
+<rect x="200" y="0" width="800" height="1" fill="url(#hair)"/>
+<rect x="64" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="77" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="90" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="103" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="116" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="116" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="116" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="77" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="90" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="103" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="143" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="64" y="156" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="52" width="11" height="11" rx="2" fill="#3ddc84"/>
+<rect x="142" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="142" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="155" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="168" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="207" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="220" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="233" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="246" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="194" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="194" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="194" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="207" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="220" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="233" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="246" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="285" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="298" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="311" y="78" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="272" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="324" y="91" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="272" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="324" y="104" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="272" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="324" y="117" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="285" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="298" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="311" y="130" width="11" height="11" rx="2" fill="#e9efea"/>
+<rect x="152" y="49" width="17" height="17" rx="4" fill="#3ddc84" opacity="0.55" filter="url(#soft)"/>
+<rect x="356" y="82" width="46" height="22" rx="11" fill="#3ddc84" fill-opacity="0.1" stroke="#3ddc84" stroke-opacity="0.35"/>
+<text x="379" y="97" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#3ddc84">0.3</text>
+<text x="64" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#e9efea" letter-spacing="-0.4">Self-improving browser agents</text>
+<text x="64" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" fill="#7b887e" letter-spacing="-0.4">for the Open Agentic Web.</text>
+<rect x="64" y="276" width="143.5" height="30" rx="15" fill="#171d18" stroke="#222a23"/>
+<rect x="77" y="287" width="7" height="7" rx="2" fill="#3ddc84"/>
+<text x="91" y="295.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#aeb9b0">MVP Profile 0.3</text>
+<rect x="215.5" y="276" width="180" height="30" rx="15" fill="#171d18" stroke="#222a23"/>
+<rect x="228.5" y="287" width="7" height="7" rx="2" fill="#3ddc84"/>
+<text x="242.5" y="295.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#aeb9b0">Hermes learning loop</text>
+<rect x="403.5" y="276" width="150.8" height="30" rx="15" fill="#171d18" stroke="#222a23"/>
+<rect x="416.5" y="287" width="7" height="7" rx="2" fill="#3ddc84"/>
+<text x="430.5" y="295.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#aeb9b0">SKILL.md foundry</text>
+<rect x="660" y="40" width="496" height="280" rx="18" fill="#171d18" stroke="#222a23" stroke-width="1.2"/>
+<rect x="720" y="40" width="376" height="1" fill="url(#hair)"/>
+<rect x="682" y="62" width="20" height="20" rx="6" fill="#3ddc84" fill-opacity="0.1" stroke="#3ddc84" stroke-opacity="0.32"/>
+<rect x="689" y="69" width="6" height="6" rx="1.5" fill="#3ddc84"/>
+<text x="710" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#aeb9b0">MVP Conformance</text>
+<text x="682" y="114" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="30" font-weight="500" fill="#e9efea" letter-spacing="-1">100<tspan fill="#7b887e">%</tspan></text>
+<text x="682" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#3ddc84">↑ 7/7 rules</text>
+<rect x="830.6666666666666" y="62" width="1" height="72" fill="#222a23"/>
+<rect x="846.6666666666666" y="62" width="20" height="20" rx="6" fill="#3ddc84" fill-opacity="0.1" stroke="#3ddc84" stroke-opacity="0.32"/>
+<rect x="853.6666666666666" y="69" width="6" height="6" rx="1.5" fill="#3ddc84"/>
+<text x="874.6666666666666" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#aeb9b0">Active Agents</text>
+<text x="846.6666666666666" y="114" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="30" font-weight="500" fill="#e9efea" letter-spacing="-1">5<tspan fill="#7b887e"> + 3</tspan></text>
+<text x="846.6666666666666" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#3ddc84">↑ Neuro SAN</text>
+<rect x="985.3333333333333" y="62" width="1" height="72" fill="#222a23"/>
+<rect x="1001.3333333333333" y="62" width="20" height="20" rx="6" fill="#3ddc84" fill-opacity="0.1" stroke="#3ddc84" stroke-opacity="0.32"/>
+<rect x="1008.3333333333333" y="69" width="6" height="6" rx="1.5" fill="#3ddc84"/>
+<text x="1029.3333333333333" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#aeb9b0">Receipts</text>
+<text x="1001.3333333333333" y="114" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="30" font-weight="500" fill="#e9efea" letter-spacing="-1">15<tspan fill="#7b887e"></tspan></text>
+<text x="1001.3333333333333" y="134" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#3ddc84">↑ chain intact</text>
+<rect x="676" y="152" width="464" height="1" fill="#222a23"/>
+<line x1="682" x2="1134" y1="298" y2="298" stroke="#263028" stroke-dasharray="2 4"/>
+<line x1="682" x2="1134" y1="265.5" y2="265.5" stroke="#263028" stroke-dasharray="2 4"/>
+<line x1="682" x2="1134" y1="233" y2="233" stroke="#263028" stroke-dasharray="2 4"/>
+<line x1="682" x2="1134" y1="200.5" y2="200.5" stroke="#263028" stroke-dasharray="2 4"/>
+<line x1="682" x2="1134" y1="168" y2="168" stroke="#263028" stroke-dasharray="2 4"/>
+<path d="M690.3 296.3h3.4v3.4h-3.4zM710.3 296.3h3.4v3.4h-3.4zM730.3 296.3h3.4v3.4h-3.4zM750.3 296.3h3.4v3.4h-3.4zM770.3 296.3h3.4v3.4h-3.4zM790.3 296.3h3.4v3.4h-3.4zM810.3 296.3h3.4v3.4h-3.4zM830.3 296.3h3.4v3.4h-3.4zM850.3 296.3h3.4v3.4h-3.4zM870.3 296.3h3.4v3.4h-3.4zM890.3 296.3h3.4v3.4h-3.4zM910.3 296.3h3.4v3.4h-3.4zM930.3 296.3h3.4v3.4h-3.4zM950.3 296.3h3.4v3.4h-3.4zM970.3 296.3h3.4v3.4h-3.4zM990.3 296.3h3.4v3.4h-3.4zM1010.3 296.3h3.4v3.4h-3.4zM1030.3 296.3h3.4v3.4h-3.4zM1050.3 286.3h3.4v3.4h-3.4zM1050.3 296.3h3.4v3.4h-3.4zM1060.3 286.3h3.4v3.4h-3.4zM1070.3 286.3h3.4v3.4h-3.4zM1070.3 296.3h3.4v3.4h-3.4zM1080.3 286.3h3.4v3.4h-3.4zM1090.3 286.3h3.4v3.4h-3.4zM1090.3 296.3h3.4v3.4h-3.4zM1100.3 286.3h3.4v3.4h-3.4zM1110.3 286.3h3.4v3.4h-3.4zM1110.3 296.3h3.4v3.4h-3.4zM1120.3 286.3h3.4v3.4h-3.4zM1130.3 286.3h3.4v3.4h-3.4zM1130.3 296.3h3.4v3.4h-3.4z" fill="#3ddc84" opacity="0.28"/>
+<path d="M710.3 286.3h3.4v3.4h-3.4zM720.3 286.3h3.4v3.4h-3.4zM730.3 286.3h3.4v3.4h-3.4zM750.3 286.3h3.4v3.4h-3.4zM760.3 286.3h3.4v3.4h-3.4zM770.3 286.3h3.4v3.4h-3.4zM780.3 286.3h3.4v3.4h-3.4zM790.3 286.3h3.4v3.4h-3.4zM795.3 281.3h3.4v3.4h-3.4zM800.3 286.3h3.4v3.4h-3.4zM810.3 286.3h3.4v3.4h-3.4zM815.3 281.3h3.4v3.4h-3.4zM820.3 286.3h3.4v3.4h-3.4zM830.3 286.3h3.4v3.4h-3.4zM835.3 281.3h3.4v3.4h-3.4zM840.3 286.3h3.4v3.4h-3.4zM850.3 286.3h3.4v3.4h-3.4zM855.3 281.3h3.4v3.4h-3.4zM860.3 286.3h3.4v3.4h-3.4zM870.3 286.3h3.4v3.4h-3.4zM880.3 276.3h3.4v3.4h-3.4zM880.3 286.3h3.4v3.4h-3.4zM890.3 276.3h3.4v3.4h-3.4zM890.3 286.3h3.4v3.4h-3.4zM900.3 276.3h3.4v3.4h-3.4zM900.3 286.3h3.4v3.4h-3.4zM910.3 276.3h3.4v3.4h-3.4zM910.3 286.3h3.4v3.4h-3.4zM920.3 276.3h3.4v3.4h-3.4zM920.3 286.3h3.4v3.4h-3.4zM930.3 276.3h3.4v3.4h-3.4zM930.3 286.3h3.4v3.4h-3.4zM940.3 286.3h3.4v3.4h-3.4zM950.3 276.3h3.4v3.4h-3.4zM950.3 286.3h3.4v3.4h-3.4zM960.3 276.3h3.4v3.4h-3.4zM960.3 286.3h3.4v3.4h-3.4zM965.3 271.3h3.4v3.4h-3.4zM970.3 276.3h3.4v3.4h-3.4zM970.3 286.3h3.4v3.4h-3.4zM980.3 276.3h3.4v3.4h-3.4zM980.3 286.3h3.4v3.4h-3.4zM985.3 271.3h3.4v3.4h-3.4zM990.3 276.3h3.4v3.4h-3.4zM990.3 286.3h3.4v3.4h-3.4zM1000.3 276.3h3.4v3.4h-3.4zM1000.3 286.3h3.4v3.4h-3.4zM1005.3 271.3h3.4v3.4h-3.4zM1010.3 276.3h3.4v3.4h-3.4zM1010.3 286.3h3.4v3.4h-3.4zM1020.3 276.3h3.4v3.4h-3.4zM1020.3 286.3h3.4v3.4h-3.4zM1025.3 271.3h3.4v3.4h-3.4zM1030.3 276.3h3.4v3.4h-3.4zM1030.3 286.3h3.4v3.4h-3.4zM1040.3 276.3h3.4v3.4h-3.4zM1040.3 286.3h3.4v3.4h-3.4zM1045.3 271.3h3.4v3.4h-3.4zM1050.3 266.3h3.4v3.4h-3.4zM1050.3 276.3h3.4v3.4h-3.4zM1060.3 266.3h3.4v3.4h-3.4zM1060.3 276.3h3.4v3.4h-3.4zM1065.3 271.3h3.4v3.4h-3.4zM1070.3 266.3h3.4v3.4h-3.4zM1070.3 276.3h3.4v3.4h-3.4zM1080.3 266.3h3.4v3.4h-3.4zM1080.3 276.3h3.4v3.4h-3.4zM1085.3 271.3h3.4v3.4h-3.4zM1090.3 266.3h3.4v3.4h-3.4zM1090.3 276.3h3.4v3.4h-3.4zM1095.3 261.3h3.4v3.4h-3.4zM1100.3 266.3h3.4v3.4h-3.4zM1100.3 276.3h3.4v3.4h-3.4zM1105.3 271.3h3.4v3.4h-3.4zM1110.3 266.3h3.4v3.4h-3.4zM1110.3 276.3h3.4v3.4h-3.4zM1115.3 261.3h3.4v3.4h-3.4zM1120.3 266.3h3.4v3.4h-3.4zM1120.3 276.3h3.4v3.4h-3.4zM1125.3 271.3h3.4v3.4h-3.4zM1130.3 266.3h3.4v3.4h-3.4zM1130.3 276.3h3.4v3.4h-3.4z" fill="#3ddc84" opacity="0.46"/>
+<path d="M680.3 286.3h3.4v3.4h-3.4zM685.3 281.3h3.4v3.4h-3.4zM690.3 286.3h3.4v3.4h-3.4zM695.3 281.3h3.4v3.4h-3.4zM700.3 286.3h3.4v3.4h-3.4zM705.3 281.3h3.4v3.4h-3.4zM715.3 281.3h3.4v3.4h-3.4zM725.3 281.3h3.4v3.4h-3.4zM735.3 281.3h3.4v3.4h-3.4zM740.3 286.3h3.4v3.4h-3.4zM745.3 281.3h3.4v3.4h-3.4zM755.3 281.3h3.4v3.4h-3.4zM770.3 276.3h3.4v3.4h-3.4zM775.3 281.3h3.4v3.4h-3.4zM780.3 276.3h3.4v3.4h-3.4zM790.3 276.3h3.4v3.4h-3.4zM795.3 271.3h3.4v3.4h-3.4zM800.3 276.3h3.4v3.4h-3.4zM805.3 271.3h3.4v3.4h-3.4zM810.3 276.3h3.4v3.4h-3.4zM815.3 271.3h3.4v3.4h-3.4zM820.3 276.3h3.4v3.4h-3.4zM825.3 271.3h3.4v3.4h-3.4zM830.3 276.3h3.4v3.4h-3.4zM835.3 271.3h3.4v3.4h-3.4zM840.3 276.3h3.4v3.4h-3.4zM845.3 271.3h3.4v3.4h-3.4zM850.3 276.3h3.4v3.4h-3.4zM855.3 271.3h3.4v3.4h-3.4zM860.3 266.3h3.4v3.4h-3.4zM860.3 276.3h3.4v3.4h-3.4zM865.3 266.3h3.4v3.4h-3.4zM865.3 271.3h3.4v3.4h-3.4zM870.3 266.3h3.4v3.4h-3.4zM870.3 276.3h3.4v3.4h-3.4zM875.3 271.3h3.4v3.4h-3.4zM880.3 266.3h3.4v3.4h-3.4zM885.3 261.3h3.4v3.4h-3.4zM885.3 271.3h3.4v3.4h-3.4zM890.3 266.3h3.4v3.4h-3.4zM895.3 261.3h3.4v3.4h-3.4zM895.3 271.3h3.4v3.4h-3.4zM900.3 266.3h3.4v3.4h-3.4zM905.3 261.3h3.4v3.4h-3.4zM905.3 271.3h3.4v3.4h-3.4zM910.3 266.3h3.4v3.4h-3.4zM915.3 261.3h3.4v3.4h-3.4zM915.3 271.3h3.4v3.4h-3.4zM920.3 266.3h3.4v3.4h-3.4zM925.3 266.3h3.4v3.4h-3.4zM925.3 271.3h3.4v3.4h-3.4zM930.3 266.3h3.4v3.4h-3.4zM935.3 271.3h3.4v3.4h-3.4zM940.3 266.3h3.4v3.4h-3.4zM940.3 276.3h3.4v3.4h-3.4zM945.3 266.3h3.4v3.4h-3.4zM945.3 271.3h3.4v3.4h-3.4zM950.3 266.3h3.4v3.4h-3.4zM955.3 261.3h3.4v3.4h-3.4zM955.3 271.3h3.4v3.4h-3.4zM960.3 256.3h3.4v3.4h-3.4zM960.3 266.3h3.4v3.4h-3.4zM965.3 261.3h3.4v3.4h-3.4zM970.3 256.3h3.4v3.4h-3.4zM970.3 266.3h3.4v3.4h-3.4zM975.3 261.3h3.4v3.4h-3.4zM980.3 256.3h3.4v3.4h-3.4zM980.3 266.3h3.4v3.4h-3.4zM985.3 251.3h3.4v3.4h-3.4zM985.3 261.3h3.4v3.4h-3.4zM990.3 256.3h3.4v3.4h-3.4zM990.3 266.3h3.4v3.4h-3.4zM995.3 251.3h3.4v3.4h-3.4zM995.3 261.3h3.4v3.4h-3.4zM1000.3 256.3h3.4v3.4h-3.4zM1000.3 266.3h3.4v3.4h-3.4zM1005.3 246.3h3.4v3.4h-3.4zM1005.3 251.3h3.4v3.4h-3.4zM1010.3 256.3h3.4v3.4h-3.4zM1010.3 266.3h3.4v3.4h-3.4zM1015.3 251.3h3.4v3.4h-3.4zM1015.3 261.3h3.4v3.4h-3.4zM1020.3 256.3h3.4v3.4h-3.4zM1020.3 266.3h3.4v3.4h-3.4zM1025.3 251.3h3.4v3.4h-3.4zM1030.3 256.3h3.4v3.4h-3.4zM1030.3 266.3h3.4v3.4h-3.4zM1035.3 251.3h3.4v3.4h-3.4zM1035.3 261.3h3.4v3.4h-3.4zM1040.3 256.3h3.4v3.4h-3.4zM1040.3 266.3h3.4v3.4h-3.4zM1045.3 246.3h3.4v3.4h-3.4zM1045.3 251.3h3.4v3.4h-3.4zM1050.3 246.3h3.4v3.4h-3.4zM1050.3 256.3h3.4v3.4h-3.4zM1055.3 251.3h3.4v3.4h-3.4zM1055.3 261.3h3.4v3.4h-3.4zM1060.3 246.3h3.4v3.4h-3.4zM1060.3 256.3h3.4v3.4h-3.4zM1065.3 241.3h3.4v3.4h-3.4zM1065.3 246.3h3.4v3.4h-3.4zM1065.3 251.3h3.4v3.4h-3.4zM1070.3 246.3h3.4v3.4h-3.4zM1070.3 256.3h3.4v3.4h-3.4zM1075.3 241.3h3.4v3.4h-3.4zM1075.3 251.3h3.4v3.4h-3.4zM1075.3 261.3h3.4v3.4h-3.4zM1080.3 246.3h3.4v3.4h-3.4zM1080.3 256.3h3.4v3.4h-3.4zM1085.3 241.3h3.4v3.4h-3.4zM1085.3 251.3h3.4v3.4h-3.4zM1090.3 246.3h3.4v3.4h-3.4zM1090.3 256.3h3.4v3.4h-3.4zM1095.3 241.3h3.4v3.4h-3.4zM1095.3 251.3h3.4v3.4h-3.4zM1100.3 236.3h3.4v3.4h-3.4zM1100.3 246.3h3.4v3.4h-3.4zM1100.3 256.3h3.4v3.4h-3.4zM1105.3 241.3h3.4v3.4h-3.4zM1105.3 251.3h3.4v3.4h-3.4zM1110.3 236.3h3.4v3.4h-3.4zM1110.3 246.3h3.4v3.4h-3.4zM1110.3 256.3h3.4v3.4h-3.4zM1115.3 241.3h3.4v3.4h-3.4zM1115.3 251.3h3.4v3.4h-3.4zM1120.3 236.3h3.4v3.4h-3.4zM1120.3 246.3h3.4v3.4h-3.4zM1120.3 256.3h3.4v3.4h-3.4zM1125.3 231.3h3.4v3.4h-3.4zM1125.3 241.3h3.4v3.4h-3.4zM1125.3 251.3h3.4v3.4h-3.4zM1130.3 236.3h3.4v3.4h-3.4zM1130.3 246.3h3.4v3.4h-3.4zM1130.3 256.3h3.4v3.4h-3.4z" fill="#3ddc84" opacity="0.64"/>
+<path d="M680.3 276.3h3.4v3.4h-3.4zM685.3 276.3h3.4v3.4h-3.4zM690.3 276.3h3.4v3.4h-3.4zM695.3 276.3h3.4v3.4h-3.4zM700.3 276.3h3.4v3.4h-3.4zM710.3 276.3h3.4v3.4h-3.4zM715.3 276.3h3.4v3.4h-3.4zM720.3 276.3h3.4v3.4h-3.4zM730.3 276.3h3.4v3.4h-3.4zM735.3 276.3h3.4v3.4h-3.4zM740.3 276.3h3.4v3.4h-3.4zM745.3 276.3h3.4v3.4h-3.4zM750.3 276.3h3.4v3.4h-3.4zM755.3 271.3h3.4v3.4h-3.4zM755.3 276.3h3.4v3.4h-3.4zM760.3 276.3h3.4v3.4h-3.4zM765.3 271.3h3.4v3.4h-3.4zM770.3 266.3h3.4v3.4h-3.4zM775.3 266.3h3.4v3.4h-3.4zM775.3 271.3h3.4v3.4h-3.4zM780.3 266.3h3.4v3.4h-3.4zM785.3 266.3h3.4v3.4h-3.4zM785.3 271.3h3.4v3.4h-3.4zM790.3 266.3h3.4v3.4h-3.4zM795.3 261.3h3.4v3.4h-3.4zM795.3 266.3h3.4v3.4h-3.4zM800.3 266.3h3.4v3.4h-3.4zM805.3 261.3h3.4v3.4h-3.4zM805.3 266.3h3.4v3.4h-3.4zM810.3 266.3h3.4v3.4h-3.4zM815.3 261.3h3.4v3.4h-3.4zM815.3 266.3h3.4v3.4h-3.4zM820.3 266.3h3.4v3.4h-3.4zM825.3 261.3h3.4v3.4h-3.4zM825.3 266.3h3.4v3.4h-3.4zM830.3 266.3h3.4v3.4h-3.4zM835.3 261.3h3.4v3.4h-3.4zM835.3 266.3h3.4v3.4h-3.4zM840.3 266.3h3.4v3.4h-3.4zM845.3 261.3h3.4v3.4h-3.4zM845.3 266.3h3.4v3.4h-3.4zM850.3 266.3h3.4v3.4h-3.4zM855.3 256.3h3.4v3.4h-3.4zM855.3 261.3h3.4v3.4h-3.4zM860.3 256.3h3.4v3.4h-3.4zM865.3 256.3h3.4v3.4h-3.4zM865.3 261.3h3.4v3.4h-3.4zM870.3 256.3h3.4v3.4h-3.4zM875.3 251.3h3.4v3.4h-3.4zM875.3 256.3h3.4v3.4h-3.4zM875.3 261.3h3.4v3.4h-3.4zM880.3 256.3h3.4v3.4h-3.4zM885.3 251.3h3.4v3.4h-3.4zM890.3 246.3h3.4v3.4h-3.4zM890.3 256.3h3.4v3.4h-3.4zM895.3 246.3h3.4v3.4h-3.4zM895.3 251.3h3.4v3.4h-3.4zM895.3 256.3h3.4v3.4h-3.4zM900.3 246.3h3.4v3.4h-3.4zM900.3 256.3h3.4v3.4h-3.4zM905.3 246.3h3.4v3.4h-3.4zM905.3 251.3h3.4v3.4h-3.4zM910.3 246.3h3.4v3.4h-3.4zM910.3 256.3h3.4v3.4h-3.4zM915.3 246.3h3.4v3.4h-3.4zM915.3 251.3h3.4v3.4h-3.4zM915.3 256.3h3.4v3.4h-3.4zM920.3 256.3h3.4v3.4h-3.4zM925.3 251.3h3.4v3.4h-3.4zM925.3 261.3h3.4v3.4h-3.4zM930.3 256.3h3.4v3.4h-3.4zM935.3 251.3h3.4v3.4h-3.4zM935.3 256.3h3.4v3.4h-3.4zM935.3 261.3h3.4v3.4h-3.4zM940.3 251.3h3.4v3.4h-3.4zM940.3 256.3h3.4v3.4h-3.4zM945.3 251.3h3.4v3.4h-3.4zM945.3 261.3h3.4v3.4h-3.4zM950.3 246.3h3.4v3.4h-3.4zM950.3 256.3h3.4v3.4h-3.4zM955.3 246.3h3.4v3.4h-3.4zM955.3 251.3h3.4v3.4h-3.4zM955.3 256.3h3.4v3.4h-3.4zM960.3 246.3h3.4v3.4h-3.4zM965.3 241.3h3.4v3.4h-3.4zM965.3 246.3h3.4v3.4h-3.4zM965.3 251.3h3.4v3.4h-3.4zM970.3 236.3h3.4v3.4h-3.4zM970.3 246.3h3.4v3.4h-3.4zM975.3 236.3h3.4v3.4h-3.4zM975.3 241.3h3.4v3.4h-3.4zM975.3 246.3h3.4v3.4h-3.4zM975.3 251.3h3.4v3.4h-3.4zM980.3 236.3h3.4v3.4h-3.4zM980.3 246.3h3.4v3.4h-3.4zM985.3 231.3h3.4v3.4h-3.4zM985.3 236.3h3.4v3.4h-3.4zM985.3 241.3h3.4v3.4h-3.4zM985.3 246.3h3.4v3.4h-3.4zM990.3 236.3h3.4v3.4h-3.4zM990.3 246.3h3.4v3.4h-3.4zM995.3 231.3h3.4v3.4h-3.4zM995.3 236.3h3.4v3.4h-3.4zM995.3 241.3h3.4v3.4h-3.4zM1000.3 231.3h3.4v3.4h-3.4zM1000.3 236.3h3.4v3.4h-3.4zM1000.3 246.3h3.4v3.4h-3.4zM1005.3 226.3h3.4v3.4h-3.4zM1005.3 231.3h3.4v3.4h-3.4zM1005.3 236.3h3.4v3.4h-3.4zM1005.3 241.3h3.4v3.4h-3.4zM1010.3 236.3h3.4v3.4h-3.4zM1010.3 246.3h3.4v3.4h-3.4zM1015.3 231.3h3.4v3.4h-3.4zM1015.3 236.3h3.4v3.4h-3.4zM1015.3 241.3h3.4v3.4h-3.4zM1020.3 231.3h3.4v3.4h-3.4zM1020.3 236.3h3.4v3.4h-3.4zM1020.3 246.3h3.4v3.4h-3.4zM1025.3 231.3h3.4v3.4h-3.4zM1025.3 236.3h3.4v3.4h-3.4zM1025.3 241.3h3.4v3.4h-3.4zM1025.3 246.3h3.4v3.4h-3.4zM1030.3 236.3h3.4v3.4h-3.4zM1030.3 246.3h3.4v3.4h-3.4zM1035.3 231.3h3.4v3.4h-3.4zM1035.3 236.3h3.4v3.4h-3.4zM1035.3 241.3h3.4v3.4h-3.4zM1040.3 231.3h3.4v3.4h-3.4zM1040.3 236.3h3.4v3.4h-3.4zM1040.3 246.3h3.4v3.4h-3.4zM1045.3 226.3h3.4v3.4h-3.4zM1045.3 231.3h3.4v3.4h-3.4zM1045.3 236.3h3.4v3.4h-3.4zM1045.3 241.3h3.4v3.4h-3.4zM1050.3 226.3h3.4v3.4h-3.4zM1050.3 236.3h3.4v3.4h-3.4zM1055.3 226.3h3.4v3.4h-3.4zM1055.3 231.3h3.4v3.4h-3.4zM1055.3 236.3h3.4v3.4h-3.4zM1055.3 241.3h3.4v3.4h-3.4zM1060.3 226.3h3.4v3.4h-3.4zM1060.3 236.3h3.4v3.4h-3.4zM1065.3 221.3h3.4v3.4h-3.4zM1065.3 226.3h3.4v3.4h-3.4zM1065.3 231.3h3.4v3.4h-3.4zM1070.3 226.3h3.4v3.4h-3.4zM1070.3 236.3h3.4v3.4h-3.4zM1075.3 216.3h3.4v3.4h-3.4zM1075.3 221.3h3.4v3.4h-3.4zM1075.3 226.3h3.4v3.4h-3.4zM1075.3 231.3h3.4v3.4h-3.4zM1075.3 236.3h3.4v3.4h-3.4zM1080.3 216.3h3.4v3.4h-3.4zM1080.3 226.3h3.4v3.4h-3.4zM1080.3 236.3h3.4v3.4h-3.4zM1085.3 216.3h3.4v3.4h-3.4zM1085.3 221.3h3.4v3.4h-3.4zM1085.3 226.3h3.4v3.4h-3.4zM1085.3 231.3h3.4v3.4h-3.4zM1090.3 216.3h3.4v3.4h-3.4zM1090.3 226.3h3.4v3.4h-3.4zM1090.3 236.3h3.4v3.4h-3.4zM1095.3 216.3h3.4v3.4h-3.4zM1095.3 221.3h3.4v3.4h-3.4zM1095.3 226.3h3.4v3.4h-3.4zM1095.3 231.3h3.4v3.4h-3.4zM1095.3 236.3h3.4v3.4h-3.4zM1100.3 216.3h3.4v3.4h-3.4zM1100.3 226.3h3.4v3.4h-3.4zM1105.3 211.3h3.4v3.4h-3.4zM1105.3 216.3h3.4v3.4h-3.4zM1105.3 221.3h3.4v3.4h-3.4zM1105.3 226.3h3.4v3.4h-3.4zM1105.3 231.3h3.4v3.4h-3.4zM1110.3 216.3h3.4v3.4h-3.4zM1110.3 226.3h3.4v3.4h-3.4zM1115.3 211.3h3.4v3.4h-3.4zM1115.3 216.3h3.4v3.4h-3.4zM1115.3 221.3h3.4v3.4h-3.4zM1115.3 226.3h3.4v3.4h-3.4zM1115.3 231.3h3.4v3.4h-3.4zM1120.3 211.3h3.4v3.4h-3.4zM1120.3 216.3h3.4v3.4h-3.4zM1120.3 226.3h3.4v3.4h-3.4zM1125.3 206.3h3.4v3.4h-3.4zM1125.3 211.3h3.4v3.4h-3.4zM1125.3 216.3h3.4v3.4h-3.4zM1125.3 221.3h3.4v3.4h-3.4zM1125.3 226.3h3.4v3.4h-3.4zM1130.3 206.3h3.4v3.4h-3.4zM1130.3 216.3h3.4v3.4h-3.4zM1130.3 226.3h3.4v3.4h-3.4z" fill="#3ddc84" opacity="0.82"/>
+<path d="M700.3 271.3h3.4v3.4h-3.4zM705.3 271.3h3.4v3.4h-3.4zM715.3 271.3h3.4v3.4h-3.4zM720.3 271.3h3.4v3.4h-3.4zM725.3 271.3h3.4v3.4h-3.4zM735.3 271.3h3.4v3.4h-3.4zM740.3 271.3h3.4v3.4h-3.4zM745.3 271.3h3.4v3.4h-3.4zM760.3 266.3h3.4v3.4h-3.4zM765.3 266.3h3.4v3.4h-3.4zM775.3 261.3h3.4v3.4h-3.4zM785.3 261.3h3.4v3.4h-3.4zM795.3 256.3h3.4v3.4h-3.4zM800.3 256.3h3.4v3.4h-3.4zM805.3 256.3h3.4v3.4h-3.4zM810.3 256.3h3.4v3.4h-3.4zM815.3 256.3h3.4v3.4h-3.4zM820.3 256.3h3.4v3.4h-3.4zM825.3 256.3h3.4v3.4h-3.4zM830.3 256.3h3.4v3.4h-3.4zM835.3 256.3h3.4v3.4h-3.4zM845.3 256.3h3.4v3.4h-3.4zM850.3 256.3h3.4v3.4h-3.4zM855.3 251.3h3.4v3.4h-3.4zM860.3 251.3h3.4v3.4h-3.4zM865.3 251.3h3.4v3.4h-3.4zM870.3 246.3h3.4v3.4h-3.4zM875.3 246.3h3.4v3.4h-3.4zM880.3 246.3h3.4v3.4h-3.4zM885.3 241.3h3.4v3.4h-3.4zM885.3 246.3h3.4v3.4h-3.4zM890.3 241.3h3.4v3.4h-3.4zM895.3 241.3h3.4v3.4h-3.4zM905.3 241.3h3.4v3.4h-3.4zM910.3 241.3h3.4v3.4h-3.4zM915.3 241.3h3.4v3.4h-3.4zM920.3 246.3h3.4v3.4h-3.4zM925.3 246.3h3.4v3.4h-3.4zM930.3 246.3h3.4v3.4h-3.4zM935.3 246.3h3.4v3.4h-3.4zM940.3 246.3h3.4v3.4h-3.4zM945.3 246.3h3.4v3.4h-3.4zM950.3 241.3h3.4v3.4h-3.4zM955.3 236.3h3.4v3.4h-3.4zM955.3 241.3h3.4v3.4h-3.4zM960.3 236.3h3.4v3.4h-3.4zM965.3 231.3h3.4v3.4h-3.4zM965.3 236.3h3.4v3.4h-3.4zM970.3 231.3h3.4v3.4h-3.4zM975.3 226.3h3.4v3.4h-3.4zM975.3 231.3h3.4v3.4h-3.4zM980.3 226.3h3.4v3.4h-3.4zM980.3 231.3h3.4v3.4h-3.4zM985.3 226.3h3.4v3.4h-3.4zM990.3 221.3h3.4v3.4h-3.4zM990.3 226.3h3.4v3.4h-3.4zM995.3 221.3h3.4v3.4h-3.4zM995.3 226.3h3.4v3.4h-3.4zM1000.3 226.3h3.4v3.4h-3.4zM1005.3 221.3h3.4v3.4h-3.4zM1010.3 221.3h3.4v3.4h-3.4zM1010.3 226.3h3.4v3.4h-3.4zM1015.3 221.3h3.4v3.4h-3.4zM1015.3 226.3h3.4v3.4h-3.4zM1020.3 226.3h3.4v3.4h-3.4zM1025.3 221.3h3.4v3.4h-3.4zM1025.3 226.3h3.4v3.4h-3.4zM1030.3 221.3h3.4v3.4h-3.4zM1030.3 226.3h3.4v3.4h-3.4zM1035.3 226.3h3.4v3.4h-3.4zM1040.3 226.3h3.4v3.4h-3.4zM1045.3 221.3h3.4v3.4h-3.4zM1050.3 216.3h3.4v3.4h-3.4zM1050.3 221.3h3.4v3.4h-3.4zM1055.3 216.3h3.4v3.4h-3.4zM1055.3 221.3h3.4v3.4h-3.4zM1060.3 211.3h3.4v3.4h-3.4zM1060.3 216.3h3.4v3.4h-3.4zM1065.3 211.3h3.4v3.4h-3.4zM1065.3 216.3h3.4v3.4h-3.4zM1070.3 206.3h3.4v3.4h-3.4zM1070.3 216.3h3.4v3.4h-3.4zM1075.3 206.3h3.4v3.4h-3.4zM1075.3 211.3h3.4v3.4h-3.4zM1080.3 206.3h3.4v3.4h-3.4zM1080.3 211.3h3.4v3.4h-3.4zM1085.3 206.3h3.4v3.4h-3.4zM1085.3 211.3h3.4v3.4h-3.4zM1090.3 206.3h3.4v3.4h-3.4zM1095.3 206.3h3.4v3.4h-3.4zM1095.3 211.3h3.4v3.4h-3.4zM1100.3 201.3h3.4v3.4h-3.4zM1100.3 206.3h3.4v3.4h-3.4zM1100.3 211.3h3.4v3.4h-3.4zM1105.3 201.3h3.4v3.4h-3.4zM1105.3 206.3h3.4v3.4h-3.4zM1110.3 201.3h3.4v3.4h-3.4zM1110.3 206.3h3.4v3.4h-3.4zM1115.3 196.3h3.4v3.4h-3.4zM1115.3 201.3h3.4v3.4h-3.4zM1115.3 206.3h3.4v3.4h-3.4zM1120.3 196.3h3.4v3.4h-3.4zM1120.3 206.3h3.4v3.4h-3.4zM1125.3 196.3h3.4v3.4h-3.4zM1125.3 201.3h3.4v3.4h-3.4zM1130.3 196.3h3.4v3.4h-3.4zM1130.3 201.3h3.4v3.4h-3.4z" fill="#3ddc84" opacity="1.00"/>
+<polyline points="682.0,274.6 714.3,269.4 746.6,272.0 778.9,260.3 811.1,253.8 843.4,257.7 875.7,243.4 908.0,238.2 940.3,246.0 972.6,227.8 1004.9,217.4 1037.1,222.6 1069.4,207.0 1101.7,201.8 1134.0,191.4" fill="none" stroke="#3ddc84" stroke-width="6" stroke-linejoin="round" opacity="0.18"/>
+<polyline points="682.0,274.6 714.3,269.4 746.6,272.0 778.9,260.3 811.1,253.8 843.4,257.7 875.7,243.4 908.0,238.2 940.3,246.0 972.6,227.8 1004.9,217.4 1037.1,222.6 1069.4,207.0 1101.7,201.8 1134.0,191.4" fill="none" stroke="#8af0b4" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="1134" cy="191.4" r="9" fill="#3ddc84" opacity="0.22"/><circle cx="1134" cy="191.4" r="3.8" fill="#8af0b4" stroke="#3ddc84" stroke-width="1.6"/>
+<rect x="686" y="170" width="112" height="40" rx="9" fill="#1c231d" stroke="#2e3930"/>
+<text x="698" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" fill="#e9efea">82 <tspan fill="#7b887e">ops</tspan></text>
+<text x="698" y="202" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#7b887e">learning loop</text>
 </svg>

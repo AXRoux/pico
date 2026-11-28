@@ -3,81 +3,103 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
     <title>Pico | Open Agentic Web Harness &amp; Procedural Skill Foundry</title>
     <meta
       name="description"
       content="Open Agentic Web MVP Profile 0.3 self-improving browser agent harness inspired by Nous Research Hermes Agent: browser-local SOUL.md/USER.md/MEMORY.md, BM25 recall, agentskills.io SKILL.md foundry, peer calling, and SHA-256 sly_data receipts."
     />
+    <meta name="theme-color" content="#0f1310" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e8eee9" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Resolve theme + sidebar state before first paint (no flash) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var t = q === "light" || q === "dark" ? q : localStorage.getItem("pico_theme_v1");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          root.setAttribute("data-theme", t);
+          if (localStorage.getItem("pico_nav_collapsed_v1") === "1") root.classList.add("nav-collapsed");
+        } catch (e) {
+          root.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Geist+Pixel&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="shell">
-      <!-- MINIMAL MONOCHROME SIDEBAR -->
+    <div class="shell" id="shell">
+      <!-- ============================== SIDEBAR ============================== -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-mark">
-            <img src="./favicon.svg" alt="Pico" width="26" height="26" />
+          <a class="brand-mark" href="./" aria-label="Pico home">
+            <img class="brand-logo" src="./favicon.svg" alt="" width="28" height="28" />
             <span class="brand-wordmark">pico</span>
             <span class="spec-chip">0.3</span>
-          </div>
+          </a>
+          <button type="button" class="collapse-btn" id="btn-collapse-nav" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+          </button>
           <button type="button" class="icon-btn mobile-close" id="btn-close-nav" aria-label="Close navigation">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
         <nav class="sidebar-nav" aria-label="Primary navigation">
           <div class="nav-group">
-            <button type="button" class="nav-item active" data-view="overview">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-              <span>Overview</span>
+            <button type="button" class="nav-item active" data-view="overview" title="Overview">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+              <span class="nav-text">Overview</span>
             </button>
-            <button type="button" class="nav-item" data-view="workbench">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>Workbench</span>
+            <button type="button" class="nav-item" data-view="workbench" title="Workbench">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 17h7"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg>
+              <span class="nav-text">Workbench</span>
               <span class="nav-count" id="nav-turns-badge">0</span>
             </button>
           </div>
 
-          <div class="nav-label">LEARNING LOOP</div>
+          <div class="nav-label">Learning loop</div>
           <div class="nav-group">
-            <button type="button" class="nav-item" data-view="memory">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.4V20h6v-2.6c2.9-1.1 5-4 5-7.4a8 8 0 0 0-8-8Z"/><path d="M9 22h6"/></svg>
-              <span>Memory</span>
+            <button type="button" class="nav-item" data-view="memory" title="Memory">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 3.4 2.1 6.3 5 7.4V20h6v-2.6c2.9-1.1 5-4 5-7.4a8 8 0 0 0-8-8Z"/><path d="M9 22h6"/></svg>
+              <span class="nav-text">Memory</span>
               <span class="nav-dot" id="nav-nudge-dot" title="Memory nudge indicator"></span>
             </button>
-            <button type="button" class="nav-item" data-view="skills">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14.5 2-8.5 8.5v4h4L18.5 6Z"/><path d="M4 20h16"/></svg>
-              <span>Skill Foundry</span>
+            <button type="button" class="nav-item" data-view="skills" title="Skill Foundry">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+              <span class="nav-text">Skill Foundry</span>
               <span class="nav-count" id="nav-skills-badge">3</span>
             </button>
           </div>
 
-          <div class="nav-label">OPEN WEB</div>
+          <div class="nav-label">Open web</div>
           <div class="nav-group">
-            <button type="button" class="nav-item" data-view="peers">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-              <span>Peer Web</span>
+            <button type="button" class="nav-item" data-view="peers" title="Peer Web">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span class="nav-text">Peer Web</span>
             </button>
-            <button type="button" class="nav-item" data-view="receipts">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span>Receipts</span>
+            <button type="button" class="nav-item" data-view="receipts" title="Receipts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="nav-text">Receipts</span>
               <span class="nav-count" id="nav-receipts-badge">0</span>
             </button>
           </div>
         </nav>
 
-        <!-- Sidebar Bottom: Quiet Context Budget + Router Switcher -->
         <div class="sidebar-footer">
           <div class="budget-widget">
             <div class="budget-widget-head">
-              <span class="micro-label">CONTEXT BUDGET</span>
+              <span class="micro-label">Context budget</span>
               <span class="mono-xs muted" id="sidebar-nudge-text">0/3</span>
             </div>
             <div class="dot-matrix-bar" id="sidebar-budget-dots" aria-hidden="true"></div>
@@ -89,403 +111,483 @@
 
           <button type="button" class="router-card" id="btn-llm-settings" title="Configure Mozilla Otari or BYOK LLM router">
             <span class="router-avatar" id="llm-dot-badge">PC</span>
-            <div class="router-meta">
+            <span class="router-meta">
               <strong id="llm-pill-label">Local Demo</strong>
               <span id="llm-model-sub">No key required</span>
-            </div>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            </span>
+            <svg class="router-gear" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
           </button>
         </div>
       </aside>
+      <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 
-      <!-- MAIN WORKSPACE -->
+      <!-- ============================== MAIN ============================== -->
       <div class="main-area">
-        <!-- Minimal Header -->
         <header class="header">
           <div class="header-left">
             <button type="button" class="icon-btn mobile-menu" id="btn-open-nav" aria-label="Open navigation">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <h1 class="view-title" id="view-title">[Overview]</h1>
+            <span class="view-sub" id="view-sub">Learning loop telemetry &amp; agent mesh</span>
           </div>
 
           <div class="header-right">
-            <div class="global-search">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="global-command" type="search" placeholder="Ask Pico or run an audit..." autocomplete="off" />
-              <kbd>↵</kbd>
-            </div>
+            <label class="global-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="global-command" type="search" placeholder="Ask Pico or run an audit…" autocomplete="off" aria-label="Ask Pico" />
+              <kbd>/</kbd>
+            </label>
 
             <button type="button" class="pill-btn" id="btn-peer-policy" title="Toggle closed or open peer policy">
               <span class="signal-dot ok"></span>
               <span id="peer-policy-label">Closed Policy</span>
             </button>
 
-            <button type="button" class="icon-btn" id="btn-theme-toggle" title="Switch Dark / Light theme" aria-label="Toggle theme">
-              <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <button type="button" class="theme-switch" id="btn-theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
+              <span class="theme-opt opt-light" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </span>
+              <span class="theme-opt opt-dark" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+              </span>
             </button>
           </div>
         </header>
 
-        <!-- VIEW 1: [Overview] -->
-        <main class="view active" id="view-overview">
-          <!-- Quiet Hairline 4-KPI Strip (Unified Monochrome Frame) -->
-          <section class="kpi-strip">
-            <article class="kpi-cell">
-              <div class="kpi-top">
-                <span class="kpi-label">MVP Conformance</span>
-                <span class="signal-dot ok"></span>
-              </div>
-              <div class="kpi-value" id="kpi-conformance">100%</div>
-              <div class="kpi-foot">
-                <span class="muted">Profile 0.3 verified</span>
-                <span class="mono-xs signal-text" id="kpi-conformance-delta">7/7 rules</span>
-              </div>
-            </article>
-
-            <article class="kpi-cell">
-              <div class="kpi-top">
-                <span class="kpi-label">Active Agents</span>
-                <span class="kpi-arrow">↗</span>
-              </div>
-              <div class="kpi-value" id="kpi-agents">5</div>
-              <div class="kpi-foot">
-                <span class="muted">Neuro SAN graph</span>
-                <span class="mono-xs muted">+3 peers</span>
-              </div>
-            </article>
-
-            <article class="kpi-cell">
-              <div class="kpi-top">
-                <span class="kpi-label">Procedural Skills</span>
-                <span class="kpi-arrow">↗</span>
-              </div>
-              <div class="kpi-value" id="kpi-skills">3</div>
-              <div class="kpi-foot">
-                <span class="muted">agentskills.io ready</span>
-                <span class="mono-xs muted" id="kpi-skills-uses">3 uses</span>
-              </div>
-            </article>
-
-            <article class="kpi-cell">
-              <div class="kpi-top">
-                <span class="kpi-label">Receipt Chain</span>
-                <span class="signal-dot ok"></span>
-              </div>
-              <div class="kpi-value" id="kpi-receipts">0</div>
-              <div class="kpi-foot">
-                <span class="muted">SHA-256 ledger</span>
-                <span class="mono-xs signal-text" id="kpi-receipt-status">Intact</span>
-              </div>
-            </article>
-          </section>
-
-          <!-- Immediate Interactive Command Bar (UX-First Entry Point) -->
-          <section class="hero-command">
-            <div class="hero-command-row">
-              <span class="hero-prompt-prefix">&gt;_</span>
-              <input
-                id="overview-ask-input"
-                type="text"
-                placeholder="Ask Pico to audit a site, call a peer network, search memory, or distill a SKILL.md..."
-                autocomplete="off"
-              />
-              <button type="button" class="btn btn-primary btn-sm" id="btn-overview-ask">Run Agent</button>
-            </div>
-            <div class="hero-command-hints">
-              <button type="button" class="ghost-chip" data-overview-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
-                Audit &amp; distill SKILL.md ↗
-              </button>
-              <button type="button" class="ghost-chip" data-overview-prompt="Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill.">
-                Call peer with consent card ↗
-              </button>
-              <button type="button" class="ghost-chip" data-overview-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
-                BM25 recall &amp; checkpoint ↗
-              </button>
-              <button type="button" class="ghost-chip" id="btn-run-interop-overview">
-                Run 7-rule MVP 0.3 check ↗
-              </button>
-            </div>
-          </section>
-
-          <!-- 2-Column Signature Telemetry Row -->
-          <section class="telemetry-grid">
-            <article class="card">
-              <div class="card-head">
-                <div>
-                  <span class="card-eyebrow">Learning Loop Activity</span>
-                  <div class="card-big-num" id="telemetry-total-ops">24</div>
-                </div>
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-launch-workbench">Workbench ↗</button>
-              </div>
-              <div class="chart-stage">
-                <svg id="dot-area-chart" class="dot-chart" viewBox="0 0 540 185" preserveAspectRatio="none" role="img" aria-label="Agent loop telemetry chart"></svg>
-              </div>
-              <div class="chart-legend">
-                <span><i class="swatch ink"></i> Delegations &amp; skill loads</span>
-                <span><i class="swatch sage"></i> Verified completions</span>
-                <span class="mono-xs muted" id="telemetry-router-note">Router: Local Demo</span>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <div>
-                  <span class="card-eyebrow">Open Agentic Mesh</span>
-                  <div class="card-big-num" id="mesh-peers-count">5 + 3</div>
-                </div>
-                <a href="./pico_foundry.network.json" target="_blank" rel="noopener" class="btn btn-subtle btn-sm">.network.json ↗</a>
-              </div>
-              <div class="mesh-stage" id="mesh-stage">
-                <svg id="mesh-svg" class="mesh-svg" viewBox="0 0 540 185" role="img" aria-label="Interactive Open Agentic Web topology mesh"></svg>
-                <div class="mesh-tooltip" id="mesh-tooltip">
-                  <strong id="mesh-tip-title">pico_orchestrator</strong>
-                  <span id="mesh-tip-meta">front_man · click any node to run</span>
-                </div>
-              </div>
-              <div class="chart-legend">
-                <span><i class="swatch ink"></i> Local Neuro SAN agents</span>
-                <span><i class="swatch amber"></i> Consent-gated external peers</span>
-                <span class="mono-xs muted">Click node to run</span>
-              </div>
-            </article>
-          </section>
-
-          <!-- Clean Monochrome Agent Health & Network Roster -->
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">Agent Health &amp; Network Roster</h2>
-                <p class="muted-sm">Declarative Neuro SAN specialists and linked peer endpoints running locally in your browser.</p>
-              </div>
-              <div class="table-controls">
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-quick-peer-demo">Test Peer Consent</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-quick-distill-demo">Distill SKILL.md</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="roster-table">
-                <thead>
-                  <tr>
-                    <th>Agent</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Readiness</th>
-                    <th>sly_data Boundary</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="roster-tbody"></tbody>
-              </table>
-            </div>
-          </section>
-        </main>
-
-        <!-- VIEW 2: [Workbench] -->
-        <section class="view" id="view-workbench">
-          <div class="workbench-layout">
-            <div class="workbench-main card">
-              <div class="workbench-top">
-                <div class="scenario-strip" aria-label="Quick demo prompts">
-                  <button type="button" class="ghost-chip" data-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
-                    Audit &amp; Distill Skill
-                  </button>
-                  <button type="button" class="ghost-chip" data-prompt="Call the companion peer site Marrow Field Notes to gather today's harbor observations, then distill a reusable skill.">
-                    Call Peer (Consent Card)
-                  </button>
-                  <button type="button" class="ghost-chip" data-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
-                    BM25 Recall &amp; Checkpoint
-                  </button>
-                  <button type="button" class="ghost-chip" data-prompt="Verify the SHA-256 execution receipt chain and export a sanitized JSONL trajectory confirming zero sly_data leaks.">
-                    Verify SHA-256 Receipts
-                  </button>
-                  <button type="button" class="ghost-chip" data-prompt="Roll back my context files to the latest safety checkpoint.">
-                    Irreversible Rollback
-                  </button>
-                </div>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-chat">Clear</button>
-              </div>
-
-              <div class="hop-bar" id="hop-bar">
-                <span class="signal-dot ok" id="hop-dot"></span>
-                <span class="mono-xs" id="hop-text">Ready · pico_foundry.network.json loaded locally</span>
-                <span class="hop-nodes" id="hop-nodes"></span>
-              </div>
-
-              <div class="chat-stream" id="chat-stream" role="log" aria-live="polite"></div>
-
-              <form class="composer" id="chat-form">
-                <textarea
-                  id="chat-input"
-                  rows="2"
-                  placeholder="Ask Pico to audit a peer site, distill a SKILL.md, search cross-session memory, or invoke an external agent network..."
-                ></textarea>
-                <div class="composer-foot">
-                  <span class="muted-sm">
-                    Router: <strong id="composer-mode-label">Local Demo Engine</strong> ·
-                    <button type="button" class="inline-link" id="btn-open-otari-inline">Connect Mozilla Otari / BYOK</button>
+        <div class="canvas">
+          <!-- ======================= VIEW: OVERVIEW ======================= -->
+          <main class="view active" id="view-overview">
+            <section class="kpi-strip" aria-label="Key metrics">
+              <article class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.9-.2.9 2.8 2.4 1.6-1 2.7 1 2.7-2.4 1.6-.9 2.8-2.9-.2L12 21.5l-2.3-1.7-2.9.2-.9-2.8-2.4-1.6 1-2.7-1-2.7 2.4-1.6.9-2.8 2.9.2Z"/><path d="m9 12 2 2 4-4"/></svg>
                   </span>
-                  <button type="submit" class="btn btn-primary btn-sm" id="btn-send">Run ↵</button>
+                  <span class="kpi-label">MVP Conformance</span>
                 </div>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 3: [Memory] -->
-        <section class="view" id="view-memory">
-          <div class="two-col-grid">
-            <article class="card">
-              <div class="card-head">
-                <div class="segmented" role="tablist" aria-label="Hermes context files">
-                  <button type="button" class="seg-btn active" data-file="SOUL.md" role="tab">SOUL.md</button>
-                  <button type="button" class="seg-btn" data-file="USER.md" role="tab">USER.md</button>
-                  <button type="button" class="seg-btn" data-file="MEMORY.md" role="tab">MEMORY.md</button>
+                <div class="kpi-value" id="kpi-conformance">100<span class="dim">%</span></div>
+                <div class="kpi-foot">
+                  <span>Profile 0.3 verified</span>
+                  <span class="delta" id="kpi-conformance-delta">7/7 rules</span>
                 </div>
-                <span class="status-pill-tag neutral" id="nudge-status">Nudge 0/3</span>
+              </article>
+
+              <article class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9.5 13v1.5M14.5 13v1.5M2 14h2M20 14h2"/></svg>
+                  </span>
+                  <span class="kpi-label">Active Agents</span>
+                </div>
+                <div class="kpi-value" id="kpi-agents">5</div>
+                <div class="kpi-foot">
+                  <span>Neuro SAN graph</span>
+                  <span class="delta">↑ 3 peers</span>
+                </div>
+              </article>
+
+              <article class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+                  </span>
+                  <span class="kpi-label">Procedural Skills</span>
+                </div>
+                <div class="kpi-value" id="kpi-skills">3</div>
+                <div class="kpi-foot">
+                  <span>agentskills.io ready</span>
+                  <span class="delta" id="kpi-skills-uses">3 uses</span>
+                </div>
+              </article>
+
+              <article class="kpi-cell">
+                <div class="kpi-top">
+                  <span class="kpi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
+                  </span>
+                  <span class="kpi-label">Receipt Chain</span>
+                </div>
+                <div class="kpi-value" id="kpi-receipts">0</div>
+                <div class="kpi-foot">
+                  <span>SHA-256 ledger</span>
+                  <span class="delta" id="kpi-receipt-status">Intact</span>
+                </div>
+              </article>
+            </section>
+
+            <!-- Glass command hero -->
+            <section class="hero-command" aria-label="Ask Pico">
+              <div class="hero-top">
+                <div class="hero-eyebrow">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Pico is ready · runs 100% in your browser</span>
+                </div>
+                <div class="env-chips">
+                  <span class="env-chip" title="Active inference router">
+                    <span class="env-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+                    <span class="env-txt"><b id="env-router">Local Demo</b><small>Router</small></span>
+                  </span>
+                  <span class="env-chip" title="Peer origin policy">
+                    <span class="env-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                    <span class="env-txt"><b id="env-policy">Closed · 6</b><small>Peer policy</small></span>
+                  </span>
+                  <span class="env-chip" title="SHA-256 receipt chain">
+                    <span class="env-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+                    <span class="env-txt"><b id="env-chain">0 receipts</b><small>Chain intact</small></span>
+                  </span>
+                </div>
               </div>
 
-              <div class="memory-meter-row">
-                <span class="muted-sm" id="context-privacy-note">Private to browser · never forwarded to peers</span>
-                <span class="mono-xs muted" id="context-budget-text">0 / 2400 chars</span>
+              <div class="hero-command-row">
+                <span class="hero-prompt-prefix" aria-hidden="true">&gt;_</span>
+                <input
+                  id="overview-ask-input"
+                  type="text"
+                  placeholder="Audit a site, call a peer network, search memory, or distill a SKILL.md…"
+                  autocomplete="off"
+                  aria-label="Ask Pico"
+                />
+                <button type="button" class="btn btn-primary" id="btn-overview-ask">
+                  Run agent
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
               </div>
-              <div class="dot-matrix-bar wide" id="context-budget-dots"></div>
-
-              <textarea id="context-editor" class="mono-editor" spellcheck="false" aria-label="Context Markdown editor"></textarea>
-
-              <div class="action-bar">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-save-context">Save File</button>
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-checkpoint">Create Checkpoint</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-rollback">Rollback Latest</button>
+              <div class="hero-command-hints">
+                <button type="button" class="ghost-chip" data-overview-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
+                  Audit &amp; distill SKILL.md <span class="chip-arrow">↗</span>
+                </button>
+                <button type="button" class="ghost-chip" data-overview-prompt="__PEER_DEMO__">
+                  Call peer with consent card <span class="chip-arrow">↗</span>
+                </button>
+                <button type="button" class="ghost-chip" data-overview-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
+                  BM25 recall &amp; checkpoint <span class="chip-arrow">↗</span>
+                </button>
+                <button type="button" class="ghost-chip" id="btn-run-interop-overview">
+                  Run 7-rule MVP 0.3 check <span class="chip-arrow">↗</span>
+                </button>
               </div>
-            </article>
+            </section>
 
-            <div class="stack-col">
+            <section class="telemetry-grid">
               <article class="card">
                 <div class="card-head">
                   <div>
-                    <h2 class="card-title">BM25 Cross-Session Recall</h2>
-                    <p class="muted-sm">Client-side full-text search across context files and past session summaries.</p>
+                    <span class="card-eyebrow">Learning Loop Activity</span>
+                    <div class="card-big-num" id="telemetry-total-ops">24</div>
+                  </div>
+                  <div class="card-head-right">
+                    <button type="button" class="btn btn-subtle btn-sm" id="btn-launch-workbench">
+                      Workbench
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </button>
+                    <span class="delta" id="telemetry-delta">↑ 0 runs this session</span>
                   </div>
                 </div>
-                <div class="input-row">
-                  <input id="fts-input" type="search" placeholder="Search e.g. Otari, CORS, Hermes..." />
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-fts-search">Search</button>
+                <div class="chart-stage" id="chart-stage">
+                  <svg id="dot-area-chart" class="dot-chart" role="img" aria-label="Agent loop telemetry chart"></svg>
+                  <div class="chart-tip" id="chart-tip" aria-hidden="true"></div>
                 </div>
-                <div class="fts-results" id="fts-results">
-                  <p class="muted-sm">Enter keywords to score matching memory lines and sessions with BM25.</p>
+                <div class="chart-legend">
+                  <span><i class="swatch accent"></i> Delegations, skill loads &amp; completions</span>
+                  <span class="mono-xs muted" id="telemetry-router-note">Router: Local Demo</span>
                 </div>
               </article>
 
               <article class="card">
                 <div class="card-head">
                   <div>
-                    <h2 class="card-title">Safety Checkpoints</h2>
-                    <p class="muted-sm">Auto-snapshotted before overwrites. Restoring requires runtime confirmation.</p>
+                    <span class="card-eyebrow">Open Agentic Mesh</span>
+                    <div class="card-big-num" id="mesh-peers-count">5<span class="dim"> + 3</span></div>
+                  </div>
+                  <div class="card-head-right">
+                    <a href="./pico_foundry.network.json" target="_blank" rel="noopener" class="btn btn-subtle btn-sm">
+                      .network.json
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                    <span class="delta" id="mesh-policy-note">Closed policy · 6 allowed</span>
                   </div>
                 </div>
-                <div class="checkpoint-list" id="checkpoint-list"></div>
+                <div class="mesh-stage" id="mesh-stage">
+                  <svg id="mesh-svg" class="mesh-svg" role="img" aria-label="Interactive Open Agentic Web topology mesh"></svg>
+                  <div class="mesh-tooltip" id="mesh-tooltip">
+                    <strong id="mesh-tip-title">pico_orchestrator</strong>
+                    <span id="mesh-tip-meta">front_man · click any node to run</span>
+                  </div>
+                </div>
+                <div class="chart-legend">
+                  <span><i class="swatch accent"></i> Local agents</span>
+                  <span><i class="swatch amber"></i> Consent-gated peers</span>
+                  <span class="mono-xs muted">Hover · click to run</span>
+                </div>
               </article>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <!-- VIEW 4: [Skills] -->
-        <section class="view" id="view-skills">
-          <div class="two-col-grid skills-split">
-            <article class="card">
-              <div class="card-head">
+            <section class="card">
+              <div class="card-head wrap">
                 <div>
-                  <h2 class="card-title">Procedural Skill Library</h2>
-                  <p class="muted-sm">Progressive disclosure index compatible with agentskills.io SKILL.md.</p>
+                  <h2 class="card-title">Agent Health</h2>
+                  <p class="muted-sm">Declarative Neuro SAN specialists and linked peer endpoints running locally in your browser.</p>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-new-skill">+ New Skill</button>
-              </div>
-              <div class="input-row">
-                <input id="skill-search" type="search" placeholder="Filter skills via BM25..." />
-              </div>
-              <div class="skills-list" id="skills-list"></div>
-            </article>
-
-            <article class="card" id="skill-editor-card">
-              <div class="card-head">
-                <div>
-                  <h2 class="card-title" id="skill-detail-name">Select a SKILL.md</h2>
-                  <p class="muted-sm">Edit Markdown frontmatter, export .md, or compile directly into a standalone .network.json.</p>
+                <div class="table-controls">
+                  <label class="mini-search">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="roster-search" type="search" placeholder="Search agents" autocomplete="off" aria-label="Filter agents" />
+                  </label>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-quick-peer-demo">Test peer consent</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-quick-distill-demo">Distill SKILL.md</button>
                 </div>
               </div>
-              <textarea id="skill-md-editor" class="mono-editor tall" spellcheck="false" placeholder="Select a skill from the left or click + New Skill."></textarea>
-              <div class="action-bar">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-save-skill-md">Save SKILL.md</button>
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-download-skill">Export .md</button>
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-compile-network">Compile → .network.json</button>
+              <div class="table-wrap">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th>Agent</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Readiness</th>
+                      <th>sly_data boundary</th>
+                      <th class="th-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="roster-tbody"></tbody>
+                </table>
               </div>
-              <pre id="compiled-network-preview" class="code-box hidden"></pre>
-            </article>
-          </div>
-        </section>
+            </section>
+          </main>
 
-        <!-- VIEW 5: [Peer Web] -->
-        <section class="view" id="view-peers">
-          <div class="two-col-grid">
-            <div class="stack-col">
+          <!-- ======================= VIEW: WORKBENCH ======================= -->
+          <section class="view" id="view-workbench">
+            <div class="workbench-layout">
+              <div class="workbench-main card">
+                <div class="workbench-top">
+                  <div class="scenario-strip" aria-label="Quick demo prompts">
+                    <button type="button" class="ghost-chip" data-prompt="Audit this site's Open Agentic Web manifest and distill a reusable SKILL.md compliance workflow.">
+                      Audit &amp; distill skill
+                    </button>
+                    <button type="button" class="ghost-chip" data-prompt="__PEER_DEMO__">
+                      Call peer (consent card)
+                    </button>
+                    <button type="button" class="ghost-chip" data-prompt="Search my cross-session memory for MVP 0.3 and Hermes skills, create a safety checkpoint, and remember that I prefer Otari with concise receipts.">
+                      BM25 recall &amp; checkpoint
+                    </button>
+                    <button type="button" class="ghost-chip" data-prompt="Verify the SHA-256 execution receipt chain and export a sanitized JSONL trajectory confirming zero sly_data leaks.">
+                      Verify SHA-256 receipts
+                    </button>
+                    <button type="button" class="ghost-chip" data-prompt="Roll back my context files to the latest safety checkpoint.">
+                      Irreversible rollback
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-chat">Clear</button>
+                </div>
+
+                <div class="hop-bar" id="hop-bar">
+                  <span class="signal-dot ok" id="hop-dot"></span>
+                  <span class="mono-xs" id="hop-text">Ready · pico_foundry.network.json loaded locally</span>
+                  <span class="hop-nodes" id="hop-nodes"></span>
+                </div>
+
+                <div class="chat-stream" id="chat-stream" role="log" aria-live="polite"></div>
+
+                <form class="composer" id="chat-form">
+                  <div class="composer-box">
+                    <textarea
+                      id="chat-input"
+                      rows="2"
+                      placeholder="Ask Pico to audit a peer site, distill a SKILL.md, search cross-session memory, or invoke an external agent network…"
+                      aria-label="Message Pico"
+                    ></textarea>
+                    <div class="composer-foot">
+                      <span class="muted-sm">
+                        Router: <strong id="composer-mode-label">Local Demo Engine</strong> ·
+                        <button type="button" class="inline-link" id="btn-open-otari-inline">Connect Mozilla Otari / BYOK</button>
+                      </span>
+                      <button type="submit" class="btn btn-primary btn-sm" id="btn-send">Run ↵</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================= VIEW: MEMORY ======================= -->
+          <section class="view" id="view-memory">
+            <div class="two-col-grid">
               <article class="card">
                 <div class="card-head">
-                  <div>
-                    <h2 class="card-title">Live MVP Profile 0.3 Peer Auditor</h2>
-                    <p class="muted-sm">Fetches agent-manifest.json and .network.json via CORS without sending credentials.</p>
+                  <div class="segmented" role="tablist" aria-label="Hermes context files">
+                    <button type="button" class="seg-btn active" data-file="SOUL.md" role="tab">SOUL.md</button>
+                    <button type="button" class="seg-btn" data-file="USER.md" role="tab">USER.md</button>
+                    <button type="button" class="seg-btn" data-file="MEMORY.md" role="tab">MEMORY.md</button>
                   </div>
+                  <span class="status-pill-tag neutral" id="nudge-status">Nudge 0/3</span>
                 </div>
-                <div class="input-row">
-                  <input id="peer-audit-url" type="url" placeholder="https://example.com/network or http://localhost:8081" />
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-audit-peer">Audit</button>
-                </div>
-                <div class="preset-row">
-                  <button type="button" class="ghost-chip" data-audit-url="__SELF__">This Site</button>
-                  <button type="button" class="ghost-chip" data-audit-url="http://localhost:8081/field_notes">Marrow Peer :8081</button>
-                  <button type="button" class="ghost-chip" data-audit-url="https://agent-atlas-phi.vercel.app/agent_atlas">Agent Atlas</button>
-                  <button type="button" class="ghost-chip" data-audit-url="https://akshit9162.github.io/rayo/rayo">Rayo</button>
-                </div>
-                <div id="peer-audit-result" class="check-list"></div>
-              </article>
 
-              <article class="card">
-                <div class="card-head">
-                  <div>
-                    <h2 class="card-title">Action Bridge Probe (nsdeploy-actions-v1)</h2>
-                    <p class="muted-sm">Tests cross-origin MessageChannel discovery inside a hidden sandboxed iframe.</p>
-                  </div>
+                <div class="memory-meter-row">
+                  <span class="muted-sm" id="context-privacy-note">Private to browser · never forwarded to peers</span>
+                  <span class="mono-xs muted" id="context-budget-text">0 / 2400 chars</span>
                 </div>
+                <div class="dot-matrix-bar wide" id="context-budget-dots" aria-hidden="true"></div>
+
+                <textarea id="context-editor" class="mono-editor" spellcheck="false" aria-label="Context Markdown editor"></textarea>
+
                 <div class="action-bar">
-                  <button type="button" class="btn btn-subtle btn-sm" id="btn-probe-self-bridge">Probe Pico Bridge</button>
-                  <button type="button" class="btn btn-subtle btn-sm" id="btn-probe-peer-bridge">Probe Peer :8081</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-save-context">Save file</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-checkpoint">Create checkpoint</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-rollback">Rollback latest</button>
                 </div>
-                <pre id="bridge-probe-output" class="code-box">Click a button above to test a live MessageChannel handshake.</pre>
+              </article>
+
+              <div class="stack-col">
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                      <div>
+                        <h2 class="card-title">BM25 cross-session recall</h2>
+                        <p class="muted-sm">Client-side full-text search across context files and past session summaries.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="input-row">
+                    <input id="fts-input" type="search" placeholder="Search e.g. Otari, CORS, Hermes…" />
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-fts-search">Search</button>
+                  </div>
+                  <div class="fts-results" id="fts-results">
+                    <p class="muted-sm">Enter keywords to score matching memory lines and sessions with BM25.</p>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+                      <div>
+                        <h2 class="card-title">Safety checkpoints</h2>
+                        <p class="muted-sm">Auto-snapshotted before overwrites. Restoring requires runtime confirmation.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="checkpoint-list" id="checkpoint-list"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================= VIEW: SKILLS ======================= -->
+          <section class="view" id="view-skills">
+            <div class="two-col-grid skills-split">
+              <article class="card">
+                <div class="card-head">
+                  <div class="title-row">
+                    <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                    <div>
+                      <h2 class="card-title">Procedural skill library</h2>
+                      <p class="muted-sm">Progressive disclosure index compatible with agentskills.io SKILL.md.</p>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-new-skill">+ New skill</button>
+                </div>
+                <div class="input-row">
+                  <input id="skill-search" type="search" placeholder="Filter skills via BM25…" />
+                </div>
+                <div class="skills-list" id="skills-list"></div>
+              </article>
+
+              <article class="card" id="skill-editor-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title mono" id="skill-detail-name">Select a SKILL.md</h2>
+                    <p class="muted-sm">Edit Markdown frontmatter, export .md, or compile directly into a standalone .network.json.</p>
+                  </div>
+                </div>
+                <textarea id="skill-md-editor" class="mono-editor tall" spellcheck="false" placeholder="Select a skill from the left or click + New skill."></textarea>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-save-skill-md">Save SKILL.md</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-download-skill">Export .md</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-compile-network">Compile → .network.json</button>
+                </div>
+                <pre id="compiled-network-preview" class="code-box hidden"></pre>
               </article>
             </div>
+          </section>
 
-            <div class="stack-col">
-              <article class="card">
-                <div class="card-head">
-                  <div>
-                    <h2 class="card-title">MVP Profile 0.3 §6 Interop Suite</h2>
-                    <p class="muted-sm">Live in-browser verification of all 7 required conformance checks.</p>
+          <!-- ======================= VIEW: PEER WEB ======================= -->
+          <section class="view" id="view-peers">
+            <div class="two-col-grid">
+              <div class="stack-col">
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                      <div>
+                        <h2 class="card-title">Live MVP 0.3 peer auditor</h2>
+                        <p class="muted-sm">Fetches agent-manifest.json and .network.json via CORS without sending credentials.</p>
+                      </div>
+                    </div>
                   </div>
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-run-interop-pane">Run 7 Checks</button>
-                </div>
-                <div id="interop-results" class="check-list"></div>
-              </article>
+                  <div class="input-row">
+                    <input id="peer-audit-url" type="url" placeholder="https://example.com/network or http://localhost:8081" />
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-audit-peer">Audit</button>
+                  </div>
+                  <div class="preset-row">
+                    <button type="button" class="ghost-chip" data-audit-url="__SELF__">This site</button>
+                    <button type="button" class="ghost-chip" data-audit-url="__MARROW__" id="btn-audit-marrow">Marrow peer</button>
+                    <button type="button" class="ghost-chip" data-audit-url="https://agent-atlas-phi.vercel.app/agent_atlas">Agent Atlas</button>
+                    <button type="button" class="ghost-chip" data-audit-url="https://akshit9162.github.io/rayo/rayo">Rayo</button>
+                  </div>
+                  <div id="peer-audit-result" class="check-list">
+                    <div class="empty-state">Pick a preset or paste a URL to audit any Open Agentic Website live.</div>
+                  </div>
+                </article>
 
-              <article class="card">
-                <div class="card-head">
-                  <div>
-                    <h2 class="card-title">Community 3-Line SDK &amp; Artifacts</h2>
-                    <p class="muted-sm">Drop Pico's memory, SKILL.md foundry, and receipts into any Open Agentic Website.</p>
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                      <div>
+                        <h2 class="card-title">Action Bridge probe <span class="mono muted">nsdeploy-actions-v1</span></h2>
+                        <p class="muted-sm">Tests cross-origin MessageChannel discovery inside a hidden sandboxed iframe.</p>
+                      </div>
+                    </div>
                   </div>
-                  <button type="button" class="btn btn-subtle btn-sm" id="btn-copy-sdk">Copy</button>
-                </div>
-                <pre class="code-box" id="sdk-snippet">import { createPicoHarness } from "./runtime/sdk.js";
+                  <div class="action-bar">
+                    <button type="button" class="btn btn-subtle btn-sm" id="btn-probe-self-bridge">Probe Pico bridge</button>
+                    <button type="button" class="btn btn-subtle btn-sm" id="btn-probe-peer-bridge">Probe Marrow bridge</button>
+                  </div>
+                  <pre id="bridge-probe-output" class="code-box">Click a button above to test a live MessageChannel handshake.</pre>
+                </article>
+              </div>
+
+              <div class="stack-col">
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                      <div>
+                        <h2 class="card-title">MVP 0.3 §6 interop suite</h2>
+                        <p class="muted-sm">Live in-browser verification of all 7 required conformance checks.</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-run-interop-pane">Run 7 checks</button>
+                  </div>
+                  <div id="interop-results" class="check-list">
+                    <div class="empty-state">Click <strong>Run 7 checks</strong> to verify network publication, fail-closed validation, cycle guard, budgets, closed policy, sly_data firewall, and receipt integrity.</div>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-head">
+                    <div class="title-row">
+                      <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+                      <div>
+                        <h2 class="card-title">Community 3-line SDK</h2>
+                        <p class="muted-sm">Drop Pico's memory, SKILL.md foundry, and receipts into any Open Agentic Website.</p>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-subtle btn-sm" id="btn-copy-sdk">Copy</button>
+                  </div>
+                  <pre class="code-box" id="sdk-snippet">import { createPicoHarness } from "./runtime/sdk.js";
 
 const pico = await createPicoHarness({
   manifestUrl: "./agent-manifest.json",
@@ -493,35 +595,39 @@ const pico = await createPicoHarness({
 
 const res = await pico.ask("Audit a peer site and distill a SKILL.md");
 console.log(res.text, res.receiptHash);</pre>
-                <div class="artifact-chips">
-                  <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json ↗</a>
-                  <a href="./pico_foundry.network.json" target="_blank" rel="noopener">pico_foundry.network.json ↗</a>
-                  <a href="./pico_foundry.hocon" target="_blank" rel="noopener">pico_foundry.hocon ↗</a>
-                  <a href="./links.json" target="_blank" rel="noopener">links.json ↗</a>
-                  <a href="./.well-known/agent-card.json" target="_blank" rel="noopener">agent-card.json ↗</a>
-                  <a href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge.html ↗</a>
-                </div>
-              </article>
+                  <div class="artifact-chips">
+                    <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json ↗</a>
+                    <a href="./pico_foundry.network.json" target="_blank" rel="noopener">pico_foundry.network.json ↗</a>
+                    <a href="./pico_foundry.hocon" target="_blank" rel="noopener">pico_foundry.hocon ↗</a>
+                    <a href="./links.json" target="_blank" rel="noopener">links.json ↗</a>
+                    <a href="./.well-known/agent-card.json" target="_blank" rel="noopener">agent-card.json ↗</a>
+                    <a href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge.html ↗</a>
+                  </div>
+                </article>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- VIEW 6: [Receipts] -->
-        <section class="view" id="view-receipts">
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">Cryptographic SHA-256 Receipt Ledger</h2>
-                <p class="muted-sm" id="chain-status">Every agent delegation, consent decision, and sly_data boundary filter is hash-chained with zero secrets.</p>
+          <!-- ======================= VIEW: RECEIPTS ======================= -->
+          <section class="view" id="view-receipts">
+            <article class="card">
+              <div class="card-head wrap">
+                <div class="title-row">
+                  <span class="title-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
+                  <div>
+                    <h2 class="card-title">SHA-256 receipt ledger</h2>
+                    <p class="muted-sm" id="chain-status">Every agent delegation, consent decision, and sly_data boundary filter is hash-chained with zero secrets.</p>
+                  </div>
+                </div>
+                <div class="table-controls">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-verify-chain">Verify chain</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-export-jsonl">Export JSONL</button>
+                </div>
               </div>
-              <div class="table-controls">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-verify-chain">Verify Chain</button>
-                <button type="button" class="btn btn-subtle btn-sm" id="btn-export-jsonl">Export JSONL</button>
-              </div>
-            </div>
-            <div class="receipt-list" id="receipt-list"></div>
-          </article>
-        </section>
+              <div class="receipt-list" id="receipt-list"></div>
+            </article>
+          </section>
+        </div>
       </div>
     </div>
 
@@ -530,7 +636,9 @@ console.log(res.text, res.receiptHash);</pre>
       <form method="dialog" class="modal-card" id="llm-form">
         <div class="modal-head">
           <h2>[AI Model Settings]</h2>
-          <button type="button" class="icon-btn" id="btn-close-llm" aria-label="Close">✕</button>
+          <button type="button" class="icon-btn" id="btn-close-llm" aria-label="Close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <p class="muted-sm">
           Pluggable browser inference (MVP Profile 0.3 §4). Your key stays strictly in origin-scoped
@@ -539,7 +647,7 @@ console.log(res.text, res.receiptHash);</pre>
 
         <div class="form-grid">
           <label>
-            <span>Provider Preset</span>
+            <span>Provider preset</span>
             <select id="llm-provider">
               <option value="local-demo">Local Demo Engine (No Key)</option>
               <option value="otari">Mozilla Otari Hosted US (api.otari.ai)</option>
@@ -554,28 +662,28 @@ console.log(res.text, res.receiptHash);</pre>
           <p id="llm-provider-note" class="note-box"></p>
 
           <label>
-            <span>Router Base URL</span>
+            <span>Router base URL</span>
             <input id="llm-base-url" type="text" placeholder="https://api.otari.ai/api/v1" />
           </label>
 
           <label>
-            <span>Model Name</span>
+            <span>Model name</span>
             <input id="llm-model" type="text" placeholder="alibaba/qwen3.8-flash" />
           </label>
 
           <label>
-            <span>API Key (browser-local only; use a low-limit key)</span>
-            <input id="llm-api-key" type="password" autocomplete="off" placeholder="Paste Otari / OpenRouter / OpenAI key..." />
+            <span>API key <em class="muted">(browser-local only; use a low-limit key)</em></span>
+            <input id="llm-api-key" type="password" autocomplete="off" placeholder="Paste Otari / OpenRouter / OpenAI key…" />
           </label>
         </div>
 
         <div id="llm-test-status" class="note-box hidden"></div>
 
         <div class="modal-actions">
-          <button type="button" id="btn-clear-key" class="btn btn-ghost btn-sm">Clear Stored Key</button>
+          <button type="button" id="btn-clear-key" class="btn btn-ghost btn-sm">Clear stored key</button>
           <div class="table-controls">
-            <button type="button" id="btn-test-llm" class="btn btn-subtle btn-sm">Test Connection</button>
-            <button type="button" id="btn-save-llm" class="btn btn-primary btn-sm">Save &amp; Use</button>
+            <button type="button" id="btn-test-llm" class="btn btn-subtle btn-sm">Test connection</button>
+            <button type="button" id="btn-save-llm" class="btn btn-primary btn-sm">Save &amp; use</button>
           </div>
         </div>
       </form>
@@ -592,17 +700,17 @@ console.log(res.text, res.receiptHash);</pre>
           Review the exact destination and request before Pico fetches any third-party manifest or executes a peer network locally.
         </p>
         <dl class="consent-dl">
-          <dt>Destination Origin</dt>
+          <dt>Destination origin</dt>
           <dd id="consent-origin" class="mono-xs"></dd>
-          <dt>Peer Network</dt>
+          <dt>Peer network</dt>
           <dd id="consent-network" class="mono-xs"></dd>
-          <dt>Outbound Request (&le; 140 chars)</dt>
+          <dt>Outbound request (&le; 140 chars)</dt>
           <dd id="consent-request" class="consent-quote"></dd>
-          <dt>Security Invariants</dt>
+          <dt>Security invariants</dt>
           <dd class="pill-row">
-            <span class="status-pill-tag ok">API Key Isolated</span>
-            <span class="status-pill-tag ok">sly_data Denied</span>
-            <span class="status-pill-tag neutral">Runs on Your Router</span>
+            <span class="status-pill-tag ok">API key isolated</span>
+            <span class="status-pill-tag ok">sly_data denied</span>
+            <span class="status-pill-tag neutral">Runs on your router</span>
           </dd>
         </dl>
         <label class="checkbox-row">
@@ -611,7 +719,7 @@ console.log(res.text, res.receiptHash);</pre>
         </label>
         <div class="modal-actions">
           <button type="button" id="btn-consent-deny" class="btn btn-subtle btn-sm">Decline</button>
-          <button type="button" id="btn-consent-approve" class="btn btn-primary btn-sm">Approve &amp; Run Locally</button>
+          <button type="button" id="btn-consent-approve" class="btn btn-primary btn-sm">Approve &amp; run locally</button>
         </div>
       </div>
     </dialog>
@@ -621,7 +729,7 @@ console.log(res.text, res.receiptHash);</pre>
       <div class="modal-card">
         <div class="modal-head">
           <h2>[Confirm Irreversible Action]</h2>
-          <span class="status-pill-tag danger">RUNTIME GATE</span>
+          <span class="status-pill-tag danger">Runtime gate</span>
         </div>
         <p class="muted-sm">
           This site action is classified as <code>irreversible</code>. The browser runtime owns confirmation and will not proceed without approval.
@@ -629,7 +737,7 @@ console.log(res.text, res.receiptHash);</pre>
         <pre id="confirm-action-details" class="code-box"></pre>
         <div class="modal-actions">
           <button type="button" id="btn-action-cancel" class="btn btn-subtle btn-sm">Cancel</button>
-          <button type="button" id="btn-action-confirm" class="btn btn-danger btn-sm">Confirm &amp; Execute</button>
+          <button type="button" id="btn-action-confirm" class="btn btn-danger btn-sm">Confirm &amp; execute</button>
         </div>
       </div>
     </dialog>
