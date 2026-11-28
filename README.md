@@ -33,6 +33,10 @@ Open Agentic Web MVP Profile 0.3 establishes portable multi-agent graphs that ex
 - **Full bidirectional peer interoperability.** Calls external Open Agentic Websites safely after explicit consent cards, and publishes its own `nsdeploy-actions-v1` Action Bridge so peer sites can query Pico's public `SKILL.md` registry and run live network validation.
 - **Reusable community building block.** Any Open Agentic Website can import `runtime/sdk.js` (`createPicoHarness`) to adopt persistent browser memory, BM25 recall, procedural skills, and SHA-256 `sly_data` receipts in 3 lines of code.
 
+<p align="center">
+  <img src="./assets/pico-preview.png" alt="Pico Studio Interface Preview: Botanical Obsidian Dark Telemetry Dashboard with Dot-Matrix Charts and Open Agentic Mesh" width="100%" />
+</p>
+
 ---
 
 ## System Architecture

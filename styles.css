@@ -733,15 +733,15 @@ code, pre, kbd, .mono-xs { font-family: var(--font-mono); }
 
 .mesh-tooltip {
   position: absolute;
-  left: 12px;
-  bottom: 10px;
-  padding: 7px 11px;
-  border-radius: 9px;
+  left: 10px;
+  bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   pointer-events: none;
 }
 

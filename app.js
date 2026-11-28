@@ -299,13 +299,13 @@ function renderAgentMesh() {
   const labelCol = isLight ? "#24352a" : "#cfe0d4";
 
   const nodes = [
-    { id: "pico_orchestrator", x: 245, y: 92, r: 9, kind: "front", meta: "front_man · routes tasks & enforces privacy" },
-    { id: "skill_foundry", x: 112, y: 48, r: 6.5, kind: "local", meta: "distills & refines agentskills.io SKILL.md" },
-    { id: "memory_curator", x: 112, y: 138, r: 6.5, kind: "local", meta: "SOUL/USER/MEMORY & BM25 cross-session recall" },
-    { id: "peer_scout", x: 372, y: 52, r: 6.5, kind: "local", meta: "audits MVP 0.3 peers & delegates queries" },
-    { id: "trajectory_auditor", x: 372, y: 138, r: 6.5, kind: "local", meta: "SHA-256 receipt verifier & JSONL export" },
-    { id: "field_notes", x: 478, y: 52, r: 6, kind: "peer", meta: "Origin :8081 · consent-gated peer network" },
-    { id: "agent_atlas", x: 478, y: 116, r: 5.5, kind: "peer", meta: "Public directory · consent-gated peer" },
+    { id: "pico_orchestrator", x: 245, y: 84, r: 8.5, kind: "front", meta: "front_man · click any node to run" },
+    { id: "skill_foundry", x: 105, y: 44, r: 6.5, kind: "local", meta: "distills & refines agentskills.io SKILL.md" },
+    { id: "memory_curator", x: 105, y: 116, r: 6.5, kind: "local", meta: "SOUL/USER/MEMORY & BM25 cross-session recall" },
+    { id: "peer_scout", x: 374, y: 48, r: 6.5, kind: "local", meta: "audits MVP 0.3 peers & delegates queries" },
+    { id: "trajectory_auditor", x: 374, y: 124, r: 6.5, kind: "local", meta: "SHA-256 receipt verifier & JSONL export" },
+    { id: "field_notes", x: 480, y: 48, r: 6, kind: "peer", meta: "Origin :8081 · consent-gated peer network" },
+    { id: "agent_atlas", x: 480, y: 116, r: 5.5, kind: "peer", meta: "Public directory · consent-gated peer" },
   ];
 
   const edges = [
