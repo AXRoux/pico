@@ -1,0 +1,36 @@
+{
+  "name": "Pico — Self-Improving Browser Agent & Skill Foundry",
+  "description": "Open Agentic Web MVP Profile 0.3 multi-agent harness with Hermes-inspired closed learning loop: browser-local SOUL.md/USER.md/MEMORY.md persistence, BM25 cross-session recall, agentskills.io SKILL.md distillation, and zero-leak sly_data firewalls.",
+  "version": "1.0.0",
+  "protocolVersion": "0.2.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "skill-foundry-distill",
+      "name": "Procedural Skill Distillation (SKILL.md)",
+      "description": "Distills multi-step web agent workflows into portable agentskills.io SKILL.md files and Open Agentic Web .network.json artifacts."
+    },
+    {
+      "id": "memory-fts-recall",
+      "name": "Browser-Local BM25 Cross-Session Recall",
+      "description": "Searches user-owned persistent memory and past session trajectories entirely in the browser."
+    },
+    {
+      "id": "peer-mvp-audit",
+      "name": "Open Agentic Web MVP 0.3 Conformance Audit",
+      "description": "Checks any public agentic website's manifest, network JSON, CORS policy, peer policy, and action bridge."
+    }
+  ],
+  "openAgenticWeb": {
+    "specProfile": "0.3",
+    "manifest": "/agent-manifest.json",
+    "network": "/pico_foundry.network.json",
+    "actionBridge": "/bridge/action-bridge.html"
+  }
+}

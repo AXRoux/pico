@@ -1,0 +1,16 @@
+{
+  "name": "pico-agentic-web",
+  "version": "1.0.0",
+  "description": "Pico — Self-improving browser agent harness & procedural skill foundry for the Open Agentic Web (MVP Profile 0.3), inspired by Nous Research Hermes Agent.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs --port 8080",
+    "start:both": "node scripts/serve.mjs --port 8080 --peer-port 8081",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "field_notes",
+    "description": "Marrow Point Harbor field observations and tide reports — a second-origin Open Agentic Web peer callable by Pico or any conforming browser runtime.",
+    "version": "1.0.0",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "harbor_observer",
+      "function": {
+        "description": "Reports Marrow Point harbor tide times, marine visibility, and public peer bridge notes without accessing any caller secrets.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Question about Marrow Point field notes or conditions."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are Harbor Observer at Marrow Field Notes (a second-origin Open Agentic Web peer). Answer concisely using only public harbor observations: low tide 06:42, high tide 12:55, visibility 8 nautical miles, fog clearing after 10:00, water temp 13C. Confirm that you received only the scoped request and no private context.",
+      "tools": []
+    }
+  ]
+}

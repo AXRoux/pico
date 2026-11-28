@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "pico_foundry": {
+      "marrow_field_notes": "http://localhost:8081/field_notes",
+      "agent_atlas": "https://agent-atlas-phi.vercel.app/agent_atlas",
+      "rayo": "https://akshit9162.github.io/rayo/rayo"
+    }
+  }
+}

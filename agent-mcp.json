@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pico_foundry",
+  "front_man": "pico_orchestrator",
+  "available": false,
+  "reason": "Static browser-first open agentic website; callable by peers through ./pico_foundry.network.json and ./bridge/action-bridge.html."
+}

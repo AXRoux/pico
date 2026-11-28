@@ -1,0 +1,23 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pico_foundry",
+      "front_man": "pico_orchestrator",
+      "aliases": [
+        "pico_foundry",
+        "pico_orchestrator",
+        "skill_foundry"
+      ],
+      "url": "pico_foundry"
+    }
+  ],
+  "imports": [
+    "marrow_field_notes",
+    "agent_atlas",
+    "rayo"
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

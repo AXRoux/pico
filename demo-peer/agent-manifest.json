@@ -1,0 +1,32 @@
+{
+  "spec_version": "0.3",
+  "brand": "Marrow Field Notes (Companion Peer Site)",
+  "networks": [
+    {
+      "name": "field_notes",
+      "front_man": "harbor_observer",
+      "hocon": "./field_notes.network.json",
+      "description": "Publishes grounded coastal harbor field observations, tide readings, and local open-agentic peer notes from Marrow Point.",
+      "tags": ["peer-demo", "field-notes", "mvp-0.3"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8080",
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Companion second-origin peer for testing Open Agentic Web MVP Profile 0.3 interoperability with Pico."
+  },
+  "actions": {
+    "version": 1,
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_field_notes"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|.*\\.network\\.json|.*\\.hocon|links\\.json|agent-mcp\\.json|\\.well-known/.*|bridge/.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "spec_version": "0.3",
+  "brand": "Pico — Self-Improving Browser Agent & Skill Foundry",
+  "networks": [
+    {
+      "name": "pico_foundry",
+      "front_man": "pico_orchestrator",
+      "hocon": "./pico_foundry.network.json",
+      "description": "A Hermes-inspired self-improving multi-agent harness running natively in the browser: curates portable SOUL.md/USER.md/MEMORY.md context, distills reusable agentskills.io SKILL.md workflows, recalls past sessions via client-side BM25 FTS, audits peer Open Agentic Web sites, and enforces deny-by-default sly_data privacy boundaries.",
+      "tags": [
+        "self-improving-agent",
+        "skill-foundry",
+        "hermes-inspired",
+        "agentskills",
+        "memory-system",
+        "mvp-0.3",
+        "developer-tool"
+      ],
+      "sample_queries": [
+        "Audit a peer agentic website and distill a reusable SKILL.md procedure from the workflow.",
+        "Search my cross-session memory for prior peer audits and summarize what I prefer.",
+        "Call the companion peer site Marrow Field Notes to gather local field observations, then save a distilled skill.",
+        "Create a checkpoint of my SOUL.md and MEMORY.md, refine my memory with a new preference, and verify zero-leak sly_data receipts.",
+        "Run the MVP Profile 0.3 security check: verify cycle protection, denied-origin blocking, and private context isolation."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_model": "alibaba/qwen3.8-flash",
+    "supported_providers": [
+      "otari",
+      "openrouter",
+      "openai",
+      "ollama",
+      "custom",
+      "local-demo"
+    ]
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://127.0.0.1:8081",
+    "https://agent-atlas-phi.vercel.app",
+    "https://akshit9162.github.io",
+    "https://deadline-desk-agent.pages.dev",
+    "https://aphrogenes.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only origins listed in allowed_peers (or explicitly approved by the visitor for the current session) after an explicit consent card. Private context (sly_data, USER.md, MEMORY.md, API keys) is deny-by-default across all peer boundaries."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pico_foundry",
+    "front_man": "pico_orchestrator",
+    "available": false,
+    "reason": "Static browser-first open agentic website; callable by peer websites via its CORS-enabled network JSON and nsdeploy-actions-v1 Action Bridge."
+  },
+  "theme": {
+    "primary": "#d95d39"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pico_foundry",
+        "front_man": "pico_orchestrator",
+        "aliases": [
+          "pico_foundry",
+          "pico_orchestrator",
+          "skill_foundry"
+        ],
+        "url": "pico_foundry"
+      }
+    ],
+    "imports": [
+      "marrow_field_notes",
+      "agent_atlas",
+      "rayo"
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./runtime/site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_snapshot",
+      "read_context_file",
+      "update_context_file",
+      "search_memory_fts",
+      "list_skills_index",
+      "load_skill_detail",
+      "save_skill",
+      "create_checkpoint",
+      "rollback_checkpoint",
+      "audit_peer_manifest",
+      "export_trajectory_jsonl"
+    ]
+  }
+}

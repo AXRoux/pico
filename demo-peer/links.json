@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "field_notes": {
+      "pico_foundry": "http://localhost:8080/pico_foundry"
+    }
+  }
+}

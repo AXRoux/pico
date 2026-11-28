@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Marrow Field Notes Action Bridge</title>
+    <script type="module">
+      const PROTOCOL = "nsdeploy-actions-v1";
+      const NOTES = {
+        station: "Marrow Point Harbor",
+        observedAt: "2026-04-04T09:15:00Z",
+        tides: { low: "06:42", high: "12:55" },
+        visibilityNm: 8,
+        waterTempC: 13,
+        advisory: "Light morning fog clearing after 10:00; harbor ferry operating on schedule.",
+      };
+      const actions = [
+        {
+          name: "get_field_notes",
+          description: "Read today's public Marrow Point Harbor field notes and tide observations.",
+          effect: "read",
+          availability: "bridge",
+          inputSchema: { type: "object", properties: {}, additionalProperties: false },
+        },
+      ];
+
+      let connected = false;
+      const parentWin = window.opener || (window.parent !== window ? window.parent : null);
+
+      window.addEventListener("message", (event) => {
+        if (event.data?.protocol !== PROTOCOL || event.data?.type !== "connect" || !event.ports?.[0]) return;
+        connected = true;
+        const port = event.ports[0];
+        port.onmessage = ({ data }) => {
+          if (data.type === "catalog") {
+            port.postMessage({ id: data.id, ok: true, value: actions });
+          } else if (data.type === "execute" && data.name === "get_field_notes") {
+            port.postMessage({ id: data.id, ok: true, value: NOTES });
+          } else {
+            port.postMessage({ id: data.id, ok: false, error: `Unknown action "${data.name}"` });
+          }
+        };
+      });
+
+      const ping = () => {
+        if (connected || !parentWin) return;
+        parentWin.postMessage({ protocol: PROTOCOL, type: "ready" }, "*");
+        setTimeout(ping, 150);
+      };
+      ping();
+    </script>
+  </head>
+  <body></body>
+</html>
