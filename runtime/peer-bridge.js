@@ -147,33 +147,49 @@ export async function auditPeerSite(rawUrl, { fetchImpl = globalThis.fetch } = {
   let manifestUrl = `${baseUrl}/agent-manifest.json`;
   let manifestRes = null;
 
-  try {
-    manifestRes = await fetchImpl(manifestUrl, {
-      method: "GET",
-      mode: "cors",
-      credentials: "omit",
-    });
-    if (!manifestRes.ok) {
-      // Retry treating final segment as network name per MVP 0.3 §3.2
-      const parsedPeer = parseExternalAgentUrl(rawUrl);
-      const retryRes = await fetchImpl(parsedPeer.manifestUrl, {
-        method: "GET",
-        mode: "cors",
-        credentials: "omit",
-      });
-      if (retryRes.ok) {
-        manifestRes = retryRes;
+  const tryFetch = async (url) => {
+    try {
+      return { res: await fetchImpl(url, { method: "GET", mode: "cors", credentials: "omit" }) };
+    } catch (error) {
+      return { error };
+    }
+  };
+
+  // 1. Treat the URL as a site base first (e.g. "https://site.example" or "https://host/subpath").
+  const first = await tryFetch(manifestUrl);
+  manifestRes = first.res || null;
+  let fetchError = first.error || null;
+
+  // 2. Otherwise treat the final path segment as the network name (MVP 0.3 §3.2). In browsers a
+  //    404 without CORS headers throws instead of returning !ok, so a thrown probe must retry too.
+  if (!manifestRes || !manifestRes.ok) {
+    let parsedPeer = null;
+    try {
+      parsedPeer = parseExternalAgentUrl(rawUrl);
+    } catch {
+      parsedPeer = null;
+    }
+    if (parsedPeer && parsedPeer.manifestUrl !== manifestUrl) {
+      const retry = await tryFetch(parsedPeer.manifestUrl);
+      if (retry.res && retry.res.ok) {
+        manifestRes = retry.res;
+        fetchError = null;
         manifestUrl = parsedPeer.manifestUrl;
         baseUrl = parsedPeer.base;
         targetNetworkName = parsedPeer.networkName;
+      } else if (!manifestRes) {
+        manifestRes = retry.res || null;
+        fetchError = retry.error || fetchError;
       }
     }
-  } catch (err) {
+  }
+
+  if (!manifestRes) {
     checks.push({
       id: "manifest_fetch",
       label: "Fetch agent-manifest.json (CORS)",
       pass: false,
-      detail: `Blocked by CORS or unreachable: ${err.message}`,
+      detail: `Blocked by CORS or unreachable: ${fetchError?.message || "no response"}`,
     });
     return {
       ok: false,

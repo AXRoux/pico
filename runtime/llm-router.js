@@ -331,6 +331,51 @@ export class LlmRouter {
 }
 
 /**
+ * Turn a raw tool/agent result (often JSON wrapping more JSON) into one readable evidence line,
+ * pulling out the facts a person cares about instead of echoing escaped payloads.
+ */
+export function summarizeToolResult(name = "tool", content = "") {
+  const label = String(name).replace(/^agent_/, "").replace(/^website_/, "");
+  const raw = String(content || "").trim();
+  let outer = null;
+  try {
+    outer = JSON.parse(raw);
+  } catch {
+    outer = null;
+  }
+  const inner = outer?.response ?? outer?.summary ?? (typeof outer?.result === "string" ? outer.result : "");
+  const text = String(inner || "") || raw;
+  const blob = `${raw}\n${text}`;
+
+  // Lead sentence: the prose before any embedded JSON.
+  let lead = text.split(/\n|\{/)[0].replace(/[:\s]+$/, "").trim();
+  if (!lead && outer?.status) lead = `${label} ${outer.status}`;
+
+  const facts = [];
+  const pick = (re) => blob.match(re)?.[1];
+  const verdict = pick(/"verdict"\s*:\s*"([A-Z0-9_]+)"/);
+  const score = pick(/"score"\s*:\s*(\d+)[,}]/);
+  if (verdict) facts.push(`\`${verdict}\`${score ? ` · ${score}%` : ""}`);
+  const skill =
+    pick(/"skill"\s*:\s*\{\s*"name"\s*:\s*"([a-z0-9-]+)"/) || (/save_skill/.test(blob) ? pick(/"name"\s*:\s*"([a-z0-9-]+)"/) : null);
+  const skillAction = pick(/"action"\s*:\s*"(created|updated|refined)"/);
+  if (skill) facts.push(`skill \`${skill}\`${skillAction ? ` ${skillAction}` : " saved"}`);
+  const valid = pick(/"valid"\s*:\s*(true|false)/);
+  const count = pick(/"count"\s*:\s*(\d+)/);
+  if (valid) facts.push(valid === "true" ? `hash chain intact${count ? ` (${count} entries)` : ""}` : "hash chain broken");
+  const hits = (blob.match(/"score"\s*:\s*\d+\.\d+/g) || []).length;
+  if (hits && !verdict) facts.push(`${hits} BM25 match${hits === 1 ? "" : "es"}`);
+  const checkpoint = pick(/"checkpointId"\s*:\s*"([^"]+)"/) || pick(/"id"\s*:\s*"(cp_[^"]+)"/);
+  if (checkpoint) facts.push(`checkpoint \`${checkpoint.slice(0, 18)}\``);
+  const skillsListed = (blob.match(/"usageCount"/g) || []).length;
+  if (skillsListed && !skill) facts.push(`${skillsListed} skills indexed`);
+
+  if (!lead) lead = raw.slice(0, 140);
+  if (lead.length > 160) lead = `${lead.slice(0, 157)}…`;
+  return `- **${label}** · ${lead}${facts.length ? ` — ${facts.join(" · ")}` : ""}`;
+}
+
+/**
  * Deterministic Local Demo Planner (Zero-Key Interactive Mode).
  *
  * Instead of mocking the app, this planner returns genuine OpenAI-compatible
@@ -623,12 +668,7 @@ function runLocalDemoPlanner({ messages, tools, agentName, networkName }) {
   }
 
   // Synthesize grounded final answer from actual executed tool results
-  const formattedEvidence = toolResults
-    .map((tr) => {
-      const snippet = String(tr.content || "").trim();
-      return `- **${tr.name || "tool"}**: ${snippet.slice(0, 420)}${snippet.length > 420 ? "…" : ""}`;
-    })
-    .join("\n");
+  const formattedEvidence = toolResults.map((tr) => summarizeToolResult(tr.name, tr.content)).join("\n");
 
   return {
     demo: true,
