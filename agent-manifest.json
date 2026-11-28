@@ -1,6 +1,6 @@
 {
   "spec_version": "0.3",
-  "brand": "Pico — Self-Improving Browser Agent & Skill Foundry",
+  "brand": "Pico: Self-Improving Browser Agent and Skill Foundry",
   "networks": [
     {
       "name": "pico_foundry",
@@ -60,7 +60,7 @@
     "reason": "Static browser-first open agentic website; callable by peer websites via its CORS-enabled network JSON and nsdeploy-actions-v1 Action Bridge."
   },
   "theme": {
-    "primary": "#d95d39"
+    "primary": "#22c55e"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
