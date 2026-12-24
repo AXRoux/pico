@@ -186,7 +186,7 @@ test("invokes peer network locally after consent, never sends API key, and strip
 
   assert.equal(res.ok, true);
   assert.ok(consentShown, "Consent card MUST be presented before contacting peer");
-  assert.equal(consentShown.origin, "http://localhost:8081");
+  assert.equal(consentShown.origin, "https://axroux.github.io");
 
   // Verify zero credentials sent to peer origin
   for (const req of seenRequests) {

@@ -88,7 +88,7 @@ const AGENT_ROSTER_META = [
   {
     id: "field_notes",
     initials: "FN",
-    role: "Peer (:8081 Harbor)",
+    role: "Peer (Marrow Harbor)",
     boundary: "Consent + Deny-Default",
     readiness: 92,
     kind: "peer",
@@ -452,7 +452,7 @@ const MESH_NODES = [
   { id: "memory_curator", fx: 0.13, fy: 0.78, kind: "local", label: "bottom", meta: "SOUL · USER · MEMORY + BM25 recall" },
   { id: "peer_scout", fx: 0.66, fy: 0.26, kind: "local", label: "top", meta: "Audits MVP 0.3 peers via CORS" },
   { id: "trajectory_auditor", fx: 0.66, fy: 0.76, kind: "local", label: "bottom", meta: "SHA-256 receipts & JSONL export" },
-  { id: "field_notes", fx: 0.91, fy: 0.16, kind: "peer", label: "top", meta: "Origin :8081 · consent-gated" },
+  { id: "field_notes", fx: 0.91, fy: 0.16, kind: "peer", label: "top", meta: "Companion peer · consent-gated" },
   { id: "agent_atlas", fx: 0.91, fy: 0.5, kind: "peer", label: "bottom", meta: "Public directory · consent-gated" },
   { id: "rayo", fx: 0.91, fy: 0.84, kind: "peer", label: "bottom", meta: "GitHub Pages · consent-gated" },
 ];

@@ -42,6 +42,7 @@
   "allowed_peers": [
     "http://localhost:8081",
     "http://127.0.0.1:8081",
+    "https://axroux.github.io",
     "https://agent-atlas-phi.vercel.app",
     "https://akshit9162.github.io",
     "https://deadline-desk-agent.pages.dev",

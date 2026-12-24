@@ -183,7 +183,7 @@ flowchart LR
 
 ## Cross-Origin Trust and Execution Protocol
 
-When Pico delegates a task to an external Open Agentic Website (such as the included companion peer `Marrow Field Notes` on port `8081`, `Agent Atlas`, or `Rayo`), the runtime enforces every security invariant in **MVP Profile 0.3 §3.2 and §5**:
+When Pico delegates a task to an external Open Agentic Website (such as the included companion peer `Marrow Field Notes`, published at `https://axroux.github.io/pico/demo-peer/`, `Agent Atlas`, or `Rayo`), the runtime enforces every security invariant in **MVP Profile 0.3 §3.2 and §5**:
 
 ```mermaid
 sequenceDiagram
@@ -217,10 +217,10 @@ sequenceDiagram
 
 | Agent | Role | Downstream Capabilities | `sly_data` Policy |
 | --- | --- | --- | --- |
-| **`pico_orchestrator`** *(front_man)* | Routes visitor requests, enforces grounding and learning loop | `skill_foundry`, `memory_curator`, `peer_scout`, `trajectory_auditor`, `http://localhost:8081/field_notes` | Explicit internal allowlist (`session_id`, `active_skill_ids`, `nudge_due`); deny-by-default to peers |
+| **`pico_orchestrator`** *(front_man)* | Routes visitor requests, enforces grounding and learning loop | `skill_foundry`, `memory_curator`, `peer_scout`, `trajectory_auditor`, `https://axroux.github.io/pico/demo-peer/field_notes` | Explicit internal allowlist (`session_id`, `active_skill_ids`, `nudge_due`); deny-by-default to peers |
 | **`skill_foundry`** | Progressive skill index lookup, full `SKILL.md` loading, distillation, and refinement | Local `website_*` skill actions | Internal allowlist only (`session_id`, `active_skill_ids`) |
 | **`memory_curator`** | Context file curation, BM25 cross-session recall, checkpoints, and rollback | Local `website_*` memory and checkpoint actions | Internal allowlist only (`session_id`, `nudge_due`) |
-| **`peer_scout`** | Live MVP 0.3 conformance auditing and consent-gated cross-origin peer queries | `http://localhost:8081/field_notes`, `Agent Atlas`, `Rayo`, `website_audit_peer_manifest` | `to_downstream: []` (strict zero-context egress) |
+| **`peer_scout`** | Live MVP 0.3 conformance auditing and consent-gated cross-origin peer queries | `https://axroux.github.io/pico/demo-peer/field_notes`, `Agent Atlas`, `Rayo`, `website_audit_peer_manifest` | `to_downstream: []` (strict zero-context egress) |
 | **`trajectory_auditor`** | SHA-256 receipt chain verification and sanitized JSONL trajectory export | `website_get_workspace_snapshot`, `website_export_trajectory_jsonl` | `from_downstream: []` |
 
 ---
@@ -309,7 +309,7 @@ npm run start:both
 1. Open **`http://localhost:8080/`** (append `?theme=light` or `?theme=dark` to pick a theme).
 2. On **Overview**, type into the glass command bar or click a suggestion chip. The **Workbench** scenario chips cover five flows:
    - Live multi-agent delegation, with each hop appearing as a chip in the hop bar
-   - A real **MVP 0.3 Peer Consent Card** contacting `http://localhost:8081/field_notes`
+   - A real **MVP 0.3 Peer Consent Card** contacting `https://axroux.github.io/pico/demo-peer/field_notes`
    - Client-side **BM25 FTS recall**, safety checkpoints, and `SKILL.md` distillation
    - **SHA-256 hash-chained receipt** verification and JSONL export
    - The runtime-owned **Irreversible Confirmation Gate** when rolling back context files

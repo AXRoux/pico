@@ -24,7 +24,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/field_notes": "Marrow Field Notes (Local Peer)",
+    "https://axroux.github.io/pico/demo-peer/field_notes": "Marrow Field Notes (Companion Peer)",
     "https://agent-atlas-phi.vercel.app/agent_atlas": "Agent Atlas Directory",
     "https://akshit9162.github.io/rayo/rayo": "Rayo Agentic Search"
   },
@@ -75,7 +75,7 @@
         "memory_curator",
         "peer_scout",
         "trajectory_auditor",
-        "http://localhost:8081/field_notes"
+        "https://axroux.github.io/pico/demo-peer/field_notes"
       ]
     },
     {
@@ -189,7 +189,7 @@
         }
       },
       "tools": [
-        "http://localhost:8081/field_notes",
+        "https://axroux.github.io/pico/demo-peer/field_notes",
         "https://agent-atlas-phi.vercel.app/agent_atlas",
         "https://akshit9162.github.io/rayo/rayo"
       ]
