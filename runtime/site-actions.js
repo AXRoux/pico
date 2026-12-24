@@ -389,11 +389,11 @@ export function registerPicoSiteActions(registry, { memory, skills, ledger, audi
       required: ["url"],
       additionalProperties: false,
     },
-    execute: async ({ url }) => {
+    execute: async ({ url }, context) => {
       if (typeof auditPeer !== "function") {
         return { ok: false, reason: "Peer auditor is not configured." };
       }
-      return auditPeer(url);
+      return auditPeer(url, context);
     },
   });
 

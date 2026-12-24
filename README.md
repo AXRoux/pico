@@ -6,7 +6,7 @@
   <a href="https://axroux.github.io/pico/"><img src="https://img.shields.io/badge/Live_Demo-axroux.github.io%2Fpico-3ddc84?style=for-the-badge&labelColor=0f1310" alt="Live Demo on GitHub Pages" /></a>
   <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_Profile_0.3-1c231d?style=for-the-badge&labelColor=0f1310" alt="Open Agentic Web MVP Profile 0.3" /></a>
   <a href="https://hermes-agent.nousresearch.com/docs"><img src="https://img.shields.io/badge/Inspired_by-Hermes_Agent-16a34a?style=for-the-badge&labelColor=0f1310" alt="Inspired by Nous Research Hermes Agent" /></a>
-  <a href="./tests/"><img src="https://img.shields.io/badge/Tests-19%2F19_Passing-16a34a?style=for-the-badge&labelColor=0f1310" alt="Tests 19/19 Passing" /></a>
+  <a href="./tests/"><img src="https://img.shields.io/badge/Tests-22%2F22_Passing-16a34a?style=for-the-badge&labelColor=0f1310" alt="Tests 22/22 Passing" /></a>
   <a href="./package.json"><img src="https://img.shields.io/badge/Runtime_Deps-Zero-2e3930?style=for-the-badge&labelColor=0f1310" alt="Zero Runtime Dependencies" /></a>
   <a href="#design-system-signal-graphite"><img src="https://img.shields.io/badge/Theme-Light_%2B_Dark-f5b84a?style=for-the-badge&labelColor=0f1310" alt="Light and Dark Themes" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2e3930?style=for-the-badge&labelColor=0f1310" alt="MIT License" /></a>
@@ -297,7 +297,7 @@ cd pico
 # 2. Validate all Open Agentic Web MVP Profile 0.3 artifacts
 npm run validate
 
-# 3. Run all 19 unit, security, and live HTTP/CORS conformance tests
+# 3. Run all 22 unit, security, and live HTTP/CORS conformance tests
 npm test
 
 # 4. Launch Pico (http://localhost:8080) AND the companion second-origin peer
@@ -373,7 +373,7 @@ pico/
 ├── scripts/
 │   ├── serve.mjs                         # CORS-enabled local multi-origin dev server
 │   └── validate.mjs                      # Standalone MVP Profile 0.3 CLI validator
-└── tests/                                # 19 unit, security, and live HTTP/CORS conformance tests
+└── tests/                                # 22 unit, security, and live HTTP/CORS conformance tests
 ```
 
 </details>

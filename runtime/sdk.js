@@ -95,7 +95,8 @@ export async function createPicoHarness({
     memory,
     skills,
     ledger,
-    auditPeer: (url) => auditPeerSite(url, { fetchImpl }),
+    // Agents pick this URL themselves, so the engine asks the visitor before any contact.
+    auditPeer: (url, context) => engine.auditPeerWithConsent(url, context),
   });
 
   const engine = new OawEngine({

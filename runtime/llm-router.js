@@ -99,7 +99,9 @@ function defaultStorage() {
 export class LlmRouter {
   constructor({ storage = defaultStorage(), fetchImpl = globalThis.fetch } = {}) {
     this.storage = storage;
-    this.fetchImpl = fetchImpl;
+    // Browsers throw "Illegal invocation" when native fetch is called as a method of another
+    // object, so call it unbound instead of storing it directly.
+    this.fetchImpl = (...args) => fetchImpl(...args);
     this.profile = this._loadProfile();
     this.listeners = new Set();
   }

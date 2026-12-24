@@ -17,7 +17,7 @@
 
 import { parseExternalAgentUrl, validateNetwork } from "./hocon-parser.js";
 import { filterSlyData } from "./sly-firewall.js";
-import { fetchPeerNetwork } from "./peer-bridge.js";
+import { auditPeerSite, fetchPeerNetwork } from "./peer-bridge.js";
 
 /**
  * Convert an agent or peer URL into a safe OpenAI function tool name.
@@ -70,7 +70,8 @@ export class OawEngine {
     this.skills = skills;
     this.ledger = ledger;
     this.requestConsent = requestConsent;
-    this.fetchImpl = fetchImpl;
+    // Unbound: native browser fetch throws "Illegal invocation" when called as a method.
+    this.fetchImpl = (...args) => fetchImpl(...args);
     this.onEvent = onEvent;
     this.destinationSlyPolicies = destinationSlyPolicies;
 
@@ -552,6 +553,94 @@ export class OawEngine {
   }
 
   /**
+   * Obtain the visitor's approval before contacting an external origin. Fails closed when no
+   * consent prompt is available, and records the decision in the receipt ledger.
+   */
+  async _ensureConsent({ runId, ...info }) {
+    if (this.sessionApprovedOrigins.has(info.origin)) return { approved: true };
+
+    if (typeof this.requestConsent !== "function") {
+      await this.ledger.append("consent_denied", {
+        runId,
+        origin: info.origin,
+        reason: "no_consent_handler_fail_closed",
+      });
+      return {
+        approved: false,
+        error: `The user declined or no consent prompt is available for ${info.origin}.`,
+      };
+    }
+
+    const decision = await this.requestConsent(info);
+    await this.ledger.append(decision?.approved ? "consent_approved" : "consent_denied", {
+      runId,
+      origin: info.origin,
+      peerUrl: info.peerUrl,
+      rememberOrigin: Boolean(decision?.rememberOrigin),
+    });
+
+    if (!decision?.approved) {
+      return { approved: false, error: `The user declined contacting ${info.origin}.` };
+    }
+    if (decision.rememberOrigin) {
+      this.sessionApprovedOrigins.add(info.origin);
+    }
+    return { approved: true };
+  }
+
+  /**
+   * Agent-initiated site audit. The model picks the URL, so the visitor approves each external
+   * origin (the site itself, and any other origin its manifest points to) before it is contacted.
+   */
+  async auditPeerWithConsent(rawUrl, { runId } = {}) {
+    const url = String(rawUrl).trim();
+    let target;
+    try {
+      target = new URL(url);
+    } catch {
+      return auditPeerSite(url); // reports INVALID_URL without any request
+    }
+    if (!["http:", "https:"].includes(target.protocol)) return auditPeerSite(url);
+
+    const decisions = new Map();
+    const gate = async (contactUrl) => {
+      const { origin } = new URL(contactUrl);
+      if (origin === this.siteActions.origin) return;
+      if (this.deniedPeers.has(origin)) {
+        throw new Error(`Origin ${origin} is explicitly denied by peer_policy.deny_origins.`);
+      }
+      if (!decisions.has(origin)) {
+        decisions.set(
+          origin,
+          await this._ensureConsent({
+            runId,
+            origin,
+            peerUrl: contactUrl,
+            networkName: "read-only",
+            label: "Site conformance audit",
+            requestPreview: `Read public agent files for ${contactUrl}`.slice(0, 140),
+            purpose: "Read the site's public agent files to audit them. No personal data is sent.",
+          })
+        );
+      }
+      const decision = decisions.get(origin);
+      if (!decision.approved) throw new Error(decision.error);
+    };
+
+    try {
+      await gate(url);
+    } catch (err) {
+      return { ok: false, url, verdict: "NOT_CONTACTED", score: 0, checks: [], reason: err.message };
+    }
+    return auditPeerSite(url, {
+      fetchImpl: async (contactUrl, init) => {
+        await gate(contactUrl);
+        return this.fetchImpl(contactUrl, init);
+      },
+    });
+  }
+
+  /**
    * Load and execute a peer Open Agentic Web network locally in the visitor's browser
    * (MVP Profile 0.3 §3.2 & §5).
    */
@@ -588,44 +677,17 @@ export class OawEngine {
     }
 
     // 3. Explicit visitor consent BEFORE any third-party fetch (MVP 0.3 §3.2 step 4 & §5)
-    if (!this.sessionApprovedOrigins.has(parsed.origin)) {
-      if (typeof this.requestConsent !== "function") {
-        await this.ledger.append("consent_denied", {
-          runId: state.runId,
-          origin: parsed.origin,
-          reason: "no_consent_handler_fail_closed",
-        });
-        return {
-          status: "cancelled",
-          error: `The user declined or no consent prompt is available for ${parsed.origin}.`,
-        };
-      }
-
-      const decision = await this.requestConsent({
-        origin: parsed.origin,
-        peerUrl: parsed.url,
-        networkName: parsed.networkName,
-        label: this.network.link_labels?.[parsed.url] || parsed.networkName,
-        requestPreview: requestText.slice(0, 140),
-        purpose: `Fetch agent-manifest.json and run "${parsed.networkName}" locally in your browser using your active router.`,
-      });
-
-      await this.ledger.append(decision?.approved ? "consent_approved" : "consent_denied", {
-        runId: state.runId,
-        origin: parsed.origin,
-        peerUrl: parsed.url,
-        rememberOrigin: Boolean(decision?.rememberOrigin),
-      });
-
-      if (!decision?.approved) {
-        return {
-          status: "cancelled",
-          error: `The user declined contacting ${parsed.origin}.`,
-        };
-      }
-      if (decision.rememberOrigin) {
-        this.sessionApprovedOrigins.add(parsed.origin);
-      }
+    const consent = await this._ensureConsent({
+      runId: state.runId,
+      origin: parsed.origin,
+      peerUrl: parsed.url,
+      networkName: parsed.networkName,
+      label: this.network.link_labels?.[parsed.url] || parsed.networkName,
+      requestPreview: requestText.slice(0, 140),
+      purpose: `Fetch agent-manifest.json and run "${parsed.networkName}" locally in your browser using your active router.`,
+    });
+    if (!consent.approved) {
+      return { status: "cancelled", error: consent.error };
     }
 
     // 4. Filter private context (`sly_data`) strictly deny-by-default across peer boundary

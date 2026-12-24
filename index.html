@@ -243,12 +243,13 @@
                 <span class="hero-prompt-prefix" aria-hidden="true">&gt;_</span>
                 <input
                   id="overview-ask-input"
+                  data-agent-check="input"
                   type="text"
                   placeholder="Audit a site, call a peer network, search memory, or distill a SKILL.md…"
                   autocomplete="off"
                   aria-label="Ask Pico"
                 />
-                <button type="button" class="btn btn-primary" id="btn-overview-ask">
+                <button type="button" class="btn btn-primary" id="btn-overview-ask" data-agent-check="send">
                   Run agent
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -393,6 +394,7 @@
                   <div class="composer-box">
                     <textarea
                       id="chat-input"
+                      data-agent-check="input"
                       rows="2"
                       placeholder="Ask Pico to audit a peer site, distill a SKILL.md, search cross-session memory, or invoke an external agent network…"
                       aria-label="Message Pico"
@@ -402,7 +404,7 @@
                         Router: <strong id="composer-mode-label">Local Demo Engine</strong> ·
                         <button type="button" class="inline-link" id="btn-open-otari-inline">Connect Mozilla Otari / BYOK</button>
                       </span>
-                      <button type="submit" class="btn btn-primary btn-sm" id="btn-send">Run ↵</button>
+                      <button type="submit" class="btn btn-primary btn-sm" id="btn-send" data-agent-check="send">Run ↵</button>
                     </div>
                   </div>
                 </form>
